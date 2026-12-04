@@ -46,15 +46,11 @@ export async function generateMetadata({
       )
     : {};
 }
-export default function Page(props: {
+export default async function Page(props: {
   params: Promise<{ slug: string }>;
   searchParams: Promise<Query>;
 }) {
-  return (
-    <Suspense fallback={<p role="status">Loading character preset…</p>}>
-      <SkinContent {...props} />
-    </Suspense>
-  );
+  return SkinContent(props);
 }
 async function SkinContent({
   params,

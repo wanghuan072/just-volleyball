@@ -39,6 +39,14 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className={`${bodyFont.variable} ${displayFont.variable}`}>
+      <head>
+        <script
+          id="google-adsense"
+          async
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5652478305322054"
+          crossOrigin="anonymous"
+        />
+      </head>
       <body>
         <Script id="google-tag-manager" strategy="afterInteractive">
           {`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
@@ -46,6 +54,15 @@ new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
 j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
 })(window,document,'script','dataLayer','GTM-KHNB43V9');`}
+        </Script>
+        <Script id="make-this-better" strategy="afterInteractive">
+          {`var mtbScript = document.createElement('script');
+mtbScript.src = 'https://unpkg.com/makethisbetter@1';
+mtbScript.async = true;
+mtbScript.onload = function () {
+  MakeThisBetter.init({projectKey: 'mtb_proj_1VL66g1mTzX4j1GIS7WGxK3FQ5BgLRIS'});
+};
+document.head.appendChild(mtbScript);`}
         </Script>
         <a href="#main" className="skip-link">
           Skip to content

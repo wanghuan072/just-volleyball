@@ -37,6 +37,14 @@ let links = 0,
   metadata = 0;
 for (const file of htmlFiles) {
   const html = readFileSync(file, "utf8");
+  const metaPath = file.replace(/\.html$/, ".meta");
+  const routeMeta = existsSync(metaPath) ? JSON.parse(readFileSync(metaPath, "utf8")) : {};
+  if ([301,302,303,307,308].includes(routeMeta.status)) {
+    const target = routeMeta.headers?.location;
+    assert.ok(typeof target === "string" && target.startsWith("/") && !target.startsWith("//"), `${file}: invalid HTTP redirect`);
+    assert.ok(knownRoutes.has(new URL(target, "https://justvolleyball.app").pathname.replace(/\/$/, "") || "/"), `${file}: redirect target must exist`);
+    continue;
+  }
   const content = html.replace(/<script\b[\s\S]*?<\/script>/g, "");
   if (path.normalize(path.dirname(file)) === path.normalize(base) && /^(about|contact|privacy-policy|disclaimer|demo|release-date)\.html$/.test(path.basename(file))) {
     assert.match(content, /http-equiv="refresh"[^>]*\/(?:legal|guides)\//, `${file}: legacy URL must redirect to its canonical replacement`);

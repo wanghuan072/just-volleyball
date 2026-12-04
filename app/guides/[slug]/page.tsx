@@ -1,6 +1,5 @@
 import pageDates from "@/seo/page-dates.json";
 import Image from "next/image";
-import { Suspense } from "react";
 import { notFound, redirect } from "next/navigation";
 import { guides, findGuide } from "@/lib/content";
 import { controlRows, guideRedirects } from "@/data/guides";
@@ -16,8 +15,8 @@ export async function generateMetadata({params}:{params:Promise<{slug:string}>})
   const guide=findGuide(slug);
   return guide ? makeMetadata(guide.seo.title,guide.seo.description,`/guides/${guide.slug}/`) : {};
 }
-export default function Page(props:{params:Promise<{slug:string}>}) {
-  return <Suspense fallback={<p role="status">Loading guide…</p>}><Article {...props}/></Suspense>;
+export default async function Page(props:{params:Promise<{slug:string}>}) {
+  return Article(props);
 }
 async function Article({params}:{params:Promise<{slug:string}>}) {
   const {slug}=await params;

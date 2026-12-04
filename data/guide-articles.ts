@@ -258,6 +258,100 @@ export const guides: Guide[] = articles.map(guide => ({
   ],
 }));
 
+guides.push({
+  "slug": "appearance-code-troubleshooting",
+  "title": "Just Volleyball Appearance Code Troubleshooting",
+  "shortTitle": "Code Troubleshooting",
+  "description": "Work out why a code, player-card picture or saved preset is not behaving as expected, and keep a recoverable copy of your look.",
+  "category": "Customization",
+  "icon": "book",
+  "image": "/images/game/character-match.jpg",
+  "status": "Web Locker workflow checked December 4, 2026",
+  "seo": {
+    "title": "Just Volleyball Code Troubleshooting - Import Fixes",
+    "description": "Fix Just Volleyball appearance code and PNG import problems. Check missing accessories, compare outfit views and keep safe backups of your saved player looks."
+  },
+  "sections": [
+    {
+      "heading": "Start with a copy you can safely change",
+      "paragraphs": [
+        "A Just Volleyball appearance code describes a look. It does not give another player your game profile, transfer chips or unlock the accessories used by that look. Before troubleshooting, keep the original code and player-card picture in a separate folder. Work in a spare preset rather than overwriting the only version you want to keep. That makes it much easier to compare a change and undo a mistake.",
+        "Write down what actually went wrong: the import was rejected, the picture was not recognized, an accessory was missing, or the result looked different. Those are different problems. Repeatedly pasting the same string will not solve an ownership issue, and changing graphics settings will not repair an incomplete code."
+      ]
+    },
+    {
+      "heading": "When a pasted code is rejected",
+      "paragraphs": [
+        "Copy the code with the page’s copy button when one is available. A screenshot of a code, a shortened preview in a message, and a link to a skin page are not the same thing as the complete appearance string. Check that the beginning and the end both made it into the destination. Chat applications and document editors can insert extra formatting when a long string is copied across several lines.",
+        "The web Locker reads JV1 and JV2 appearance codes. Their checksums can identify damaged data, but a valid checksum only establishes that the encoded data is internally consistent. It cannot prove that the look will behave identically in every game version. Keep the original string instead of trying to repair it by deleting random characters."
+      ]
+    },
+    {
+      "heading": "When the code opens but items are missing",
+      "paragraphs": [
+        "Compare the imported look with the accessory list on its skin page. A code can refer to an item that your current game profile does not own. Previewing that item in the web Shop does not buy it in the game. Check ownership and availability in the game before assuming that the code itself is broken.",
+        "Check each accessory rather than only the total chip cost. You might already own some of the listed items. Conversely, having enough chips is not the same as having purchased them. If an item is unavailable in your installed build, updating the game may be relevant, but no website code can guarantee that a particular entitlement or disabled item becomes available."
+      ]
+    },
+    {
+      "heading": "When the hair, face or outfit looks different",
+      "paragraphs": [
+        "First compare the same outfit context. The web Locker has captain uniform, casual and training pinny views. A shirt colour or piece of equipment in one context should not be judged against a screenshot from another. Check the jersey number, hair style and individual accessories before deciding that the whole appearance failed.",
+        "Lighting and camera angle also affect a comparison. Rotate the preview to a straightforward front view, then inspect a side view if a hat or face accessory seems misplaced. The browser uses exported game geometry with web rendering; it is not a promise of identical game lighting, animation or automatic accessory fitting. A small shading difference is different from a missing item."
+      ]
+    },
+    {
+      "heading": "When a player-card picture will not import",
+      "paragraphs": [
+        "Use the original exported PNG whenever possible. The web importer reads embedded appearance information, not the visible pixels alone. A screenshot can look exactly like the original card while containing none of the data needed to restore the player. Renaming a JPEG to end in .png will not turn it into an exported card.",
+        "Image editors, messaging applications and social platforms may recompress a picture or remove its metadata. Keep an untouched original before cropping, adding text or preparing a social post. The web tool does not read a QR-only screenshot as an appearance card. If the original picture is unavailable but its complete appearance code survives, try the code import instead."
+      ]
+    },
+    {
+      "heading": "When your saved web preset disappears",
+      "paragraphs": [
+        "Web presets are stored in the current browser’s local storage. They are not a Steam save, a website account or an automatic cloud backup. Switching browser profiles, using another device or clearing site storage can make an earlier preset unavailable in the current session. Private browsing may also discard storage when its session ends.",
+        "After finishing a look, export a code and keep a supported player-card PNG or look JSON as another copy. Use a descriptive filename and keep the original separately from edited artwork. Before clearing browser data to troubleshoot another issue, make sure that the presets you care about have working exports."
+      ]
+    },
+    {
+      "heading": "Check a round trip before sharing a look",
+      "paragraphs": [
+        "Import your own export into a spare preset and compare it with the version you intended to share. Check the face, hair, jersey number, outfit context and accessory list. Rotate it to inspect items that sit behind the head or body. This practical comparison catches a different set of problems from a checksum check.",
+        "When sharing, include a real preview and tell the recipient which items are needed. Credit the person who created the combination where that information is available. A familiar character name describes the inspiration for a community look; it does not establish an official crossover, an official game character or permission from that character’s rights holder."
+      ]
+    },
+    {
+      "heading": "If the web preview itself is not responding",
+      "paragraphs": [
+        "Try a current browser with WebGL and hardware acceleration available. The first selection of a model or texture needs an asset download; subsequent selections can reuse cached resources. If a preview stays empty, note whether the rest of the page works and whether the problem affects one item or every look.",
+        "Save your code before refreshing. If you ask for help, include the page URL, browser version, affected item and the exact error message. Do not send Steam credentials, authentication codes or unrelated personal information. Contact support@justvolleyball.app with enough detail to reproduce the problem. Avoid repeatedly clearing all browser storage, since that can remove the local presets you are trying to protect."
+      ]
+    }
+  ],
+  "faq": [
+    [
+      "Does a valid code unlock its accessories?",
+      "No. A code describes the appearance. Check item ownership on your game profile."
+    ],
+    [
+      "Will a screenshot restore my player?",
+      "Only a supported original card with embedded appearance information can be read by the web PNG importer. A screenshot or QR-only picture is not sufficient."
+    ]
+  ],
+  "sources": [
+    {
+      "label": "Official game listing",
+      "url": "https://store.steampowered.com/app/5037200/"
+    }
+  ],
+  "related": [
+    "beginner",
+    "controls",
+    "online"
+  ]
+});
+
 export const guideRedirects: Record<string, string> = {
   "how-to-play": "beginner", "float-serve": "beginner", "how-to-set": "beginner",
   "how-to-spike": "beginner", receiving: "beginner", blocking: "beginner",

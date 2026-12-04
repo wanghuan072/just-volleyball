@@ -13,19 +13,19 @@
       {
         "heading": "Information used while browsing",
         "paragraphs": [
-          "Web requests necessarily send information such as an IP address, browser information, requested URL and request time to the hosting infrastructure. Hosting and security services may process this information to deliver pages, diagnose failures and protect availability. The production host\u2019s actual logging and retention settings determine how long infrastructure logs remain available."
+          "Web requests necessarily send information such as an IP address, browser information, requested URL and request time to the hosting infrastructure. Hosting and security services may process this information to deliver pages, diagnose failures and protect availability. The production host’s actual logging and retention settings determine how long infrastructure logs remain available."
         ]
       },
       {
         "heading": "Presets stored on your device",
         "paragraphs": [
-          "The Locker uses browser local storage to save your presets on the current device and browser. These presets are not an account-based cloud backup. Other people using the same browser profile may be able to access them. You can remove locally saved presets through the tool or clear this website\u2019s browser storage. Clearing storage may permanently remove presets that you have not exported."
+          "The Locker uses browser local storage to save your presets on the current device and browser. These presets are not an account-based cloud backup. Other people using the same browser profile may be able to access them. You can remove locally saved presets through the tool or clear this website’s browser storage. Clearing storage may permanently remove presets that you have not exported."
         ]
       },
       {
         "heading": "Character codes, rendering and images",
         "paragraphs": [
-          "When you request a character preview or export, the tool submits appearance configuration or a supplied appearance code to this website\u2019s rendering endpoint. The server uses it to assemble the requested player image. Rendering uses temporary working files and a bounded memory cache to handle requests. Avoid including passwords, private messages or unrelated personal details in imported configuration.",
+          "When you request a character preview or export, the tool submits appearance configuration or a supplied appearance code to this website’s rendering endpoint. The server uses it to assemble the requested player image. Rendering uses temporary working files and a bounded memory cache to handle requests. Avoid including passwords, private messages or unrelated personal details in imported configuration.",
           "Player-card image import reads supported appearance information from the picture in the browser. Appearance information extracted for a requested preview may then be submitted to the renderer. Downloaded pictures and copied appearance codes are saved or shared through the browser actions you choose."
         ]
       },
@@ -58,6 +58,16 @@
         "paragraphs": [
           "The date shown here identifies the latest substantive policy update. Changes in hosting, rendering, data collection or external integrations may require a revision. Review the current policy when deciding whether to submit information or use a newly introduced feature."
         ]
+      },
+      {
+        "heading": "Current processing notice: local tools, Google tags and advertising",
+        "paragraphs": [
+          "This notice dated December 4, 2026 clarifies the current website behavior and takes precedence over the earlier descriptions of rendering and tracking above. The public Locker and Shop now assemble player previews in your browser using downloaded model and image assets. Changing a look, rotating the player, reading a supported player-card PNG and exporting a look do not require sending your appearance configuration or uploaded picture to the former rendering endpoint. Saved presets remain in local browser storage. The hosting service still receives ordinary requests for pages, scripts and assets.",
+          "The website loads Google Tag Manager container GTM-KHNB43V9. Tag Manager manages tags; it is not, by itself, proof that a particular Google Analytics or advertising tag is active. Tags published in the container may process connection and device information, page addresses, interaction events and browser identifiers, according to their configuration and your applicable choices. Do not include personal details in page addresses, appearance names or shared links. We do not intentionally put email addresses, phone numbers or account credentials into the site’s data layer.",
+          "If Google advertising is enabled, Google and other authorized advertising providers may use cookies or similar identifiers to serve, measure and, where permitted and consented to, personalize ads based on visits to this and other websites. You can review Google’s use of information at https://policies.google.com/technologies/partner-sites and manage personalized advertising at https://myadcenter.google.com/. Browser cookie controls provide additional choices, but clearing cookies may also remove saved preferences.",
+          "Where consent is required for advertising or optional tracking, those choices must be presented before the relevant processing. For Google advertising in the EEA, the United Kingdom and Switzerland, the required certified consent management platform and applicable consent settings must be configured before serving ads there. This policy text is not a consent interface and does not claim that a certified CMP has already been activated. If no consent control is available on a page, contact support@justvolleyball.app about the current configuration before relying on an optional tracking choice.",
+          "The public tools do not request precise device location. Appearance codes and locally stored presets are not a cloud backup or a connection to your Steam account. For questions about tags, cookies, local presets or information you sent by email, contact support@justvolleyball.app."
+        ]
       }
     ]
   },
@@ -69,7 +79,7 @@
       {
         "heading": "Independent fan website",
         "paragraphs": [
-          "The website helps players find appearance codes, use customization tools and understand the game. It is independently operated and is not the developer, publisher or official support channel for Just Volleyball. Game licenses, purchases and account services remain subject to the relevant provider\u2019s terms."
+          "The website helps players find appearance codes, use customization tools and understand the game. It is independently operated and is not the developer, publisher or official support channel for Just Volleyball. Game licenses, purchases and account services remain subject to the relevant provider’s terms."
         ]
       },
       {
@@ -203,7 +213,7 @@
       {
         "heading": "Independent operation",
         "paragraphs": [
-          "The website is not affiliated with temkosoft or Valve and does not provide official game account support. Purchases and account issues should be handled through the relevant service. For this website\u2019s content, tools, attribution or privacy, contact support@justvolleyball.app."
+          "The website is not affiliated with temkosoft or Valve and does not provide official game account support. Purchases and account issues should be handled through the relevant service. For this website’s content, tools, attribution or privacy, contact support@justvolleyball.app."
         ]
       }
     ]
@@ -240,7 +250,7 @@
       {
         "heading": "Privacy requests",
         "paragraphs": [
-          "Explain what information you previously sent and the outcome you are requesting. Avoid adding sensitive identification unless it becomes necessary to assess a specific request. Browser-local presets can be managed through the tool or your browser\u2019s site-storage settings."
+          "Explain what information you previously sent and the outcome you are requesting. Avoid adding sensitive identification unless it becomes necessary to assess a specific request. Browser-local presets can be managed through the tool or your browser’s site-storage settings."
         ]
       },
       {
