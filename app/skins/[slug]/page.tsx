@@ -19,6 +19,8 @@ import type { Query } from "@/lib/catalog";
 import { listMetadata } from "@/lib/list-metadata";
 import { shopHref } from "@/lib/shop-look";
 import styles from "@/styles/site.module.css";
+export const instant = false;
+
 export function generateStaticParams() { return [...skins.map(s => ({slug:s.slug})), {slug:"anime"}, {slug:"haikyuu"}]; }
 export async function generateMetadata({
   params,
@@ -168,13 +170,13 @@ async function SkinContent({
           <h2>About this {skin.name} look</h2>
           <p>{skin.name} is a community outfit for Just Volleyball, shared by {skin.sourceAccount}. The appearance code on this page saves the {hair} hair style, hair colour #{color}, and jersey number {number}. Another code that uses the same character idea can still differ in hair, number, colours or accessories, so match this picture before you import it.</p>
           <p>{comparison}</p>
+          {"lookNotes" in skin && Array.isArray(skin.lookNotes) && skin.lookNotes.map((paragraph: string) => <p key={paragraph}>{paragraph}</p>)}
           <p>The required accessories for this {skin.name} code are listed above, each with its chip price. The total under that list is what the Shop charges if you own none of those items. Pasting the code does not unlock them.</p>
-          <p><a href={skin.sourceUrl}>View the creator’s post ↗</a></p>
         </Panel>
       </div>
       <Panel>
         <Faq items={faq} />
-        <p className={styles.sourceNote}>{skin.rightsNote} Source listing checked November 24, 2026.</p>
+        <p className={styles.sourceNote}>{skin.rightsNote} {skin.id.startsWith("spikedex-") ? "Source listing checked December 5, 2026." : "Source listing checked November 24, 2026."}</p>
       </Panel>
       <section className={styles.related}>
         <h2>More looks for your Locker</h2>

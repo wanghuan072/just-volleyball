@@ -47,6 +47,16 @@ export default function Page() {
           <a href="/legal/contact-us/">contact us about a correction</a>.
         </p>
       </Panel>
+      <Panel className={styles.article}>
+        <h2>Create a code with the website Locker</h2>
+        <p>To build a look here, open the <a href="/tools/locker/">Player Locker</a>, choose your face, hair and outfit, then check the preview. Use <strong>Copy appearance code</strong> to copy the complete string. If clipboard access is blocked, select the text in the Game appearance code field and copy it manually.</p>
+        <p>Save a preset before trying a different combination. Website presets stay in this browser; they do not appear automatically in your game or on another device. Keep an exported code or download a look JSON as a separate backup. A JSON backup is for loading back into this website, rather than pasting into the game’s code field.</p>
+        <h2>Share enough information to recreate the look</h2>
+        <p>Send the code as plain text without shortening it or adding spaces inside it. Include a preview and name any required accessories so another player can check what they already own. An appearance code describes a look; it does not transfer chips, unlock items or copy your match progress.</p>
+        <p>For picture sharing, keep the downloaded PNG intact. A screenshot can show the outfit but does not carry the original card’s embedded appearance data. If a messaging app converts the picture, send the original as a file or include the text code alongside it.</p>
+        <h2>Check the result before publishing</h2>
+        <p>Load your saved code back into the website to check that it opens, then test it in your game before describing it as game-tested. Compare the hairstyle, outfit and accessory placement. The website preview uses its own lighting, so colours and fitted items can look different in a match. If import fails, work through the <a href="/guides/appearance-code-troubleshooting/">appearance code troubleshooting guide</a> with the original code still available.</p>
+      </Panel>
     </>
   );
 }

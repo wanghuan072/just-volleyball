@@ -2141,5 +2141,131 @@
       }
     ],
     "accessoryCost": 5000
+  },
+  "kenma": {
+    "codecRevision": 0,
+    "crcValid": true,
+    "resourceMatch": true,
+    "gameVersion": "1.0.3",
+    "gameTested": false,
+    "evidenceType": "JV2 checksum and decoded IDs checked against local game resource catalog. Image is the source-listed preview, not an independently rendered game test.",
+    "decoded": {
+      "hairId": "brother",
+      "hairColor": "332e29",
+      "hairColors": [
+        "332e29"
+      ],
+      "jerseyNumber": 5,
+      "kitColors": [
+        "df4545",
+        "df4545",
+        "232323",
+        "ffffff"
+      ]
+    },
+    "requiredAccessories": [
+      {
+        "id": "catears",
+        "displayName": "cat ears",
+        "price": 1000
+      }
+    ],
+    "accessoryCost": 1000
+  },
+  "bokuto": {
+    "codecRevision": 0,
+    "crcValid": true,
+    "resourceMatch": true,
+    "gameVersion": "1.0.3",
+    "gameTested": false,
+    "evidenceType": "JV2 checksum and decoded IDs checked against local game resource catalog. Image is the source-listed preview, not an independently rendered game test.",
+    "decoded": {
+      "hairId": "spiky",
+      "hairColor": "eaeaea",
+      "hairColors": [
+        "eaeaea"
+      ],
+      "jerseyNumber": 4,
+      "kitColors": [
+        "f4f4f4",
+        "444444",
+        "dbcb65",
+        "3d3d3d"
+      ]
+    },
+    "requiredAccessories": [],
+    "accessoryCost": 0
+  },
+  "oikawa": {
+    "codecRevision": 0,
+    "crcValid": true,
+    "resourceMatch": true,
+    "gameVersion": "1.0.3",
+    "gameTested": false,
+    "evidenceType": "JV2 checksum and decoded IDs checked against local game resource catalog. Image is the source-listed preview, not an independently rendered game test.",
+    "decoded": {
+      "hairId": "kai",
+      "hairColor": "724940",
+      "hairColors": [
+        "724940"
+      ],
+      "jerseyNumber": 1,
+      "kitColors": [
+        "f4f4f4",
+        "5dedb4",
+        "5dedb4",
+        "42b381"
+      ]
+    },
+    "requiredAccessories": [],
+    "accessoryCost": 0
+  },
+  "ushijima": {
+    "codecRevision": 0,
+    "crcValid": true,
+    "resourceMatch": true,
+    "gameVersion": "1.0.3",
+    "gameTested": false,
+    "evidenceType": "JV2 checksum and decoded IDs checked against local game resource catalog. Image is the source-listed preview, not an independently rendered game test.",
+    "decoded": {
+      "hairId": "dai",
+      "hairColor": "827700",
+      "hairColors": [
+        "827700"
+      ],
+      "jerseyNumber": 1,
+      "kitColors": [
+        "f1f1f1",
+        "f1f1f1",
+        "970079",
+        "970079"
+      ]
+    },
+    "requiredAccessories": [],
+    "accessoryCost": 0
+  },
+  "tendou": {
+    "codecRevision": 0,
+    "crcValid": true,
+    "resourceMatch": true,
+    "gameVersion": "1.0.3",
+    "gameTested": false,
+    "evidenceType": "JV2 checksum and decoded IDs checked against local game resource catalog. Image is the source-listed preview, not an independently rendered game test.",
+    "decoded": {
+      "hairId": "spiky",
+      "hairColor": "c10020",
+      "hairColors": [
+        "c10020"
+      ],
+      "jerseyNumber": 5,
+      "kitColors": [
+        "f1f1f1",
+        "f1f1f1",
+        "970079",
+        "970079"
+      ]
+    },
+    "requiredAccessories": [],
+    "accessoryCost": 0
   }
 }

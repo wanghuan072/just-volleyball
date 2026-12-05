@@ -100,12 +100,12 @@ test("search results are noindex, real categories indexable, and pagination has 
 });
 test("publication distinguishes package checks from independent game tests", async () => {
   const content = load("lib/content.ts");
-  assert.equal(content.skins.length, 50);
-  assert.equal(publishedCatalog({}).total, 50);
+  assert.equal(content.skins.length, 55);
+  assert.equal(publishedCatalog({}).total, 55);
   const { pages: pageCount } = publishedCatalog({});
   const pages = Array.from({ length: pageCount }, (_, index) => publishedCatalog({ page: String(index + 1) }).items);
-  assert.deepEqual(pages.map(items => items.length), [20, 20, 10]);
-  assert.equal(new Set(pages.flat().map(skin => skin.id)).size, 50);
+  assert.deepEqual(pages.map(items => items.length), [20, 20, 15]);
+  assert.equal(new Set(pages.flat().map(skin => skin.id)).size, 55);
   assert.equal(publishedCatalog({ category: "pokemon" }).total > 0, true);
   for (const skin of content.skins) {
     assert.ok(skin.evidence.crcValid && skin.evidence.resourceMatch);
@@ -114,7 +114,9 @@ test("publication distinguishes package checks from independent game tests", asy
     assert.equal(skin.render.gameImportTested,false);
     assert.equal(skin.verified, false);
     assert.equal(content.findSkin(skin.slug).id, skin.id);
-    assert.equal(skin.sourceUrl, `https://jvlocker.com/s/${skin.id}`);
+    assert.equal(skin.sourceUrl, skin.id.startsWith("spikedex-")
+      ? `https://spikedex.com/ja/just-volleyball/pcapusso/${skin.slug}/`
+      : `https://jvlocker.com/s/${skin.id}`);
     assert.ok(skin.tags.length);
     assert.equal((await checkCode(skin.code)).status, "notice");
   }
@@ -124,12 +126,24 @@ test("publication distinguishes package checks from independent game tests", asy
   assert.ok(!sitemap.some(item=>item.url.endsWith("/character-codes/")));
 });
 
-test("each published portrait is an exact-code recovered-game render, not a crowd or third-party image", () => {
+test("published portraits retain byte hashes and distinguish native renders from source previews", () => {
   const content=load("lib/content.ts");
   for(const skin of content.skins){
-    assert.match(skin.image,/^\/images\/players\/[a-z0-9-]+\.png$/);
+    assert.match(skin.image,/^\/images\/players\/[a-z0-9-]+\.(png|webp)$/);
     assert.equal(skin.render.codeSha256,createHash("sha256").update(skin.code).digest("hex"));
     assert.equal(skin.render.imageSha256,createHash("sha256").update(readFileSync(path.join(root,"public",skin.image))).digest("hex"));
+    if (skin.id.startsWith("spikedex-")) {
+      assert.equal(skin.render.provenance, "source-preview");
+      assert.equal(skin.render.engine, "Source-provided preview");
+      assert.equal(skin.render.sourceCreator, "@pcapusso");
+      assert.equal(skin.render.sourcePage, skin.sourceUrl);
+      assert.equal(skin.render.sourceImageUrl, `https://img.spikedex.com/skins/just-volleyball/pcapusso/${skin.slug}/preview.webp`);
+      assert.ok(skin.render.width > 0 && skin.render.height === 600);
+      const [l,t,r,b] = skin.render.alphaBounds;
+      assert.ok(l>=0 && t>=0 && r>l && b>t && r<=skin.render.width && b<=skin.render.height);
+      assert.match(skin.rightsNote,/not been independently tested/);
+      continue;
+    }
     assert.equal(skin.render.width,960);assert.equal(skin.render.height,1240);
     const [left,top,right,bottom]=skin.render.alphaBounds;
     assert.ok(Math.min(left,top,960-right,1240-bottom)>=16);
@@ -360,4 +374,21 @@ test("local player assets include every enabled accessory and original editable 
   const shapes=gltf.meshes.flatMap(mesh=>mesh.extras?.targetNames??[]);
   for(const shape of ["heavy","slim","sharp","square","round","short","long"])assert.ok(shapes.includes(shape),shape);
   for(const component of ["locker-studio","shop-catalog"])assert.ok(!readFileSync("components/"+component+".tsx","utf8").includes("/api/locker/render/"));
+});
+
+
+test("pcapusso additions expose five distinct creator-filtered looks and detail URLs", () => {
+  const result=publishedCatalog({q:"pcapusso"});
+  assert.deepEqual(result.items.map(skin=>skin.slug),["kenma","bokuto","oikawa","ushijima","tendou"]);
+  assert.equal(result.total,5);
+  const sitemap=load("app/sitemap.ts").default();
+  for(const skin of result.items){
+    assert.ok(sitemap.some(item=>item.url===`https://justvolleyball.app/skins/${skin.slug}/`));
+    assert.ok(skin.seo.title.length>=40&&skin.seo.title.length<=60);
+    assert.ok(skin.seo.description.length>=140&&skin.seo.description.length<=160);
+    assert.equal(skin.creator,"@pcapusso");
+    assert.ok(skin.lookNotes.length>=2);
+  }
+  assert.equal(result.items[0].evidence.accessoryCost,1000);
+  assert.ok(result.items.slice(1).every(skin=>skin.evidence.accessoryCost===0));
 });

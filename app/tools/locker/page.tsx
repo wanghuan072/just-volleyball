@@ -1,7 +1,21 @@
 import catalog from "@/data/locker-catalog.json";
 import { LockerStudio, type LockerCatalog } from "@/components/locker-studio";
-import { Breadcrumbs } from "@/components/shared";
+import { Breadcrumbs, Panel } from "@/components/shared";
 import { pageMetadata } from "@/lib/site";
+import styles from "@/styles/site.module.css";
 
 export const metadata = pageMetadata("/tools/locker/");
-export default function Page(){return <><Breadcrumbs items={[{name:"Tools",href:"/tools/"},{name:"Locker",href:"/tools/locker/"}]}/><LockerStudio catalog={catalog as unknown as LockerCatalog}/></>;}
+export default function Page(){return <><Breadcrumbs items={[{name:"Tools",href:"/tools/"},{name:"Locker",href:"/tools/locker/"}]}/><LockerStudio catalog={catalog as unknown as LockerCatalog}/>
+  <Panel className={styles.article}>
+    <h2>Check your look from more than one angle</h2>
+    <p>Drag across the player preview to rotate and tilt it. After adding an accessory, check the sides as well as the front, especially if you change its position or scale. Switch between captain uniform and gym outfit to check the clothing you intend to use. Voice settings are saved with the look, but this preview does not play voice audio.</p>
+    <h2>Save locally, then export a backup</h2>
+    <p>Use <strong>save look on this device</strong> or the Presets section to keep a combination in this browser. You can store up to 50 presets. They are not an online account backup: another browser or device will not have them, and clearing website data can remove them.</p>
+    <p>Copy the appearance code for sharing. Download look JSON if you want an editable backup to load into this website later. Download PNG and the Studio player-card export include appearance data in the PNG; keep that original file if you want to import the picture again.</p>
+    <h2>Import a look without losing the original</h2>
+    <p>Save your current preset first. In Presets, paste a complete JV1 or JV2 code and choose <strong>Import and preview</strong>, or select an original PNG player card. Picture imports support files up to 8 MB and require embedded appearance data. Plain screenshots and pictures containing only a QR code are not supported.</p>
+    <p>If a file will not open, try the original text code rather than a cropped or converted image. The <a href="/guides/appearance-code-troubleshooting/">troubleshooting guide</a> explains how to check a code and card separately.</p>
+    <h2>Previewing an item does not unlock it</h2>
+    <p>The editor does not check your game inventory or spend chips. Before taking a shared look into the game, check its required accessories in the <a href="/characters/shop/">Shop</a>. In-game lighting, team uniforms and accessory fitting can differ from this browser preview; confirm the final result in your game before sharing it as tested.</p>
+  </Panel>
+</>;}
