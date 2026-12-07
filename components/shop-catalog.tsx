@@ -1,13 +1,13 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Icon } from "./icon";
 import { frontOrbit } from "./preview-orbit";
 import dynamic from "next/dynamic";
 const LocalPlayerPreview = dynamic(() => import("./local-player-preview").then(module => module.LocalPlayerPreview), { ssr: false });
-import { decodeLocalLook } from "@/lib/local-look";
-import { lockerHref, shopHref, tryOnAccessory, type AccessoryCategory } from "@/lib/shop-look";
+import { decodeLocalLook, encodeLocalLook } from "@/lib/local-look";
+import { lockerHref, previewShopAccessory, shopHref, type AccessoryCategory } from "@/lib/shop-look";
 import styles from "@/styles/shop.module.css";
 
 const categories = [
@@ -37,14 +37,7 @@ export type ShopLook = {
   accessories: string[];
 };
 
-type Portrait = {
-  image: string;
-  width: number;
-  height: number;
-  alphaBounds: number[];
-  config: Record<string, unknown>;
-
-};
+type Accessory = ShopItem & { category: AccessoryCategory };
 type Context = { look: string; code: string };
 const pageSize = 24;
 const collator = new Intl.Collator("en", { sensitivity: "base", numeric: true });
@@ -52,11 +45,6 @@ const chips = new Intl.NumberFormat("en-US");
 
 function isAccessory(item: ShopItem): item is ShopItem & { category: AccessoryCategory } {
   return item.category === "head" || item.category === "face" || item.category === "extra";
-}
-
-async function renderPortrait(payload: Record<string, unknown>): Promise<Portrait> {
-  const config = payload.code ? await decodeLocalLook(String(payload.code)) : payload.config as Record<string, unknown>;
-  return { config, image: "", width: 960, height: 1240, alphaBounds: [0, 0, 960, 1240] };
 }
 
 function ChipPrice({ item }: { item: ShopItem }) {
@@ -77,17 +65,14 @@ export function ShopCatalog({ items, looks, baseConfig }: {
   const [earnedOnly, setEarnedOnly] = useState(false);
   const [page, setPage] = useState(1);
   const [selected, setSelected] = useState<ShopItem | null>(null);
-  const [preview, setPreview] = useState<Portrait | null>(null);
+  const [fittings, setFittings] = useState<Accessory[]>([]);
+  const [decoded, setDecoded] = useState<{ code: string; config?: Record<string, unknown>; error?: string }>();
+  const [outfit, setOutfit] = useState("uniform");
+  const [openingLocker, setOpeningLocker] = useState(false);
   const [orbit, setOrbit] = useState(frontOrbit);
   const [retry, setRetry] = useState(0);
-  const [busy, setBusy] = useState(false);
-  const [previewError, setPreviewError] = useState(false);
   const [status, setStatus] = useState("");
   const list = useRef<HTMLDivElement>(null);
-  const player = useRef<HTMLElement>(null);
-  const renderQueue = useRef(Promise.resolve());
-  const imported = useRef<{ code: string; config: Record<string, unknown> } | null>(null);
-
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const look = looks.find(candidate => candidate.slug === params.get("look"));
@@ -97,9 +82,10 @@ export function ShopCatalog({ items, looks, baseConfig }: {
     queueMicrotask(() => {
       if (!active) return;
       setContext({ look: look?.slug ?? "", code: code.length <= 16388 ? code : "" });
-      if (item) {
+      if (item && isAccessory(item)) {
         setCategory(item.category);
         setSelected(item);
+        setFittings([item]);
         setQuery(item.name);
       } else if (look?.accessories.length) {
         setRequiredOnly(true);
@@ -110,63 +96,26 @@ export function ShopCatalog({ items, looks, baseConfig }: {
 
   const look = looks.find(candidate => candidate.slug === context.look);
   const code = look?.code ?? context.code;
-  const accessory = selected && isAccessory(selected) ? selected : null;
   const backView = Math.abs(orbit.yaw) > 90;
-  const needsRender = Boolean(accessory || code);
-
+  const activeBase = code ? (decoded?.code === code ? decoded.config : undefined) : baseConfig;
+  const previewError = code && decoded?.code === code ? decoded.error : undefined;
+  const busy = Boolean(code && !activeBase && !previewError);
 
   useEffect(() => {
+    if (!code) return;
     let active = true;
-    queueMicrotask(() => {
-      if (!active) return;
-      setBusy(needsRender);
-      setPreviewError(false);
-      setStatus(needsRender ? "Updating player…" : "");
-      if (!needsRender) setPreview(null);
-    });
-    if (needsRender) {
-      // Ignore obsolete selections while decoding the selected local look.
-      renderQueue.current = renderQueue.current.then(async () => {
-        if (!active) return;
-        try {
-          let result: Portrait;
-          let replaced = false;
-          if (accessory && isAccessory(accessory)) {
-            let config = baseConfig;
-            if (code) {
-              const saved = imported.current;
-              if (saved?.code === code) {
-                config = saved.config;
-              } else {
-                const decoded = await renderPortrait({ code });
-                config = decoded.config;
-                imported.current = { code, config };
-              }
-              if (!active) return;
-            }
-            const applied = tryOnAccessory(config, accessory.id, accessory.category);
-            if (!applied) throw new Error("No slot available for this accessory. Edit its slots in Locker.");
-            result = await renderPortrait({ config: applied.config });
-            replaced = applied.replaced;
-          } else {
-            result = await renderPortrait(code ? { code } : { config: baseConfig });
-            if (code) imported.current = { code, config: result.config };
-          }
-          if (!active) return;
-          setPreview(result);
-          setStatus(replaced ? "Preview replaces the last item in this category." : "");
-        } catch (error) {
-          if (active) {
-            setPreviewError(true);
-            setStatus(error instanceof Error ? error.message : "Unable to update the player preview.");
-          }
-        } finally {
-          if (active) setBusy(false);
-        }
-      });
-    }
+    decodeLocalLook(code).then(
+      config => { if (active) setDecoded({ code, config }); },
+      error => { if (active) setDecoded({ code, error: error instanceof Error ? error.message : "Unable to load this look." }); },
+    );
     return () => { active = false; };
-  }, [accessory, baseConfig, code, needsRender, retry]);
+  }, [code, retry]);
+
+  const previewConfig = useMemo(() => fittings.reduce(
+    (config, item) => previewShopAccessory(config, item.id, item.category),
+    activeBase ?? baseConfig,
+  ), [activeBase, baseConfig, fittings]);
+  const fittingTotal = fittings.reduce((sum, item) => sum + (item.price ?? 0), 0);
 
   const requirements = items.filter(item => isAccessory(item) && look?.accessories.includes(item.id));
   const total = requirements.reduce((sum, item) => sum + (item.price ?? 0), 0);
@@ -203,11 +152,23 @@ export function ShopCatalog({ items, looks, baseConfig }: {
   }
 
   function selectItem(item: ShopItem) {
-    if (item.id === selected?.id && item.category === selected.category) return;
-    setPreview(null);
     setSelected(item);
-    if (window.matchMedia("(max-width: 760px)").matches) {
-      player.current?.scrollIntoView({ block: "start" });
+    setStatus("");
+    if (!isAccessory(item) || openingLocker) return;
+    setFittings(current => current.some(entry => entry.id === item.id)
+      ? current.filter(entry => entry.id !== item.id)
+      : [...current.filter(entry => entry.category !== item.category), item]);
+  }
+
+  async function openCombination() {
+    setOpeningLocker(true);
+    setStatus("");
+    try {
+      const combinedCode = await encodeLocalLook(previewConfig);
+      window.location.assign(lockerHref(combinedCode));
+    } catch (error) {
+      setStatus(error instanceof Error ? error.message : "Could not open this combination in Locker.");
+      setOpeningLocker(false);
     }
   }
 
@@ -226,12 +187,12 @@ export function ShopCatalog({ items, looks, baseConfig }: {
         ))}
       </div>
 
-      <section ref={player} className={styles.preview} aria-label="Player try-on">
+      <section className={styles.preview} aria-label="Player try-on">
         <h1>Just Volleyball Shop</h1>
         <div className={styles.lookBar}>
           <label>Preview player
             <select value={look?.slug ?? (context.code ? "locker" : "")} onChange={event => {
-              setPreview(null);
+              setStatus("");
               const slug = event.target.value;
               setContext(current => ({ ...current, look: slug === "locker" ? "" : slug, code: slug === "locker" ? current.code : "" }));
               setRequiredOnly(false);
@@ -244,8 +205,17 @@ export function ShopCatalog({ items, looks, baseConfig }: {
           </label>
           <a href="/skins/">Browse skins</a>
         </div>
+        <div className={styles.previewToolbar}>
+          <label>Outfit
+            <select value={outfit} onChange={event => setOutfit(event.target.value)}>
+              <option value="uniform">Captain uniform</option>
+              <option value="casual">Gym outfit</option>
+            </select>
+          </label>
+          <span>Drag to rotate and tilt</span>
+        </div>
         <div className={styles.stage} aria-busy={busy}>
-          <LocalPlayerPreview config={preview?.config ?? baseConfig} orbit={orbit} onOrbit={setOrbit} onError={setStatus} />
+          <LocalPlayerPreview config={previewConfig} outfit={outfit} orbit={orbit} onOrbit={setOrbit} onError={setStatus} />
           <button className={styles.turnPlayer} type="button"
             onClick={turnPlayer}
             aria-label={backView ? "Show front of player" : "Show back of player"}>
@@ -259,20 +229,35 @@ export function ShopCatalog({ items, looks, baseConfig }: {
             <>
               <div><strong>{selected.name}</strong> <ChipPrice item={selected} /></div>
               {selected.requirement ? <p>{selected.requirement}</p> : null}
-              {isAccessory(selected) ? (
-                <div className={styles.actions}>
-                  <a href={lockerHref(code, selected.id)}>Open in Locker</a>
-                </div>
-              ) : <p>{selected.category === "effect" ? "Equip purchased effects in the in-game title editor." : "Equip unlocked titles in Profile → Edit Title."}</p>}
+              {!isAccessory(selected) ? <p>{selected.category === "effect" ? "Equip purchased effects in the in-game title editor." : "Equip unlocked titles in Profile → Edit Title."}</p> : null}
             </>
-          ) : (
-            <div className={styles.actions}>
-              <span>Select a shop item to preview</span>
-              <a href={lockerHref(code)}>Open Locker</a>
+          ) : <p>Try one accessory per category. Choosing another item in the same category replaces it.</p>}
+          {fittings.length ? (
+            <div className={styles.fittings}>
+              <div className={styles.fittingHeader}>
+                <h2>Try-on combination</h2>
+                <button type="button" disabled={openingLocker} onClick={() => { setFittings([]); setStatus(""); }}>Clear try-on</button>
+              </div>
+              <ul>
+                {fittings.map(item => (
+                  <li key={item.category}>
+                    <button type="button" disabled={openingLocker} onClick={() => selectItem(item)} aria-label={`Remove ${item.name} from try-on`}>
+                      {item.name}<span aria-hidden="true"> ×</span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+              <p>{fittings.length} selected · {chips.format(fittingTotal)} chips at listed prices</p>
             </div>
-          )}
-          <p className={styles.status} role="status">{status}</p>
-          <p className={styles.orbitHint}>Drag to rotate and tilt</p>
+          ) : null}
+          <div className={styles.actions}>
+            {fittings.length > 0 && !previewError ? (
+              <button type="button" disabled={busy || openingLocker} onClick={() => void openCombination()}>
+                {openingLocker ? "Opening Locker…" : "Open combination in Locker"}
+              </button>
+            ) : <a href={lockerHref(code)}>Open Locker</a>}
+          </div>
+          <p className={styles.status} role="status">{previewError || (busy ? "Loading look…" : status)}</p>
           {previewError ? <button type="button" onClick={() => setRetry(current => current + 1)}>Retry preview</button> : null}
         </div>
       </section>
@@ -318,7 +303,7 @@ export function ShopCatalog({ items, looks, baseConfig }: {
             <div className={styles.grid}>
               {results.slice(start, start + pageSize).map(item => (
                 <button key={`${item.category}/${item.id}`} type="button"
-                  aria-pressed={item.id === selected?.id && item.category === selected.category}
+                  aria-pressed={isAccessory(item) ? fittings.some(entry => entry.id === item.id) : item.id === selected?.id && item.category === selected.category}
                   className={styles.item} onClick={() => selectItem(item)}>
                   {isAccessory(item) ? (
                     <Image src={`/images/shop/${item.id}.webp`} width={240} height={240} unoptimized alt={`${item.name} accessory preview`} aria-hidden="true" />

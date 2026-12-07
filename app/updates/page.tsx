@@ -66,6 +66,7 @@ export default function Page() {
       {groups.map(group => <section key={group.id} id={group.id} className={styles.section}>
         <header><h2>{group.title}</h2><span>{group.label}</span></header>
         {group.id === "upcoming" && <p className={styles.note}>The November 22 development update describes the plans below. Any timing is a target and remains subject to testing and development.</p>}
+        {group.id === "upcoming" && <p className={styles.note}>December 7 status: Crow Gym, Snow Grass Court and new cosmetics are available from <a href="#patch-1-0-5">patch 1.0.5</a>. Ranked remains in development. The latest <a href="#patch-1-0-6">1.0.6 patch</a> focuses on Quickplay.</p>}
         <ul className={styles.entries}>{group.items.map(item => <li key={item.slug} id={item.slug}>
           <div className={styles.meta}><time dateTime={item.publishedAt}>{dateLabel(item.publishedAt)}</time>{item.version && <span>v{item.version}</span>}</div>
           <div><h3>{item.version ? `Patch ${item.version}` : item.slug === "future-updates-ranked-music" ? "Ranked, music & stability improvements" : item.slug === "new-player-tips" ? "New player tips & tricks" : item.title}</h3>

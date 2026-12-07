@@ -20,6 +20,14 @@ export function tryOnAccessory(config: LookConfig, id: string, category: Accesso
   };
 }
 
+export function previewShopAccessory(config: LookConfig, id: string, category: AccessoryCategory): LookConfig {
+  const raw = config.acc;
+  const entries = raw && typeof raw === "object" && !Array.isArray(raw) ? Object.entries(raw) : [];
+  const categorySlots = [category, `${category}2`, `${category}3`];
+  const accessories = Object.fromEntries(entries.filter(([slot]) => !categorySlots.includes(slot)));
+  return { ...config, acc: { ...accessories, [category]: { id } } };
+}
+
 export function shopHref(look?: string, item?: string) {
   const query = new URLSearchParams();
   if (look) query.set("look", look);

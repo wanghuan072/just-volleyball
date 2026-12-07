@@ -23,7 +23,7 @@ async function record(url, file, content) {
   if (url === "/tools/locker/") dependencies.push("components/locker-studio.tsx", "components/preview-orbit.tsx", "lib/orbit-atlas.ts");
   if (url === "/characters/shop/") dependencies.push("components/shop-catalog.tsx", "components/preview-orbit.tsx", "lib/orbit-atlas.ts");
   if (["/tools/locker/", "/characters/shop/"].includes(url)) {
-    dependencies.push("components/local-player-preview.tsx", "lib/local-face.ts", "lib/local-look.ts", "public/models/locker/index.json");
+    dependencies.push("components/local-player-preview.tsx", "data/accessory-hair-fit.json", "lib/local-face.ts", "lib/local-look.ts", "public/models/locker/index.json");
     const modelFiles = await readdir("public/models/locker", { recursive: true });
     dependencies.push(...modelFiles.filter(file => /\.(glb|json|png)$/.test(file)).map(file => "public/models/locker/" + file));
     dependencies.push("public/fonts/VarsityTeam-Bold.otf");

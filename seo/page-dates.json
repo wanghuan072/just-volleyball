@@ -1,7 +1,7 @@
 {
   "/": {
-    "lastModified": "2026-12-04T00:00:00.000Z",
-    "fingerprint": "9111845fede8c1b1ad156b1038ef4d96f3a6bcb6cc893eebaa38aaf0ef4923bb"
+    "lastModified": "2026-12-07T00:00:00.000Z",
+    "fingerprint": "a8e3105370866da245adcec88b62c3973d5c6c2fdc926cf389f3c7a8b6c908f6"
   },
   "/character-codes/how-to-create/": {
     "lastModified": "2026-12-05T00:00:00.000Z",
@@ -16,8 +16,8 @@
     "fingerprint": "d830dd151656f23b29ffc7ceef492bdfa4608a179408d5c08234c9cead8ab135"
   },
   "/characters/shop/": {
-    "lastModified": "2026-12-05T00:00:00.000Z",
-    "fingerprint": "3379ba6d909879ed9ab36322698ff32857c430b0270db53d6d6302fe1d1e2669"
+    "lastModified": "2026-12-07T00:00:00.000Z",
+    "fingerprint": "38e752dc9736f48ac7b5a9ca6ad888bd026d052d7f006fce515b81ef2599bc92"
   },
   "/characters/spectators/": {
     "lastModified": "2026-11-25T09:43:24.334Z",
@@ -28,8 +28,8 @@
     "fingerprint": "aeccc2efb2bb90c2a5318c8b681467b30b068793db7932f3f384e2c232a25edd"
   },
   "/discord/": {
-    "lastModified": "2026-11-25T09:43:24.334Z",
-    "fingerprint": "9c01c4260a7c4407cfceb7488d9261074fd6f0e3c05a7cad6d49699d87c107cd"
+    "lastModified": "2026-12-07T00:00:00.000Z",
+    "fingerprint": "8727dfd9dc2c82e415b45dbe4db8425bb7bb43e3a75f5feff4cc3e6130165358"
   },
   "/guides/": {
     "lastModified": "2026-12-05T00:00:00.000Z",
@@ -44,16 +44,16 @@
     "fingerprint": "09192df534a9082217b0c6b8376ff644dd17ad97d9af89fd6f94072828e6a9c5"
   },
   "/guides/controls/": {
-    "lastModified": "2026-12-04T00:00:00.000Z",
-    "fingerprint": "156a38347df60199fdfa13a4f3c632c41a5e6d63c3bb498c5ae5437049ae6d14"
+    "lastModified": "2026-12-07T00:00:00.000Z",
+    "fingerprint": "e45c862d918dc68f9846522999f828882452323a7a26b8b556eccf73b5c39e00"
   },
   "/guides/demo/": {
     "lastModified": "2026-12-04T00:00:00.000Z",
     "fingerprint": "92b5b83e14da3956d09c573d22a45f5ada684332db4a6e317972073808a966fc"
   },
   "/guides/online/": {
-    "lastModified": "2026-12-04T00:00:00.000Z",
-    "fingerprint": "55389d97a535474054a7fbd0bb2324bb603aa7043e06748e7e9712693cb17ebd"
+    "lastModified": "2026-12-07T00:00:00.000Z",
+    "fingerprint": "dcc0117c550a06d7ba8ba807098399b0fc5016fd4ff79f87f5bf694dbea75e01"
   },
   "/guides/release-date/": {
     "lastModified": "2026-12-04T00:00:00.000Z",
@@ -80,12 +80,12 @@
     "fingerprint": "6fa9eb6baf3c1305f6c9aa7ec33ed73e0561359d419d8131cbc3b1c77a8387fa"
   },
   "/mobile/": {
-    "lastModified": "2026-11-25T09:43:24.334Z",
-    "fingerprint": "8f7d4640daff7dba5e7a8816a3a3fe6ff6e8a0040ece4a402a6f2d9b1e9c7097"
+    "lastModified": "2026-12-07T00:00:00.000Z",
+    "fingerprint": "75e342a06a3ee1303a07bd9bae7540f7f1160e65a1320f106c0aae5693d8684c"
   },
   "/price/": {
-    "lastModified": "2026-11-25T09:43:24.334Z",
-    "fingerprint": "c05f885e63bb7916aa0136208d920fb4980aeafdcf22e42ee13a22f992d4f7d0"
+    "lastModified": "2026-12-07T00:00:00.000Z",
+    "fingerprint": "9aead64e9a1a8db066f5422fefe8871756b4dad4bff72f7c37d8a47c51ee56e6"
   },
   "/skins/": {
     "lastModified": "2026-12-05T00:00:00.000Z",
@@ -328,11 +328,11 @@
     "fingerprint": "4fecab503c757fdcaadcb8789e4015ddcc68211d9e9a64cc5625a251d0dbfd21"
   },
   "/tools/locker/": {
-    "lastModified": "2026-12-05T00:00:00.000Z",
-    "fingerprint": "26159a75c3d4f6ef94672f4d55b3f2bcb3bf7a24fdeaee800f087c24e3cf037b"
+    "lastModified": "2026-12-07T00:00:00.000Z",
+    "fingerprint": "d61e7143edc30f531424b1c58befb04ac1590ce0a6894caa71107a16cfa6b10b"
   },
   "/updates/": {
-    "lastModified": "2026-11-25T09:43:24.334Z",
-    "fingerprint": "742a67f3c5a0fcdb8ed908456532999c3989409344588183bbb7217ea5b7e9b1"
+    "lastModified": "2026-12-07T00:00:00.000Z",
+    "fingerprint": "2a9882127c45f62409fab488211de24cab352c27493405f4dca26f09bcf3d53b"
   }
 }

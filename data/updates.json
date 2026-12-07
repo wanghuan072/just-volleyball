@@ -1,5 +1,120 @@
 [
   {
+    "slug": "patch-1-0-6",
+    "title": "1.0.6",
+    "publishedAt": "2026-12-03",
+    "version": "1.0.6",
+    "summary": "More matchmaking fixes and a temporary removal of the solo option to avoid parties.",
+    "content": [
+      {
+        "heading": "Finding a match",
+        "text": "The developer adjusted matchmaking after reports of players being unable to find a game."
+      },
+      {
+        "heading": "Solo queue",
+        "text": "The option to avoid parties was temporarily removed while the developer investigates the matchmaking issues."
+      }
+    ],
+    "sourceUrl": "https://steamcommunity.com/games/5037200/announcements/detail/702160837624726034",
+    "updatedAt": "2026-12-07"
+  },
+  {
+    "slug": "patch-1-0-5",
+    "title": "1.0.5 Update Log",
+    "publishedAt": "2026-12-02",
+    "version": "1.0.5",
+    "summary": "The holiday update adds match gifts, Crow Gym, a snowy grass court and more outfit options.",
+    "content": [
+      {
+        "heading": "Holiday gifts and courts",
+        "text": "Playing matches can earn up to five gifts per day, with no event-exclusive rewards. Crow Gym joins the map list, and Grass Court gets a snow variation."
+      },
+      {
+        "heading": "Outfits and profile",
+        "text": "New headwear, accessories, titles and title effects were added. Players can pick different socks for each leg. The patch also raises the level cap and adds two voice lines."
+      },
+      {
+        "heading": "Quickplay",
+        "text": "The patch fixes lost match information during host migration and adjusts ping calculations and queue priorities. It introduced an option to avoid parties while solo queueing, which patch 1.0.6 later removed."
+      },
+      {
+        "heading": "Setting and serving",
+        "text": "A setter dump can trigger straight off a jump when forward is already held, subject to the configured hold duration. The set action is unavailable during a serve."
+      },
+      {
+        "heading": "Stability and ranked",
+        "text": "The patch includes crash fixes. Ranked remained in development, with Quickplay improvements taking priority."
+      }
+    ],
+    "sourceUrl": "https://store.steampowered.com/news/app/5037200/view/702160837624725505",
+    "updatedAt": "2026-12-07"
+  },
+  {
+    "slug": "patch-1-0-4-3",
+    "title": "1.0.4.3",
+    "publishedAt": "2026-11-26",
+    "version": "1.0.4.3",
+    "summary": "Party fixes for players who were losing their group while queueing or leaving a match.",
+    "content": [
+      {
+        "heading": "Party continuity",
+        "text": "The hotfix addressed several cases of parties disbanding during matchmaking or after players exited a match together."
+      },
+      {
+        "heading": "Profile achievement",
+        "text": "The achievement for playing with the developer belongs in the in-game profile category. A separate mini-patch removed its accidental listing under Steam achievements."
+      }
+    ],
+    "sourceUrl": "https://steamcommunity.com/app/5037200/allnews/",
+    "updatedAt": "2026-12-07"
+  },
+  {
+    "slug": "patch-1-0-4-2",
+    "title": "1.0.4.2 Hotfix",
+    "publishedAt": "2026-11-25",
+    "version": "1.0.4.2",
+    "summary": "The hotfix restores pre-charged dumps and puts set auto-fire under profile settings.",
+    "content": [
+      {
+        "heading": "Dump timing",
+        "text": "Pre-charged dumps work again. The forward-hold duration defaults to 0.15 seconds in this hotfix, with zero available for the earlier timing."
+      },
+      {
+        "heading": "Set auto-fire",
+        "text": "The setting moved to the player profile and starts enabled. Change it in the active profile if you prefer manual release."
+      }
+    ],
+    "sourceUrl": "https://steamcommunity.com/app/5037200/allnews/",
+    "updatedAt": "2026-12-07"
+  },
+  {
+    "slug": "patch-1-0-4",
+    "title": "1.0.4 Patch notes",
+    "publishedAt": "2026-11-25",
+    "version": "1.0.4",
+    "summary": "Quickplay gains queue priorities, three level tiers and improved host selection.",
+    "content": [
+      {
+        "heading": "Quickplay priorities",
+        "text": "Choose whether to favor queue time, match balance or ping. Matchmaking uses three level tiers and considers the full level range of players in a party."
+      },
+      {
+        "heading": "Career and progression",
+        "text": "Career gains filters, more titles become available, and daily and weekly goals and achievements award less XP."
+      },
+      {
+        "heading": "Performance and display",
+        "text": "The patch reduces CPU and bandwidth usage, adds manual monitor selection and stops automatically using compatibility mode after certain exits."
+      },
+      {
+        "heading": "Set behavior",
+        "text": "Charged sets can release automatically when the ball is about to leave reach. Later hotfixes change dump timing and make auto-fire a profile option."
+      }
+    ],
+    "sourceUrl": "https://steamcommunity.com/app/5037200/allnews/",
+    "updatedAt": "2026-12-07"
+  },
+  {
     "slug": "future-updates-ranked-music",
     "title": "Ranked, Additonal Music, Bug fixes - Future Update Yapping",
     "publishedAt": "2026-11-23T00:12:27+08:00",

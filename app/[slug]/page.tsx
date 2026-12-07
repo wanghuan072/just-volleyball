@@ -57,6 +57,7 @@ async function InfoContent({params}:{params:Promise<{slug:string}>}) {
         <h2>Playing through a host PC</h2><p>Steam streaming can let a compatible device display a game running on a host computer. The host still runs the Windows game; the receiving device sends inputs and receives the video stream. Test your connection and controls before arranging a session.</p>
         <h2>Playing with friends</h2><p>For separate online clients, use compatible game versions and a supported installation. Remote Play Together can instead stream a supported local session from the owner’s PC. Check the intended input assignment for every player.</p>
         <p><a href="/guides/online/">Compare online, LAN and shared play →</a></p>
+        <h2>Steam Deck</h2><p>The developer reported improved Steam Deck support with <a href="/updates/#patch-1-0-5">the holiday update</a>. As checked on December 7, 2026, Steam lists the game’s Deck compatibility as Unknown. Check the current rating on the Steam store if Deck is your main device.</p>
       </>}
       <Faq items={slug==="price" ? [["Is the price the same everywhere?","Steam prices and promotions can vary by region. Confirm the final amount at checkout."],["Where can I see release information?","The Updates page includes Release & Price and patch history."]] : [["Can this website change my game account?","No. Contact the game or platform support route for purchases, licenses and account problems."]]}/>
     </Panel>

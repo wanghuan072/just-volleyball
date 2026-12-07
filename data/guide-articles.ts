@@ -250,11 +250,33 @@ const illustrations: Record<string, Record<number, NonNullable<Guide["sections"]
   online: { 3: { src: "/images/game/steam-arena.webp", alt: "Just Volleyball indoor team match", caption: "Agree on teams and session settings before the first round." } }
 };
 
+const patchFollowups: Record<string, Guide["sections"]> = {
+  controls: [
+    {
+      heading: "Setting and serving after patch 1.0.5",
+      paragraphs: [
+        "During a serve, use the serving prompts. The regular set action is unavailable in that phase. Practice the serve and an ordinary second-contact set separately so you can tell which input the game expects.",
+        "A setter dump can start immediately after takeoff if you were already holding your forward input. If the dump fires later than you expect, check the forward-hold duration in your active profile. Set auto-fire is a separate profile option that affects charged sets near the edge of your reach.",
+      ],
+    },
+  ],
+  online: [
+    {
+      heading: "Quickplay priorities and solo queue in patch 1.0.6",
+      paragraphs: [
+        "Quickplay lets you prioritize queue time, match balance or ping. If a queue is taking a while, check which priority and team sizes you selected before trying again. A party can span several matchmaking level tiers, depending on the lowest and highest levels in the group.",
+        "The solo option to avoid parties appeared in 1.0.5 and was temporarily removed in 1.0.6. If a guide or screenshot still shows it, check the version first. For a guaranteed match with your group, arrange a custom lobby. Ranked was still in development when the holiday patch was announced.",
+      ],
+    },
+  ],
+};
+
 export const guides: Guide[] = articles.map(guide => ({
   ...guide,
   sections: [
     ...guide.sections.map((section, index) => ({ ...section, image: illustrations[guide.slug]?.[index] })),
     ...expandedSections[guide.slug],
+    ...(patchFollowups[guide.slug] ?? []),
   ],
 }));
 

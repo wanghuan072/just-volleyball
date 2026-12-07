@@ -5,6 +5,7 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import assets from "@/public/models/locker/index.json";
 import catalog from "@/data/locker-catalog.json";
+import accessoryHairFit from "@/data/accessory-hair-fit.json";
 import { paintFace } from "@/lib/local-face";
 import type { Look } from "@/lib/local-look";
 import type { Orbit } from "@/lib/orbit-atlas";
@@ -48,9 +49,109 @@ const num = (c: Look, k: string, d = 0.5) =>
 const color = (value: unknown, fallback: string) =>
   new THREE.Color("#" + String(value ?? fallback).replace(/^#/, ""));
 const radians = (v: number) => (v * Math.PI) / 180;
+
+function tuckHairUnderCap(hair: THREE.Group, cap: THREE.Group) {
+  cap.updateWorldMatrix(true, true);
+  const brim = new THREE.Box3().setFromObject(cap).min.y;
+  const surface = new THREE.MeshBasicMaterial({ side: THREE.DoubleSide });
+  const capMeshes: THREE.Mesh[] = [];
+  cap.traverse(node => {
+    if (!(node instanceof THREE.Mesh) || !node.visible) return;
+    const mesh = new THREE.Mesh(node.geometry, surface);
+    mesh.matrixWorld.copy(node.matrixWorld);
+    capMeshes.push(mesh);
+  });
+  const ray = new THREE.Raycaster();
+  const origin = new THREE.Vector3(0, 1.5, 0);
+  const point = new THREE.Vector3();
+  const direction = new THREE.Vector3();
+  const hits: THREE.Intersection[] = [];
+
+  hair.traverse(node => {
+    if (!(node instanceof THREE.Mesh) || !node.visible) return;
+    let geometry = node.geometry;
+    let positions = geometry.getAttribute("position");
+    const inverse = node.matrixWorld.clone().invert();
+    for (let i = 0; i < positions.count; i++) {
+      point.fromBufferAttribute(positions, i).applyMatrix4(node.matrixWorld);
+      if (point.y < brim - 0.006) continue;
+      direction.subVectors(point, origin);
+      const radius = direction.length();
+      ray.set(origin, direction.normalize());
+      ray.far = radius + 0.024;
+      hits.length = 0;
+      ray.intersectObjects(capMeshes, false, hits);
+      const hit = hits[0];
+      if (!hit) continue;
+      // Leave room for the hair's ink outline as well as the hair surface.
+      const tuckedRadius = hit.distance - 0.024;
+      if (tuckedRadius >= radius) continue;
+      if (!node.userData.fittedHairGeometry) {
+        geometry = geometry.clone();
+        node.geometry = geometry;
+        node.userData.fittedHairGeometry = true;
+        positions = geometry.getAttribute("position");
+      }
+      point.copy(origin).addScaledVector(direction, tuckedRadius).applyMatrix4(inverse);
+      positions.setXYZ(i, point.x, point.y, point.z);
+    }
+    if (node.userData.fittedHairGeometry) {
+      positions.needsUpdate = true;
+      geometry.computeBoundingBox();
+      geometry.computeBoundingSphere();
+    }
+  });
+  surface.dispose();
+}
+
+function fitHeadwear(parts: { object: THREE.Group; kind: string; item?: Look }[]) {
+  const hair = parts.find(part => part.kind === "hair")?.object;
+  const headwear = parts.filter(part => part.item && /^head[23]?$/.test(part.kind));
+  if (!headwear.length) return;
+
+  const fitMode = (item?: Look) =>
+    accessoryHairFit[String(item?.id) as keyof typeof accessoryHairFit];
+  const covered = headwear.some(part => fitMode(part.item) === "full_covered");
+  if (covered && hair) hair.visible = false;
+  const hairBounds = hair?.visible ? new THREE.Box3().setFromObject(hair) : undefined;
+  const hairSize = hairBounds?.getSize(new THREE.Vector3());
+
+  for (const { object, item } of headwear) {
+    if (!item) continue;
+    if (item.id === "achromatic" && num(item, "pz") === 0.5) {
+      // The spikes frame the back of the head. Clear the hair at the ring.
+      const rear = new THREE.Vector3(0, 0, -0.075).applyEuler(object.rotation);
+      object.position.add(rear);
+      continue;
+    }
+    if (!hairBounds || !hairSize || hairBounds.isEmpty()) continue;
+    const mode = fitMode(item);
+    if (mode !== "fit" && mode !== "sit") continue;
+    const bounds = new THREE.Box3().setFromObject(object);
+    if (bounds.isEmpty()) continue;
+
+    // Keep deliberate placement and scale edits from imported or saved looks.
+    if (mode === "sit" && num(item, "py") === 0.5) {
+      object.position.y += THREE.MathUtils.clamp(hairBounds.max.y - bounds.min.y, 0, 0.09);
+    }
+    if (mode === "fit" && ["sc", "sx", "sz"].every(key => num(item, key) === 0.5)) {
+      const size = bounds.getSize(new THREE.Vector3());
+      const clearance = THREE.MathUtils.clamp(
+        Math.max(hairSize.x / Math.max(size.x, 0.01), hairSize.z / Math.max(size.z, 0.01)),
+        1,
+        1.14,
+      );
+      object.scale.x *= clearance;
+      object.scale.z *= clearance;
+    }
+    if (mode === "fit" && hair?.visible) tuckHairUnderCap(hair, object);
+  }
+}
+
 function dispose(group: THREE.Object3D) {
   group.traverse((o) => {
     if (o instanceof THREE.Mesh) {
+      if (o.userData.fittedHairGeometry) o.geometry.dispose();
       for (const material of Array.isArray(o.material)
         ? o.material
         : [o.material])
@@ -415,7 +516,7 @@ export function LocalPlayerPreview({
               ? node.material.map(convert)
               : convert(node.material);
             if (node.name.includes("hood"))
-              node.visible = outfit !== "uniform" && Number(config.gsh) === 3;
+              node.visible = outfit !== "uniform" && Number(gear.gsh) === 3;
             if (node.name.includes("sockmesh"))
               node.visible = gear.gso !== false;
             if (node.name.includes("kneepad")) {
@@ -458,6 +559,28 @@ export function LocalPlayerPreview({
               scale * (0.5 + num(item, "sz")),
             );
             if (item.fl) object.scale.x *= -1;
+            if (
+              item.id === "backscythe" &&
+              hair &&
+              ["px", "py", "pz", "rx", "ry", "rz", "sc", "sx", "sy", "sz"].every(
+                key => num(item, key) === 0.5,
+              ) &&
+              !item.back
+            ) {
+              // Keep the upper blade behind the hair on the default mount.
+              object.position.z -= 0.065;
+            }
+            if (
+              outfit !== "uniform" &&
+              Number(gear.gsh) === 3 &&
+              item.id === "batwings" &&
+              ["py", "pz", "rx", "ry", "rz"].every(key => num(item, key) === 0.5) &&
+              !item.back
+            ) {
+              // The gym hoodie adds bulk at the wing roots behind the shoulders.
+              object.position.y -= 0.018;
+              object.position.z -= 0.045;
+            }
           }
           if (kind === "hair" && config.hfl) object.scale.x *= -1;
           if (kind === "beard") {
@@ -485,6 +608,9 @@ export function LocalPlayerPreview({
           }
           s.root.add(object);
         }
+        s.root.scale.setScalar(1);
+        s.root.updateMatrixWorld(true);
+        fitHeadwear(parts);
         s.root.scale.setScalar(1 + (num(config, "h") - 0.5) * 0.12);
         s.root.updateMatrixWorld(true);
         const meshes: THREE.Mesh[] = [];
@@ -492,7 +618,7 @@ export function LocalPlayerPreview({
           if (node instanceof THREE.Mesh) meshes.push(node);
         });
         for (const mesh of meshes) {
-          if (!mesh.visible || /number|face__/i.test(mesh.name)) continue;
+          if (!mesh.visible || mesh.parent?.visible === false || /number|face__/i.test(mesh.name)) continue;
           const materials = Array.isArray(mesh.material)
             ? mesh.material
             : [mesh.material];
