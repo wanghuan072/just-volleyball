@@ -1,6 +1,9 @@
 import { catalog, type Query } from "@/lib/catalog";
+import { cookies } from "next/headers";
 import { skins } from "@/lib/content";
+import { skinLikesConfigured, skinLikeSnapshot, voterCookie, voterKey } from "@/lib/skin-likes";
 import { SkinCard } from "./shared";
+import { SkinLikeButton } from "./skin-like-button";
 import styles from "@/styles/site.module.css";
 
 const tagCounts = new Map<string, number>();
@@ -19,7 +22,12 @@ export async function Catalog({
   searchParams: Promise<Query>;
   category?: string;
 }) {
-  const result = catalog(await searchParams, category);
+  const query = await searchParams;
+  const configured = skinLikesConfigured();
+  const votes = configured
+    ? await skinLikeSnapshot(voterKey((await cookies()).get(voterCookie)?.value))
+    : null;
+  const result = catalog(query, category, skins, 20, votes ?? undefined);
   const base = category ? `/skins/${category}/` : "/skins/";
   function filterUrl(tag: string, page = 1) {
     const params = new URLSearchParams();
@@ -51,6 +59,7 @@ export async function Catalog({
           <select id="sort" name="sort" defaultValue={result.sort}>
             <option value="curated">Featured</option>
             <option value="name">Name A–Z</option>
+            {votes && <option value="likes">Most liked</option>}
           </select>
         </div>
         <button type="submit" className={styles.primaryButton}>Find skins</button>
@@ -67,9 +76,15 @@ export async function Catalog({
         <span>{result.total} {result.total === 1 ? "skin" : "skins"} · Page {result.page} of {result.pages}</span>
         {(result.search || result.tag || result.sort !== "curated") && <a href={base}>Reset filters</a>}
       </div>
+      {configured && !votes && <p role="status">Skin voting is temporarily unavailable.</p>}
       {result.items.length ? (
         <div className={`${styles.catalogGrid} ${styles.catalogListingGrid}`}>
-          {result.items.map(skin => <SkinCard key={skin.id} skin={skin} />)}
+          {result.items.map(skin => {
+            const vote = votes?.get(skin.slug);
+            return <SkinCard key={skin.id} skin={skin} action={votes && (
+              <SkinLikeButton slug={skin.slug} name={skin.name} count={vote?.count ?? 0} liked={vote?.liked ?? false} />
+            )} />;
+          })}
         </div>
       ) : (
         <div className={styles.empty}>

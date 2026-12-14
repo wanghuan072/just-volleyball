@@ -520,6 +520,43 @@
   font-size: 0.75rem;
   color: #4d607c;
 }
+.skinCardActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 6px;
+}
+.skinLikeControl {
+  display: grid;
+  justify-items: start;
+  gap: 4px;
+}
+.skinLikeButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 32px;
+  padding: 4px 8px;
+  border: 1px solid #a8c3fa;
+  border-radius: 10px;
+  background: #edf4ff;
+  color: #143e9d;
+  font-size: 0.75rem;
+  font-weight: 800;
+}
+.skinLikeButton span {
+  font-size: 1.1rem;
+  line-height: 1;
+}
+.skinLikeButton:hover,
+.skinLikeButton[aria-pressed="true"] {
+  background: #ffe8ed;
+  border-color: #eaa6b5;
+  color: #a12144;
+}
+.skinLikeButton:disabled {
+  cursor: wait;
+}
 .copyWrap {
   max-width: 100%;
 }

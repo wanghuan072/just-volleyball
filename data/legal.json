@@ -68,6 +68,13 @@
           "Where consent is required for advertising or optional tracking, those choices must be presented before the relevant processing. For Google advertising in the EEA, the United Kingdom and Switzerland, the required certified consent management platform and applicable consent settings must be configured before serving ads there. This policy text is not a consent interface and does not claim that a certified CMP has already been activated. If no consent control is available on a page, contact support@justvolleyball.app about the current configuration before relying on an optional tracking choice.",
           "The public tools do not request precise device location. Appearance codes and locally stored presets are not a cloud backup or a connection to your Steam account. For questions about tags, cookies, local presets or information you sent by email, contact support@justvolleyball.app."
         ]
+      },
+      {
+        "heading": "Community skin votes",
+        "paragraphs": [
+          "When you first use the Like button, the site sets a random voting cookie in your browser for up to one year. The voting database stores a hashed version of the cookie identifier, the skin you voted for and the vote time. Visitors see the total vote count for each skin. To prevent rapid repeat requests, the voting service uses temporary hashed network or browser identifiers for rate limits.",
+          "Use the Like button again to remove your vote. If you clear the voting cookie first, this browser can no longer identify the earlier vote to remove it. Voting is optional and does not require a Steam account or an email address."
+        ]
       }
     ]
   },

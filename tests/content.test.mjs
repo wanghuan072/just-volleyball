@@ -247,6 +247,16 @@ test("combined catalog search and category, no matches and alphabetic sorting", 
   );
   assert.equal(catalog({}, "anime").total, skins.length);
 });
+test("most liked sorts all matching skins before pagination and keeps curated ties", () => {
+  const matching = skins.filter(skin => skin.tags.includes("anime"));
+  const recent = matching.at(-1);
+  const tally = new Map([[recent.slug, { count: 4 }]]);
+  assert.deepEqual(publishedCatalog({ sort: "likes", category: "anime" }, "", matching, 2, tally).items.map(skin => skin.slug),
+    [recent.slug, matching[0].slug]);
+  assert.equal(publishedCatalog({ sort: "likes", page: "2", category: "anime" }, "", matching, 2, tally).items[0].slug,
+    matching[1].slug);
+  assert.equal(catalog({ sort: "likes" }).sort, "curated");
+});
 test("pagination clamps malformed bounds and resets when filtering removes the previous page", () => {
   assert.equal(catalog({ page: "-20" }).page, 1);
   assert.equal(catalog({ page: "999" }).page, 2);

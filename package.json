@@ -14,9 +14,11 @@
     "indexnow:check": "node scripts/run-indexnow.mjs",
     "indexnow:send": "node scripts/run-indexnow.mjs --send",
     "seo:dates": "node scripts/update-sitemap-dates.mjs",
+    "db:migrate": "node --env-file-if-exists=.env.local scripts/migrate-skin-likes.mjs",
     "seo:check": "node scripts/verify-seo.mjs"
   },
   "dependencies": {
+    "@neondatabase/serverless": "^1.2.2",
     "next": "16.4.6",
     "react": "19.3.0",
     "react-dom": "19.3.0",

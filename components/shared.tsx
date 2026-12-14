@@ -106,9 +106,11 @@ export function Panel({
 export function SkinCard({
   skin,
   compact = false,
+  action,
 }: {
   skin: Skin;
   compact?: boolean;
+  action?: React.ReactNode;
 }) {
   return (
     <article
@@ -135,7 +137,12 @@ export function SkinCard({
         {!compact && (
           <small>{skin.creator ? `Posted by ${skin.creator}` : "Community submission"}</small>
         )}
-        <CopyButton code={skin.code} />
+        {action ? (
+          <div className={styles.skinCardActions}>
+            <CopyButton code={skin.code} />
+            {action}
+          </div>
+        ) : <CopyButton code={skin.code} />}
       </div>
     </article>
   );
