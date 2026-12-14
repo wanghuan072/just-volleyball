@@ -18,7 +18,7 @@ export function voterKey(token?: string) {
     : null;
 }
 
-export async function skinLikeSnapshot(voter: string | null) {
+export async function skinLikeSnapshot(voter: string | null, slug: string | null = null) {
   const url = databaseUrl();
   if (!url) return null;
 
@@ -27,7 +27,9 @@ export async function skinLikeSnapshot(voter: string | null) {
     const rows = await sql`
       SELECT skin_slug, count(*)::int AS count,
         coalesce(bool_or(voter_key = ${voter}), false) AS liked
-      FROM skin_likes GROUP BY skin_slug
+      FROM skin_likes
+      WHERE ${slug}::text IS NULL OR skin_slug = ${slug}
+      GROUP BY skin_slug
     `;
     return new Map(rows.map(row => [String(row.skin_slug), {
       count: Number(row.count),

@@ -1,6 +1,7 @@
 import pageDates from "@/seo/page-dates.json";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import { cookies } from "next/headers";
 import { skins, findSkin } from "@/lib/content";
 import { metadata as makeMetadata, siteUrl } from "@/lib/site";
 import {
@@ -15,11 +16,21 @@ import {
 import { PortraitImage } from "@/components/portrait-image";
 import { CopyButton } from "@/components/interactive";
 import { Catalog } from "@/components/catalog";
+import { SkinLikeButton } from "@/components/skin-like-button";
+import { skinLikesConfigured, skinLikeSnapshot, voterCookie, voterKey } from "@/lib/skin-likes";
 import type { Query } from "@/lib/catalog";
 import { listMetadata } from "@/lib/list-metadata";
 import { shopHref } from "@/lib/shop-look";
 import styles from "@/styles/site.module.css";
 export const instant = false;
+
+async function SkinLike({ slug, name }: { slug: string; name: string }) {
+  const votes = skinLikesConfigured()
+    ? await skinLikeSnapshot(voterKey((await cookies()).get(voterCookie)?.value), slug)
+    : null;
+  const vote = votes?.get(slug);
+  return <SkinLikeButton slug={slug} name={name} count={votes ? (vote?.count ?? 0) : undefined} liked={vote?.liked ?? false} />;
+}
 
 export function generateStaticParams() { return [...skins.map(s => ({slug:s.slug})), {slug:"anime"}, {slug:"haikyuu"}]; }
 export async function generateMetadata({
@@ -130,6 +141,9 @@ async function SkinContent({
                 <a key={tag} href={tag === "anime" || tag === "haikyuu" ? `/skins/${tag}/` : `/skins/?${new URLSearchParams({ category: tag })}`}>#{tag}</a>
               ))}
             </div>
+            <Suspense fallback={null}>
+              <SkinLike slug={skin.slug} name={skin.name} />
+            </Suspense>
           </header>
           <div className={styles.codeBox}>
             <h2>Just Volleyball Character Code</h2>

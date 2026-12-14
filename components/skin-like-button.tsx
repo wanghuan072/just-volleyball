@@ -9,7 +9,7 @@ let voteSession: Promise<Response> | undefined;
 export function SkinLikeButton({ slug, name, count, liked }: {
   slug: string;
   name: string;
-  count: number;
+  count?: number;
   liked: boolean;
 }) {
   const [vote, setVote] = useState({ count, liked });
@@ -17,8 +17,8 @@ export function SkinLikeButton({ slug, name, count, liked }: {
   const [error, setError] = useState("");
 
   async function update() {
-    if (pending) return;
     const previous = vote;
+    if (pending || previous.count === undefined) return;
     const nextLiked = !previous.liked;
     setPending(true);
     setError("");
@@ -51,12 +51,15 @@ export function SkinLikeButton({ slug, name, count, liked }: {
 
   return (
     <div className={styles.skinLikeControl}>
-      <button type="button" className={styles.skinLikeButton} aria-label={`Like ${name}, ${vote.count} ${vote.count === 1 ? "vote" : "votes"}`}
-        title={vote.liked ? "Remove like" : "Like this skin"} aria-pressed={vote.liked} disabled={pending} onClick={update}>
-        <span aria-hidden="true">{vote.liked ? "♥" : "♡"}</span>
-        {vote.count}
+      <button type="button" className={styles.skinLikeButton} aria-label={vote.count === undefined ? `Like ${name}` : `Like ${name}, ${vote.count} ${vote.count === 1 ? "like" : "likes"}`}
+        title={vote.liked ? "Remove like" : "Like this skin"} aria-pressed={vote.liked} disabled={pending || vote.count === undefined} onClick={update}>
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill={vote.liked ? "currentColor" : "none"} stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round">
+          <path d="M12 21s-8-4.9-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6.1-8 11-8 11Z" />
+        </svg>
+        <span>{vote.liked ? "Liked" : "Like this skin"}</span>
+        {vote.count !== undefined && <span className={styles.skinLikeCount}>{vote.count}</span>}
       </button>
-      {error && <small role="status">{error}</small>}
+      {vote.count === undefined ? <small>Voting is currently unavailable.</small> : error && <small role="status">{error}</small>}
     </div>
   );
 }
