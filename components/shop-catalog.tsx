@@ -3,11 +3,9 @@
 import Image from "next/image";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Icon } from "./icon";
-import { frontOrbit } from "./preview-orbit";
-import dynamic from "next/dynamic";
-const LocalPlayerPreview = dynamic(() => import("./local-player-preview").then(module => module.LocalPlayerPreview), { ssr: false });
+import { SkinStage } from "./skin-stage";
 import { decodeLocalLook, encodeLocalLook } from "@/lib/local-look";
-import { lockerHref, previewShopAccessory, shopHref, type AccessoryCategory } from "@/lib/shop-look";
+import { lockerHref, previewShopAccessory, readLookOutfit, shopHref, type AccessoryCategory, type LookOutfit } from "@/lib/shop-look";
 import styles from "@/styles/shop.module.css";
 
 const categories = [
@@ -30,10 +28,6 @@ export type ShopLook = {
   slug: string;
   name: string;
   code: string;
-  image: string;
-  width: number;
-  height: number;
-  bounds: number[];
   accessories: string[];
 };
 
@@ -58,6 +52,7 @@ export function ShopCatalog({ items, looks, baseConfig }: {
   baseConfig: Record<string, unknown>;
 }) {
   const [context, setContext] = useState<Context>({ look: "", code: "" });
+  const [contextReady, setContextReady] = useState(false);
   const [category, setCategory] = useState<ShopItem["category"]>("head");
   const [query, setQuery] = useState("");
   const [sort, setSort] = useState("default");
@@ -67,9 +62,8 @@ export function ShopCatalog({ items, looks, baseConfig }: {
   const [selected, setSelected] = useState<ShopItem | null>(null);
   const [fittings, setFittings] = useState<Accessory[]>([]);
   const [decoded, setDecoded] = useState<{ code: string; config?: Record<string, unknown>; error?: string }>();
-  const [outfit, setOutfit] = useState("uniform");
+  const [outfit, setOutfit] = useState<LookOutfit>("uniform");
   const [openingLocker, setOpeningLocker] = useState(false);
-  const [orbit, setOrbit] = useState(frontOrbit);
   const [retry, setRetry] = useState(0);
   const [status, setStatus] = useState("");
   const list = useRef<HTMLDivElement>(null);
@@ -78,25 +72,29 @@ export function ShopCatalog({ items, looks, baseConfig }: {
     const look = looks.find(candidate => candidate.slug === params.get("look"));
     const item = items.find(candidate => isAccessory(candidate) && candidate.id === params.get("item"));
     const code = params.get("code") ?? "";
+    const outfit = readLookOutfit(params.get("outfit"));
+    const resetNavigation = (event: PageTransitionEvent) => { if (event.persisted) setOpeningLocker(false); };
+    window.addEventListener("pageshow", resetNavigation);
     let active = true;
     queueMicrotask(() => {
       if (!active) return;
       setContext({ look: look?.slug ?? "", code: code.length <= 16388 ? code : "" });
+      setOutfit(outfit);
+      setContextReady(true);
       if (item && isAccessory(item)) {
         setCategory(item.category);
         setSelected(item);
-        setFittings([item]);
+        if (!look?.accessories.includes(item.id)) setFittings([item]);
         setQuery(item.name);
       } else if (look?.accessories.length) {
         setRequiredOnly(true);
       }
     });
-    return () => { active = false; };
+    return () => { active = false; window.removeEventListener("pageshow", resetNavigation); };
   }, [items, looks]);
 
   const look = looks.find(candidate => candidate.slug === context.look);
   const code = look?.code ?? context.code;
-  const backView = Math.abs(orbit.yaw) > 90;
   const activeBase = code ? (decoded?.code === code ? decoded.config : undefined) : baseConfig;
   const previewError = code && decoded?.code === code ? decoded.error : undefined;
   const busy = Boolean(code && !activeBase && !previewError);
@@ -146,15 +144,21 @@ export function ShopCatalog({ items, looks, baseConfig }: {
     changePage(1);
   }
 
-  function changePage(next: number) {
+  function changePage(next: number, reveal = false) {
     setPage(next);
-    if (list.current) list.current.scrollTop = 0;
+    if (reveal) list.current?.scrollIntoView({ block: "start" });
   }
 
   function selectItem(item: ShopItem) {
     setSelected(item);
     setStatus("");
     if (!isAccessory(item) || openingLocker) return;
+    if (look?.accessories.includes(item.id)) {
+      setFittings(current => current.some(entry => entry.category === item.category)
+        ? current.filter(entry => entry.category !== item.category)
+        : current);
+      return;
+    }
     setFittings(current => current.some(entry => entry.id === item.id)
       ? current.filter(entry => entry.id !== item.id)
       : [...current.filter(entry => entry.category !== item.category), item]);
@@ -165,36 +169,28 @@ export function ShopCatalog({ items, looks, baseConfig }: {
     setStatus("");
     try {
       const combinedCode = await encodeLocalLook(previewConfig);
-      window.location.assign(lockerHref(combinedCode));
+      window.location.assign(lockerHref(combinedCode, undefined, outfit));
     } catch (error) {
       setStatus(error instanceof Error ? error.message : "Could not open this combination in Locker.");
       setOpeningLocker(false);
     }
   }
 
-  function turnPlayer() {
-    setOrbit(current => ({ ...current, yaw: backView ? 0 : -180 }));
-  }
-
   return (
     <div className={styles.shop}>
-      <div className={styles.rail} role="group" aria-label="Shop categories">
-        {categories.map(([id, label, icon]) => (
-          <button key={id} type="button" aria-pressed={!requiredOnly && category === id} onClick={() => changeShelf(id)}>
-            <Icon name={icon} />
-            {label}
-          </button>
-        ))}
-      </div>
-
-      <section className={styles.preview} aria-label="Player try-on">
+      <header className={styles.shopHeading}>
         <h1>Just Volleyball Shop</h1>
+        <a href="/skins/">Browse skins <span aria-hidden="true">→</span></a>
+      </header>
+
+      <section id="shop-player" className={styles.preview} aria-label="Player try-on">
         <div className={styles.lookBar}>
           <label>Preview player
             <select value={look?.slug ?? (context.code ? "locker" : "")} onChange={event => {
               setStatus("");
               const slug = event.target.value;
               setContext(current => ({ ...current, look: slug === "locker" ? "" : slug, code: slug === "locker" ? current.code : "" }));
+              setFittings([]);
               setRequiredOnly(false);
               changePage(1);
             }}>
@@ -203,26 +199,18 @@ export function ShopCatalog({ items, looks, baseConfig }: {
               {looks.map(entry => <option key={entry.slug} value={entry.slug}>{entry.name}</option>)}
             </select>
           </label>
-          <a href="/skins/">Browse skins</a>
-        </div>
-        <div className={styles.previewToolbar}>
           <label>Outfit
-            <select value={outfit} onChange={event => setOutfit(event.target.value)}>
+            <select value={outfit} onChange={event => setOutfit(readLookOutfit(event.target.value))}>
               <option value="uniform">Captain uniform</option>
               <option value="casual">Gym outfit</option>
+              <option value="pinny">Training pinny</option>
             </select>
           </label>
-          <span>Drag to rotate and tilt</span>
         </div>
-        <div className={styles.stage} aria-busy={busy}>
-          <LocalPlayerPreview config={previewConfig} outfit={outfit} orbit={orbit} onOrbit={setOrbit} onError={setStatus} />
-          <button className={styles.turnPlayer} type="button"
-            onClick={turnPlayer}
-            aria-label={backView ? "Show front of player" : "Show back of player"}>
-            <span aria-hidden="true">↻ {backView ? "Front view" : "Back view"}</span>
-          </button>
-          {selected?.category === "title" ? <span className={styles.playerTitle}>{selected.name}</span> : null}
-        </div>
+        <SkinStage config={contextReady && !busy && !previewError ? previewConfig : null}
+          outfit={outfit} loading={!contextReady || busy} emptyMessage={previewError}
+          viewportClassName={styles.stage}
+          overlay={selected?.category === "title" ? <span className={styles.playerTitle}>{selected.name}</span> : null} />
 
         <div className={styles.selection}>
           {selected ? (
@@ -253,9 +241,9 @@ export function ShopCatalog({ items, looks, baseConfig }: {
           <div className={styles.actions}>
             {fittings.length > 0 && !previewError ? (
               <button type="button" disabled={busy || openingLocker} onClick={() => void openCombination()}>
-                {openingLocker ? "Opening Locker…" : "Open combination in Locker"}
+                {openingLocker ? "Opening Locker…" : "Edit this combination in Locker"}
               </button>
-            ) : <a href={lockerHref(code)}>Open Locker</a>}
+            ) : <a href={lockerHref(previewError ? undefined : code, undefined, outfit)}>Edit player in Locker</a>}
           </div>
           <p className={styles.status} role="status">{previewError || (busy ? "Loading look…" : status)}</p>
           {previewError ? <button type="button" onClick={() => setRetry(current => current + 1)}>Retry preview</button> : null}
@@ -264,7 +252,11 @@ export function ShopCatalog({ items, looks, baseConfig }: {
 
       <section className={styles.shelf} aria-label="Shop inventory">
         <header className={styles.shelfHeader}>
-          <h2>{requiredOnly ? "Required accessories" : categories.find(([id]) => id === category)?.[1]}</h2>
+          <div className={styles.shelfTitle}>
+            <h2>{requiredOnly ? "Required accessories" : "Shop inventory"}</h2>
+            <span aria-live="polite">{results.length} items</span>
+            <a className={styles.viewPlayer} href="#shop-player">View player ↑</a>
+          </div>
           {look && requirements.length ? (
             <div className={styles.requirements}>
               <a href={`/skins/${look.slug}/`}>{look.name}</a>
@@ -276,6 +268,14 @@ export function ShopCatalog({ items, looks, baseConfig }: {
               }}>{requirements.length} required · {chips.format(total)} chips</button>
             </div>
           ) : null}
+          <div className={styles.rail} role="group" aria-label="Shop categories">
+            {categories.map(([id, label, icon]) => (
+              <button key={id} type="button" aria-pressed={!requiredOnly && category === id} onClick={() => changeShelf(id)}>
+                <Icon name={icon} />
+                {label}
+              </button>
+            ))}
+          </div>
           <div className={styles.controls}>
             <input aria-label="Search Shop" type="search" placeholder="Search items" value={query} onChange={event => {
               setQuery(event.target.value);
@@ -316,12 +316,11 @@ export function ShopCatalog({ items, looks, baseConfig }: {
           ) : <p className={styles.empty}>No items match your search.</p>}
         </div>
         <footer className={styles.shelfFooter}>
-          <span aria-live="polite">{results.length} items</span>
           {pageCount > 1 ? (
             <div className={styles.actions}>
-              <button type="button" disabled={page === 1} onClick={() => changePage(page - 1)}>Previous</button>
+              <button type="button" disabled={page === 1} onClick={() => changePage(page - 1, true)}>Previous</button>
               <span>{page} / {pageCount}</span>
-              <button type="button" disabled={page === pageCount} onClick={() => changePage(page + 1)}>Next</button>
+              <button type="button" disabled={page === pageCount} onClick={() => changePage(page + 1, true)}>Next</button>
             </div>
           ) : null}
         </footer>

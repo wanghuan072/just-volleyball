@@ -1,5 +1,29 @@
 [
   {
+    "id": "shop-and-locker-try-on",
+    "date": "2026-12-15",
+    "category": "Improvement",
+    "title": "Try on gear in Shop and keep editing in Locker",
+    "description": "Open Shop & Try-On from Tools. Send your current look from Player Locker to Shop, try accessories together, and carry the resulting outfit back to Locker. Use the 3D preview to rotate the player or see how the outfit moves during a jump.",
+    "links": [
+      { "href": "/tools/", "label": "Browse tools" },
+      { "href": "/characters/shop/", "label": "Try on gear in Shop" },
+      { "href": "/tools/locker/", "label": "Open Player Locker" }
+    ]
+  },
+  {
+    "id": "five-community-skins-december",
+    "date": "2026-12-15",
+    "category": "New skins",
+    "title": "Five more community looks",
+    "description": "Cypher, All Might, Patrick Star, Sogeking and Gohan (3) joined the collection. Each detail page includes a preview, the character code and the items used in the outfit.",
+    "links": [
+      { "href": "/skins/cypher/", "label": "Preview Cypher" },
+      { "href": "/skins/patrick-star/", "label": "Preview Patrick Star" },
+      { "href": "/skins/", "label": "Browse all skins" }
+    ]
+  },
+  {
     "id": "skin-likes",
     "date": "2026-12-14",
     "category": "New feature",

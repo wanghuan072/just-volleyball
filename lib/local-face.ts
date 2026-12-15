@@ -16,6 +16,11 @@ const n = (c: Look, k: string, d = 0.5) =>
   typeof c[k] === "number" ? Number(c[k]) : d;
 const col = (c: Look, k: string, d: string) =>
   "#" + String(c[k] ?? d).replace(/^#/, "");
+export function usesLayeredMuzzle(config: Look) {
+  const items = Object.values(config.acc ?? {}).map((item: { id?: string }) => item?.id);
+  return ["facemask", "eyepatch", "swirlglasses"].every(id => items.includes(id));
+}
+export const usesMuzzleEyes = (config: Look) => n(config, "es") === 11 && usesLayeredMuzzle(config);
 function load(url: string) {
   let p = images.get(url);
   if (!p) {
@@ -53,7 +58,7 @@ export async function paintFace(config: Look) {
   canvas.height = 640;
   const ctx = canvas.getContext("2d")!;
   ctx.translate(64, 64);
-  if (config.bl) {
+  if (config.bl && !usesMuzzleEyes(config)) {
     const p = catalog.blush?.[Number(config.blsh ?? 0)];
     ctx.fillStyle = col(config, "blc", "f58585");
     ctx.globalAlpha = 0.12 + 0.8 * n(config, "bo");
@@ -69,12 +74,12 @@ export async function paintFace(config: Look) {
           (right ? 256 : 0) +
             x +
             (right ? 1 : -1) * (n(config, "bx") - 0.5) * 220,
-          y + (n(config, "bhy") - 0.5) * 260,
+          y,
         );
         ctx.rotate(right ? tilt : -tilt);
         ctx.scale(
-          1 + (n(config, "bw") - 0.5) * 0.9,
-          1 + (n(config, "bz") - 0.5) * 0.9,
+          (1 + (n(config, "bw") - 0.5) * 0.9) * (0.5 + n(config, "bz")),
+          (1 + (n(config, "bhy") - 0.5) * 0.9) * (0.5 + n(config, "bz")),
         );
         ctx.drawImage(
           image,
@@ -95,15 +100,15 @@ export async function paintFace(config: Look) {
         ctx.save();
         ctx.translate(
           256 + (right ? 1 : -1) * (512 * 0.24 - 40 + 155 * n(config, "bx")),
-          512 * 0.7 + (n(config, "bhy") - 0.5) * 260,
+          512 * 0.7,
         );
         ctx.rotate(right ? tilt : -tilt);
         ctx.beginPath();
         ctx.ellipse(
           0,
           0,
-          52 * 1.6 * scale(n(config, "bw")),
-          52 * scale(n(config, "bz")),
+          52 * 1.6 * scale(n(config, "bw")) * (0.5 + n(config, "bz")),
+          52 * scale(n(config, "bhy")) * (0.5 + n(config, "bz")),
           0,
           0,
           Math.PI * 2,
@@ -189,27 +194,58 @@ export async function paintFace(config: Look) {
       }
     }
   }
-  await pair(
+  const layeredEyes = usesMuzzleEyes(config);
+  if (!layeredEyes) await pair(
     "brows",
     n(config, "bs", 0),
-    0.65 + 0.7 * n(config, "bwid"),
-    0.65 + 0.7 * n(config, "bht"),
+    (0.65 + 0.7 * n(config, "bwid")) * (0.5 + n(config, "bsz")),
+    (0.65 + 0.7 * n(config, "bht")) * (0.5 + n(config, "bsz")),
     -55 + 160 * n(config, "bsp"),
     -(n(config, "bh") - 0.5) * 360,
     (n(config, "bpx") - 0.5) * 270,
     (n(config, "br") - 0.5) * Math.PI,
     col(config, "bwc", "000000"),
   );
-  await pair(
-    "eyes",
-    n(config, "es", 0),
-    0.6 + n(config, "ew"),
-    0.6 + n(config, "eyz"),
-    -70 + 190 * n(config, "ex"),
-    -(n(config, "eh") - 0.5) * 390,
-    (n(config, "epx") - 0.5) * 270,
-    (n(config, "er") - 0.5) * Math.PI,
-  );
+  if (layeredEyes) {
+    // The layered muzzle leaves a small exposed area for each eye. Match the
+    // saved portrait's pale ovals, outward pupils and small white highlights.
+    const spacing = 162 + 42 * n(config, "ex");
+    const y = 285 - (n(config, "eh") - 0.5) * 390;
+    const width = (68 + 24 * n(config, "ew")) * (0.5 + n(config, "ez"));
+    const height = (43 + 20 * n(config, "eyz")) * (0.5 + n(config, "ez"));
+    for (const side of [-1, 1]) {
+      ctx.save();
+      ctx.translate(256 + side * spacing + (n(config, "epx") - 0.5) * 270, y);
+      ctx.rotate(side * (n(config, "er") - 0.5) * Math.PI);
+      ctx.beginPath();
+      ctx.ellipse(0, 0, width, height, 0, 0, Math.PI * 2);
+      ctx.fillStyle = "#faf1ef";
+      ctx.fill();
+      ctx.clip();
+      const iris = side * width * 0.42;
+      ctx.beginPath();
+      ctx.ellipse(iris, 1, width * 0.52, height * 0.88, 0, 0, Math.PI * 2);
+      ctx.fillStyle = col(config, "eyc", "2a1234");
+      ctx.fill();
+      ctx.beginPath();
+      ctx.ellipse(iris + 2, -height * 0.38, width * 0.19, height * 0.24, 0, 0, Math.PI * 2);
+      ctx.fillStyle = "#fff";
+      ctx.fill();
+      ctx.restore();
+    }
+    return canvas;
+  } else {
+    await pair(
+      "eyes",
+      n(config, "es", 0),
+      (0.6 + n(config, "ew")) * (0.5 + n(config, "ez")),
+      (0.6 + n(config, "eyz")) * (0.5 + n(config, "ez")),
+      -70 + 190 * n(config, "ex"),
+      -(n(config, "eh") - 0.5) * 390,
+      (n(config, "epx") - 0.5) * 270,
+      (n(config, "er") - 0.5) * Math.PI,
+    );
+  }
   for (const [
     kind,
     index,
@@ -240,9 +276,10 @@ export async function paintFace(config: Look) {
         pivot[1],
     );
     ctx.rotate(rkey ? (n(config, rkey) - 0.5) * Math.PI : 0);
+    const size = 0.5 + n(config, kind === "nose" ? "nz" : "mz");
     ctx.scale(
-      (kind === "nose" ? 0.55 : 0.6) + n(config, wkey),
-      (kind === "nose" ? 0.55 : 0.6) + n(config, hkey),
+      ((kind === "nose" ? 0.55 : 0.6) + n(config, wkey)) * size,
+      ((kind === "nose" ? 0.55 : 0.6) + n(config, hkey)) * size,
     );
     if (kind === "nose" && config.nfl) ctx.scale(-1, 1);
     ctx.translate(-pivot[0], -pivot[1]);

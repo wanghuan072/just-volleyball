@@ -100,12 +100,12 @@ test("search results are noindex, real categories indexable, and pagination has 
 });
 test("publication distinguishes package checks from independent game tests", async () => {
   const content = load("lib/content.ts");
-  assert.equal(content.skins.length, 55);
-  assert.equal(publishedCatalog({}).total, 55);
+  assert.equal(content.skins.length, 60);
+  assert.equal(publishedCatalog({}).total, 60);
   const { pages: pageCount } = publishedCatalog({});
   const pages = Array.from({ length: pageCount }, (_, index) => publishedCatalog({ page: String(index + 1) }).items);
-  assert.deepEqual(pages.map(items => items.length), [20, 20, 15]);
-  assert.equal(new Set(pages.flat().map(skin => skin.id)).size, 55);
+  assert.deepEqual(pages.map(items => items.length), [20, 20, 20]);
+  assert.equal(new Set(pages.flat().map(skin => skin.id)).size, 60);
   assert.equal(publishedCatalog({ category: "pokemon" }).total > 0, true);
   for (const skin of content.skins) {
     assert.ok(skin.evidence.crcValid && skin.evidence.resourceMatch);
@@ -114,9 +114,16 @@ test("publication distinguishes package checks from independent game tests", asy
     assert.equal(skin.render.gameImportTested,false);
     assert.equal(skin.verified, false);
     assert.equal(content.findSkin(skin.slug).id, skin.id);
-    assert.equal(skin.sourceUrl, skin.id.startsWith("spikedex-")
-      ? `https://spikedex.com/ja/just-volleyball/pcapusso/${skin.slug}/`
-      : `https://jvlocker.com/s/${skin.id}`);
+    if (skin.id.startsWith("spikedex-")) {
+      const source = new URL(skin.sourceUrl);
+      assert.equal(source.origin, "https://spikedex.com");
+      const [section, creator, sourceSlug] = source.pathname.replace(/^\/ja\//, "/").split("/").filter(Boolean);
+      assert.equal(section, "just-volleyball");
+      assert.equal(skin.creator, `@${creator}`);
+      assert.equal(skin.id, `spikedex-${creator}-${sourceSlug}`);
+    } else {
+      assert.equal(skin.sourceUrl, `https://jvlocker.com/s/${skin.id}`);
+    }
     assert.ok(skin.tags.length);
     assert.equal((await checkCode(skin.code)).status, "notice");
   }
@@ -135,9 +142,10 @@ test("published portraits retain byte hashes and distinguish native renders from
     if (skin.id.startsWith("spikedex-")) {
       assert.equal(skin.render.provenance, "source-preview");
       assert.equal(skin.render.engine, "Source-provided preview");
-      assert.equal(skin.render.sourceCreator, "@pcapusso");
+      assert.equal(skin.render.sourceCreator, skin.creator);
       assert.equal(skin.render.sourcePage, skin.sourceUrl);
-      assert.equal(skin.render.sourceImageUrl, `https://img.spikedex.com/skins/just-volleyball/pcapusso/${skin.slug}/preview.webp`);
+      const sourcePath = new URL(skin.sourceUrl).pathname.replace(/^\/ja\//, "/");
+      assert.equal(skin.render.sourceImageUrl, `https://img.spikedex.com/skins${sourcePath}preview.webp`);
       assert.ok(skin.render.width > 0 && skin.render.height === 600);
       const [l,t,r,b] = skin.render.alphaBounds;
       assert.ok(l>=0 && t>=0 && r>l && b>t && r<=skin.render.width && b<=skin.render.height);

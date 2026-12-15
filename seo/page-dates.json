@@ -1,7 +1,7 @@
 {
   "/": {
     "lastModified": "2026-12-15T00:00:00.000Z",
-    "fingerprint": "b99789e7f3dabf1b5beedd86d6b70a1bc27e8873d02832a64c27680cfecf2f33"
+    "fingerprint": "0aac9f31aee82c4df6cd0be1c4a38eb9488c8401e19d174499edeca827b4b2ca"
   },
   "/character-codes/how-to-create/": {
     "lastModified": "2026-12-05T00:00:00.000Z",
@@ -17,7 +17,7 @@
   },
   "/characters/shop/": {
     "lastModified": "2026-12-15T00:00:00.000Z",
-    "fingerprint": "17bb77c4df913f544a29c75b8bb2c0109fa82c80c4d35539e70ac4ecc6cfc9fb"
+    "fingerprint": "25f2fd47a35c4f22285304310368da60f1c91ce15de31aaf89c2dd2dc559470f"
   },
   "/characters/spectators/": {
     "lastModified": "2026-11-25T09:43:24.334Z",
@@ -89,250 +89,270 @@
   },
   "/skins/": {
     "lastModified": "2026-12-15T00:00:00.000Z",
-    "fingerprint": "97cb4bff10e5954668e8a4daca6bba3a32a99e1a3645e958882416b757443634"
+    "fingerprint": "bafe46aa2b800455bf5cf836e3526bd3d2177d36636c32d19e980eaa93529f24"
+  },
+  "/skins/all-might/": {
+    "lastModified": "2026-12-15T00:00:00.000Z",
+    "fingerprint": "471c158b981cca30b0f6147a6d1f75fbcbd8de7a5688c4ca6be38eea833ce8b3"
   },
   "/skins/anime/": {
-    "lastModified": "2026-12-14",
-    "fingerprint": "ebb227ecdd4a2862b464b18479f9682243f62cda50da567f6268cc43d9814c69"
+    "lastModified": "2026-12-15T00:00:00.000Z",
+    "fingerprint": "2b44ea1e89b5c3ceddc4e0752a20a1ad84fae4426e75c9c0660627b52073e5ff"
   },
   "/skins/asta/": {
-    "lastModified": "2026-12-14",
-    "fingerprint": "cc5df64707fea6826a7af4e759faddb0beab99fb866dcf822620a449632d72a0"
+    "lastModified": "2026-12-15T00:00:00.000Z",
+    "fingerprint": "dfa5515df785931c3ef0e7109b65f6df1ea871a87b3a840f9a9d2a7ee5578504"
   },
   "/skins/atsumu/": {
-    "lastModified": "2026-12-14",
-    "fingerprint": "d7d7fd491c44b2be1f192dac1f5913fc86102c1806dbc12bc6967a6a8ea3d22e"
+    "lastModified": "2026-12-15T00:00:00.000Z",
+    "fingerprint": "080d33217660e729e7bae5c4a40534d980d5bd8b0239c1c14090a625bbcbe5d4"
   },
   "/skins/avatar/": {
-    "lastModified": "2026-12-14",
-    "fingerprint": "f515079a1f971c973ccbfd22bac777b9b079280260474ec8d8a192c88c3a12ee"
+    "lastModified": "2026-12-15T00:00:00.000Z",
+    "fingerprint": "0730b661a249582f1463fc37f143219c4c2f9cca5f79b6ea9401e57949abfbeb"
   },
   "/skins/batman-beyond/": {
-    "lastModified": "2026-12-14",
-    "fingerprint": "506a1d51a2f75a90393c3349ac4335ab72d77e2640bab1bee559038515b28903"
+    "lastModified": "2026-12-15T00:00:00.000Z",
+    "fingerprint": "8ee56f06cca86653c8d9b4303efcdbf699695100d244eae18e1c7b1819638158"
   },
   "/skins/bokuto/": {
-    "lastModified": "2026-12-14",
-    "fingerprint": "d9c12c11a909f03077dc41cb76f19f076f4457b8dd8ee8aa524afbb1c1cd5476"
+    "lastModified": "2026-12-15T00:00:00.000Z",
+    "fingerprint": "7c3e0c0f8a80dd56776f70c4291f9ac8467098eab1fe7f1abef6e8bd97b90c7d"
   },
   "/skins/buzz-lightyear/": {
-    "lastModified": "2026-12-14",
-    "fingerprint": "206161dcdf9a4cad799d633fd179db9005f7ad1c16d0cf272a1cab60aebb5ef7"
+    "lastModified": "2026-12-15T00:00:00.000Z",
+    "fingerprint": "fe64e0cd426fa76dcdaa5bc0f76c936e954d7c6fdd66c4fe143de015232e6eba"
   },
   "/skins/charizar-x/": {
-    "lastModified": "2026-12-14",
-    "fingerprint": "76500c5228dffb61dcfc255525a1b2378860153abe150d777d3b6e524d2785c7"
+    "lastModified": "2026-12-15T00:00:00.000Z",
+    "fingerprint": "a0899f969949d98e112d8ecbd499294ee3b63bd98f952e9110cc531ce228a2a2"
   },
   "/skins/chopper/": {
-    "lastModified": "2026-12-14",
-    "fingerprint": "982292445c5b4ca3da936c503c9f26f409c47ee31a6f5c22dc10393c0910dc4f"
+    "lastModified": "2026-12-15T00:00:00.000Z",
+    "fingerprint": "8bbab58906c1af8b20af92fdbf06d8f01274b4a4141a4379f6e8e45a33598248"
   },
   "/skins/colossal/": {
-    "lastModified": "2026-12-14",
-    "fingerprint": "249a00bf843ea8af27357635ebd4d2b6b526ce5a78f24b292ad2a8ea672f279e"
+    "lastModified": "2026-12-15T00:00:00.000Z",
+    "fingerprint": "cc5b6b7636505ee8059b3520bea23b381c032ac6f3020b96df5c364f4fdfedaf"
   },
   "/skins/cool-squirtle/": {
-    "lastModified": "2026-12-14",
-    "fingerprint": "6169173a364a19492dc1af0009fa5e394caf963f703d3e9de88c2df2f47b7e4c"
+    "lastModified": "2026-12-15T00:00:00.000Z",
+    "fingerprint": "253a1b7c6db5e22b97812977ce7e8ab126acf2c3a195ea0ec83e5778032e86d4"
+  },
+  "/skins/cypher/": {
+    "lastModified": "2026-12-15T00:00:00.000Z",
+    "fingerprint": "0b279859c2892d0faeda2e53bfc8a27228975093a03d911e0be93a3873b36ef9"
   },
   "/skins/don-ramon/": {
-    "lastModified": "2026-12-14",
-    "fingerprint": "2f8e95c98b54f389e91192fdd2f9f952f20a1fd80db00fe2cd4cedc121fb4c56"
+    "lastModified": "2026-12-15T00:00:00.000Z",
+    "fingerprint": "13756a58d97c2c0e9c3c29e6daa93b67f1a0adc570e2f228286d40a8d787cbbe"
   },
   "/skins/frieren/": {
-    "lastModified": "2026-12-14",
-    "fingerprint": "a149f18702dd16d02b81d5f0ca847d87959f20bdb6afb3b806f419219893622a"
+    "lastModified": "2026-12-15T00:00:00.000Z",
+    "fingerprint": "06958859002279f02c2ef24e54359b866f7a8505ccc28a3e3d58eb241ea96b58"
   },
   "/skins/gear-5-luffy/": {
-    "lastModified": "2026-12-14",
-    "fingerprint": "def3e0004efd1a68286c377eaba89e2e95e028cda332f3fcb6d62a5b8f108df0"
+    "lastModified": "2026-12-15T00:00:00.000Z",
+    "fingerprint": "cbc36323f3a6bb9f6a78b108683bd6071d153ff311008e920bbc06af7e6d1ed6"
+  },
+  "/skins/gohan/": {
+    "lastModified": "2026-12-15T00:00:00.000Z",
+    "fingerprint": "efb645cf37d0cb00521bdbbee65585a5e703bac898edb1b358c6e70330bb4676"
   },
   "/skins/gojo/": {
-    "lastModified": "2026-12-14",
-    "fingerprint": "ae9c7f0666c2d4508715da158f5b6c907a69f0fa1626d214a7f812e237c918e5"
+    "lastModified": "2026-12-15T00:00:00.000Z",
+    "fingerprint": "dd9dc84ec132b47a28e692f8c90344cb19739518fd13729956d552cdc055fd0e"
   },
   "/skins/greninja/": {
-    "lastModified": "2026-12-14",
-    "fingerprint": "3da18ba052d41a27e17d83ac22362b18a0dce555b611dcf14314eea22b0ea0b2"
+    "lastModified": "2026-12-15T00:00:00.000Z",
+    "fingerprint": "589ce5d2d0245f063aa12e90f1f9fee839f06e833fedc64f2ec91a9f7c35bb97"
   },
   "/skins/haikyuu/": {
-    "lastModified": "2026-12-14",
-    "fingerprint": "62fa14f5b4b0b2f833276284fa1cfaf17c3065d3b36110d39c1c54e686ecf38c"
+    "lastModified": "2026-12-15T00:00:00.000Z",
+    "fingerprint": "cb56aeb28131a7f27f726278c74862ca6e12d86fbed63237e5525868258d0d72"
   },
   "/skins/hatsune-miku/": {
-    "lastModified": "2026-12-14",
-    "fingerprint": "6fb1119f3d130176e7c66ec99f8e363f054757af230a63f9978c28e8ea712062"
+    "lastModified": "2026-12-15T00:00:00.000Z",
+    "fingerprint": "065e5fe85eb4c39d4fbe11ac9c4b0c7a823c04824c8b4acb455e9b45ef505690"
   },
   "/skins/hinata/": {
-    "lastModified": "2026-12-14",
-    "fingerprint": "01f4f63b71934ffe8bcf56871b23cd7f6172cc4cd4616e096faf11d6ced543f7"
+    "lastModified": "2026-12-15T00:00:00.000Z",
+    "fingerprint": "b4a90e2b48cbfaab227a64aa253d2c6d7a81fd5aedcd343db8996f12c0b621a3"
   },
   "/skins/hitori-gotoh/": {
-    "lastModified": "2026-12-14",
-    "fingerprint": "00437ad1d6ac95a7e38772ac8e434756e7ef9a294890bc15100365ae4f1a6abe"
+    "lastModified": "2026-12-15T00:00:00.000Z",
+    "fingerprint": "d334f8225e881468213359b99bc66fc2ec7445b6fb0f33331edeb69acc574770"
   },
   "/skins/homer/": {
-    "lastModified": "2026-12-14",
-    "fingerprint": "74d16ece1b40066b5e44b7406cbd72acf5243a15c443cd4fe86963ba004a519e"
+    "lastModified": "2026-12-15T00:00:00.000Z",
+    "fingerprint": "bf2bbcd57f8da16cd7b36cd040f5e1d37705d764409087e2a7baf0a7bb43d1ab"
   },
   "/skins/hornet/": {
-    "lastModified": "2026-12-14",
-    "fingerprint": "5c64bdc05a7628388bb3f22765e855592282ce5410b07b0f6eefd50efe4d0870"
+    "lastModified": "2026-12-15T00:00:00.000Z",
+    "fingerprint": "427ee8b27dbacfdeb5f0ca454a38e11dfda3ca34f7dca83b1b8b9389ae955df0"
   },
   "/skins/itachi/": {
-    "lastModified": "2026-12-14",
-    "fingerprint": "153f0efdf0901c4aa0f846ed7094928665766c7567cdef02f4f6c9c12d2abff1"
+    "lastModified": "2026-12-15T00:00:00.000Z",
+    "fingerprint": "ebe02ff78413e6e5daaeb3f5a2cf05adf18bfd54ae6e4d6622abbb0031e0e9ad"
   },
   "/skins/itadori-yuji/": {
-    "lastModified": "2026-12-14",
-    "fingerprint": "59bfdd6156b581f0f5d363cc5767e5b0fe3c94de461b0eb6340860a20ed60355"
+    "lastModified": "2026-12-15T00:00:00.000Z",
+    "fingerprint": "c0d8456de31e07a06d001d2c97e48b0f29e467844fba589fbfe1fc82a9f72fc2"
   },
   "/skins/johnny-joestar/": {
-    "lastModified": "2026-12-14",
-    "fingerprint": "406308b55caa3981b317a2d7d84d8d8b1fede230798d5ec8670adfc747ab9ef1"
+    "lastModified": "2026-12-15T00:00:00.000Z",
+    "fingerprint": "7bd94b758bbb0de3fee0095d803a0428db6685808c071bb718dc25d87d686767"
   },
   "/skins/joker/": {
-    "lastModified": "2026-12-14",
-    "fingerprint": "9236604a3177a73ca11eecaede287a2a691ff74c83057f9f2f15c4ffaf2e92de"
+    "lastModified": "2026-12-15T00:00:00.000Z",
+    "fingerprint": "1c8ea8d2dec2d463fb17c1e456a90fe3319e39a2745551fa9036b227e96128ec"
   },
   "/skins/kageyama/": {
-    "lastModified": "2026-12-14",
-    "fingerprint": "3c9704e96d54f0b9d45b089d62eef13a1b709dbb33077c481d76ae33edcc520f"
+    "lastModified": "2026-12-15T00:00:00.000Z",
+    "fingerprint": "14100157d73ebab1cb30d71677bdd4184abf175f7fdbab5007dc09f9e429caa6"
   },
   "/skins/kakashi/": {
-    "lastModified": "2026-12-14",
-    "fingerprint": "36d9c32bb40fdfed42d83e426f5b0a060e3d1b496d6b289b3b6d6d2e3db64a40"
+    "lastModified": "2026-12-15T00:00:00.000Z",
+    "fingerprint": "22bd31aec2c3dc4852536f8ea6e59e3f514bfa205318e7323d7463cef7e96d26"
   },
   "/skins/kenma/": {
-    "lastModified": "2026-12-14",
-    "fingerprint": "694316a02685512a9a9b3f32cb07d041958da2bd768de8d1c8a40ca1ad8d49ff"
+    "lastModified": "2026-12-15T00:00:00.000Z",
+    "fingerprint": "84f0a85dbc6f591c807ae4ad0b31acb48253b1a3032131993ebf86214a70e0a8"
   },
   "/skins/knuckles/": {
-    "lastModified": "2026-12-14",
-    "fingerprint": "9d35a0db670f5a08880aa8b56dd39635c20221dd3292e5126e5df3197380a7a7"
+    "lastModified": "2026-12-15T00:00:00.000Z",
+    "fingerprint": "d28e93c19dc6034edcd442ffe5ce720dec04cc7d6635826810b5ccd2ce48aa83"
   },
   "/skins/lebrooooon/": {
-    "lastModified": "2026-12-14",
-    "fingerprint": "15f8c76e500dd8f1a4b8bb5213cf0df44f150c384e242dee15caf3a023a127f3"
+    "lastModified": "2026-12-15T00:00:00.000Z",
+    "fingerprint": "f74bded60957b0d925e6ff3a65da1b7b26981a7d89eeeaba174b73d7feef5d89"
   },
   "/skins/lee-sin/": {
-    "lastModified": "2026-12-14",
-    "fingerprint": "a88c64e5bd68be4f1e4e61cf727e81e4a0c9568ac431f4935319433fc5f8224d"
+    "lastModified": "2026-12-15T00:00:00.000Z",
+    "fingerprint": "8bf68ad427ea13234a44ab0bd984e66217ac6da5a0342d37ad2e7b6db0d4d9eb"
   },
   "/skins/lucario/": {
-    "lastModified": "2026-12-14",
-    "fingerprint": "c8aa53a0b4b92e41506c926b61d207eae7c1d47a695a149584781d8770cd25ab"
+    "lastModified": "2026-12-15T00:00:00.000Z",
+    "fingerprint": "8a31fd0bcd0b8f8f864dbb94d96054846880e89c4da8308e61c87a6c890ac0b5"
   },
   "/skins/mahoraga/": {
-    "lastModified": "2026-12-14",
-    "fingerprint": "d71bbc705fc1b05981b93e3585c7d19f95330d85920893692fb04e0215dca67b"
+    "lastModified": "2026-12-15T00:00:00.000Z",
+    "fingerprint": "2209a514e073e3168c499b67a5530c81f8208ba4e738bb5939de81f011cbdb8c"
   },
   "/skins/megumin/": {
-    "lastModified": "2026-12-14",
-    "fingerprint": "a7c08944467cacd48b6174dd05b85b45b8e0200fc74a7ceff4eabb7fd2376414"
+    "lastModified": "2026-12-15T00:00:00.000Z",
+    "fingerprint": "5fb8ba1bbf4be9f88dc2416769f7355cbc0c92a2e1f6adfa664004255b4c7ab9"
   },
   "/skins/mewtwo/": {
-    "lastModified": "2026-12-14",
-    "fingerprint": "88510832175c13113c626ac6f04f4628cd78b303a8f4a97cda913d1187afde27"
+    "lastModified": "2026-12-15T00:00:00.000Z",
+    "fingerprint": "3017062a95f0aed45de7f6253857da77bb31c50cd986b83564576ea9c0105187"
   },
   "/skins/michael-jackson/": {
-    "lastModified": "2026-12-14",
-    "fingerprint": "85c272fa346e90478c14ac88d67c2a0ee68352aa2bae8fecb169b8ac3213685d"
+    "lastModified": "2026-12-15T00:00:00.000Z",
+    "fingerprint": "a356ca7333acad583df1fd02972491f76f128bb6651137797b871c21c114a570"
   },
   "/skins/minato/": {
-    "lastModified": "2026-12-14",
-    "fingerprint": "078b3340cac04d0e94f781172769320b7afaa0a7ee9af05987506b7bc1cf5e44"
+    "lastModified": "2026-12-15T00:00:00.000Z",
+    "fingerprint": "d8cacdbb5379d3fc72800b83b7e8a4f72bcdea96a8141759ebed4be9b9c5015b"
   },
   "/skins/nishinoya/": {
-    "lastModified": "2026-12-14",
-    "fingerprint": "8234773e4c8ce85ed6d635ca9bd0aa25f6a8bf89c9b58d3ca1f103705279f13f"
+    "lastModified": "2026-12-15T00:00:00.000Z",
+    "fingerprint": "ef60779a9aa26ba65108e728d1160536a079089e5cc70714fda350a37219b024"
   },
   "/skins/no-face/": {
-    "lastModified": "2026-12-14",
-    "fingerprint": "474b04497e11b733bd03f33d5348e40b685fdc2653b8de8d56731f58b02ee6d9"
+    "lastModified": "2026-12-15T00:00:00.000Z",
+    "fingerprint": "fd768b7b49ab161b691d79ab659af5c0e27a52f977e20ec9ee2dd460942ff163"
   },
   "/skins/oikawa/": {
-    "lastModified": "2026-12-14",
-    "fingerprint": "0c8e2d21b23912313e1d63e971db6eb0676f35e4321eba2171290101892eddf2"
+    "lastModified": "2026-12-15T00:00:00.000Z",
+    "fingerprint": "f9d0c7e216f5f1932a70c3b5b1be03a0206bd7e988f38db59f2367e06db9bdb6"
   },
   "/skins/omni-man/": {
-    "lastModified": "2026-12-14",
-    "fingerprint": "01c29893554777bae1bea72a43bec5230b8e32a908f023ab68aaa531b713a5b6"
+    "lastModified": "2026-12-15T00:00:00.000Z",
+    "fingerprint": "73f775c7ac4bdd9035a85852cf61763cdb6cd8697ea78863a1c351d487eef10c"
+  },
+  "/skins/patrick-star/": {
+    "lastModified": "2026-12-15T00:00:00.000Z",
+    "fingerprint": "73c65e5bcdf87a8bea01871093045a5486a74dbe90746aefa74c70cb595db9a9"
   },
   "/skins/penny/": {
-    "lastModified": "2026-12-14",
-    "fingerprint": "fbf48fef130fe633bbcd4ecbcbd4dbd975360968024117ecba2eb04674ca7dfd"
+    "lastModified": "2026-12-15T00:00:00.000Z",
+    "fingerprint": "abfeb0df1ffb2b4004d5235550df713dcde1cc0e11cec6cfe56ac7a856e0c8df"
   },
   "/skins/piccolo/": {
-    "lastModified": "2026-12-14",
-    "fingerprint": "2291ca4cc91ab194f3ae9256d62b83f24d9f6fc12e512ff3ce77e38c72f1ba67"
+    "lastModified": "2026-12-15T00:00:00.000Z",
+    "fingerprint": "08eebeedffaba3e4921556e3c02d54dce408e8da64dd5ef87f0e3c3b989fe761"
   },
   "/skins/red-pikmin/": {
-    "lastModified": "2026-12-14",
-    "fingerprint": "440a6623739af5d92a98f0566b13bb977e62d982dd265c05cf2f6a0574ea4bf3"
+    "lastModified": "2026-12-15T00:00:00.000Z",
+    "fingerprint": "c65f3f4ef294fedf9f2964bb15deb843cb3a6ebee76dc35d239d3eb6af404b8b"
   },
   "/skins/reze/": {
-    "lastModified": "2026-12-14",
-    "fingerprint": "df2841aa611bf08bd3392fd6dfb1128dd9f6ed6792ffba9fb2d1a6dc3ac8935d"
+    "lastModified": "2026-12-15T00:00:00.000Z",
+    "fingerprint": "2154bed380931e81fed6fbd1e5c1654af924b4731a0cd7b4f5936370f690338f"
   },
   "/skins/robin/": {
-    "lastModified": "2026-12-14",
-    "fingerprint": "81977f283a306d56c2a63b059166ed15dfa2ca98c3d6695430e94ff2d18f8ae9"
+    "lastModified": "2026-12-15T00:00:00.000Z",
+    "fingerprint": "0dc008bcf503dbc73fe7d4aa0c051226c3d75622688be4370965d70109509536"
   },
   "/skins/seitama/": {
-    "lastModified": "2026-12-14",
-    "fingerprint": "48fd0ea3d145bc7d355295a29ff5373b6c621ff73fe737cb653d78490cb41e88"
+    "lastModified": "2026-12-15T00:00:00.000Z",
+    "fingerprint": "26a654f5454a348cf62a13cd303ae78f19153ba8512aea2213bfe1601cb37224"
   },
   "/skins/shrek/": {
-    "lastModified": "2026-12-14",
-    "fingerprint": "4567396b659141811aceb767355ff1ceccac770c019f48847cbf45a958c29adc"
+    "lastModified": "2026-12-15T00:00:00.000Z",
+    "fingerprint": "fd29e132ed44331dca298c808706994601f18cac9913267817e1a08bc5976821"
+  },
+  "/skins/sogeking/": {
+    "lastModified": "2026-12-15T00:00:00.000Z",
+    "fingerprint": "8574a59f50b3e5b23b3a3267f534200df64e4b17d25078585f76bf880990c24c"
   },
   "/skins/spider-man/": {
-    "lastModified": "2026-12-14",
-    "fingerprint": "76c1dd94ff763aa368d15dceea81fb829c4fe62d8dd34e5785855a7b00583ca8"
+    "lastModified": "2026-12-15T00:00:00.000Z",
+    "fingerprint": "b1fee6bfaeee329d21dbf24a1494d6c4b62d58db866bd4a8fc69fadfddad8d8b"
   },
   "/skins/sportacus/": {
-    "lastModified": "2026-12-14",
-    "fingerprint": "6fe47283021ac6f7ddc0f7413218a7df61893c7f89ad1b958a4cfc3cae8195cf"
+    "lastModified": "2026-12-15T00:00:00.000Z",
+    "fingerprint": "00ad5134482e5cd09571651effdf6825500d399a75c0969efeba840c1f8283f1"
   },
   "/skins/teemo/": {
-    "lastModified": "2026-12-14",
-    "fingerprint": "f13cdc2f3719978505347e7294be3849cf63ab30f7ec1b7c29985e7f3bc3cca8"
+    "lastModified": "2026-12-15T00:00:00.000Z",
+    "fingerprint": "b01d96cef3a4be5790b30a85b5c2ec3d359d63b1a6d2d7e45e36f322d09c6fd6"
   },
   "/skins/tendou/": {
-    "lastModified": "2026-12-14",
-    "fingerprint": "6418ada3645bf01190499f6b9898e141bae85c06e1c945243ae294ef5fdbdf91"
+    "lastModified": "2026-12-15T00:00:00.000Z",
+    "fingerprint": "a7161be24ccc7850835bedf8a3b852429e49e87a28be6afeb5f3320a52827c1e"
   },
   "/skins/the-knight/": {
-    "lastModified": "2026-12-14",
-    "fingerprint": "c35cf5bf44c594f4546f1a5d28d4bcbaef49ac09e1c46e52591d11414e07ab0f"
+    "lastModified": "2026-12-15T00:00:00.000Z",
+    "fingerprint": "3d1c882987ddb19a9d01c750eaa8f80e2323025bca03d32c4447ee1f798cf374"
   },
   "/skins/truth/": {
-    "lastModified": "2026-12-14",
-    "fingerprint": "a434c14df839b041f7d944ab4b12752566c633d645c3aeee37d4579e23d25f32"
+    "lastModified": "2026-12-15T00:00:00.000Z",
+    "fingerprint": "c47736af21931b02591d216f8c5428342104d28c059c95f52072efe30e1575ff"
   },
   "/skins/tungtung/": {
-    "lastModified": "2026-12-14",
-    "fingerprint": "2ea97c2a29aeac4fdd7221fa355d0736bebbd13bc9a5f6095f779431585dc841"
+    "lastModified": "2026-12-15T00:00:00.000Z",
+    "fingerprint": "2ec4f5496a7fe54bd7508b2b86ae20615217a8fcd2ff613306de3be6e846cb1e"
   },
   "/skins/ushijima/": {
-    "lastModified": "2026-12-14",
-    "fingerprint": "b1a6be0b42530a49e816ae5180a2e107063ef783a605f006cc89070f92798566"
+    "lastModified": "2026-12-15T00:00:00.000Z",
+    "fingerprint": "98a10d3d4a4ff2131b7f30f04d8ab4fa925ca41e8107a70001daa3411f5b087f"
   },
   "/sources/": {
     "lastModified": "2026-11-25T09:43:24.334Z",
     "fingerprint": "3c6af2aacbb4309a41a6b82eb3cd9b6a8adcc5fd00f6540a6193bc4e791d0967"
   },
   "/tools/": {
-    "lastModified": "2026-12-05T00:00:00.000Z",
-    "fingerprint": "4fecab503c757fdcaadcb8789e4015ddcc68211d9e9a64cc5625a251d0dbfd21"
+    "lastModified": "2026-12-15T00:00:00.000Z",
+    "fingerprint": "1b2b0998cecea9b86795e32099916f106a62c7235227206560c34017756874a8"
   },
   "/tools/locker/": {
-    "lastModified": "2026-12-07T00:00:00.000Z",
-    "fingerprint": "d61e7143edc30f531424b1c58befb04ac1590ce0a6894caa71107a16cfa6b10b"
+    "lastModified": "2026-12-15T00:00:00.000Z",
+    "fingerprint": "c236e1ea4ca898bbf9f0f41e7fe542613adb555373c5a09d70a8323754a21d20"
   },
   "/updates/": {
-    "lastModified": "2026-12-15",
-    "fingerprint": "c827c569a1a7dac736b13532537a354f2c1ff649985302865f272ea673ae7f87"
+    "lastModified": "2026-12-15T00:00:00.000Z",
+    "fingerprint": "2cec1f771292289f4688ad55eccba96b641f04846ecc67d30faa10132c96dbdd"
   }
 }

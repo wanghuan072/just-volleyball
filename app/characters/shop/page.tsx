@@ -20,8 +20,7 @@ const titles: ShopItem[] = shop.titles.map(({ id, name, price, requirement }) =>
 const effects: ShopItem[] = shop.effects.map(effect => ({ ...effect, category: "effect" }));
 const items = [...accessories, ...titles, ...effects];
 const looks: ShopLook[] = skins.map(skin => ({
-  slug: skin.slug, name: skin.name, code: skin.code, image: skin.image,
-  width: skin.render.width, height: skin.render.height, bounds: skin.render.alphaBounds,
+  slug: skin.slug, name: skin.name, code: skin.code,
   accessories: skin.evidence.requiredAccessories.map(item => item.id),
 }));
 

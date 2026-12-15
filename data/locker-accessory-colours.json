@@ -1,0 +1,298 @@
+{
+  "achromatic": [
+    "262626",
+    "ebebeb"
+  ],
+  "adventurebackpack": [
+    "57cbeb",
+    "118799",
+    "3d4059"
+  ],
+  "adventurehat": [
+    "f2f2ed"
+  ],
+  "angryeffect": [
+    "e72b35"
+  ],
+  "antennae": [
+    "8cf059"
+  ],
+  "applebeanie": [
+    "e32d27",
+    "389033",
+    "613a2b"
+  ],
+  "astronauthelmet": [
+    "ffffff",
+    "0d0d12",
+    "cc1405",
+    "000bcc"
+  ],
+  "aubade": [
+    "1f2138",
+    "e5b840",
+    "d93340",
+    "f7f7ff"
+  ],
+  "backscythe": [
+    "5c3824",
+    "c7ccd6"
+  ],
+  "bandana": [
+    "d11f24"
+  ],
+  "baseballcap": [
+    "f3f3f7",
+    "b9372c"
+  ],
+  "batwings": [
+    "9f62bf"
+  ],
+  "beanie": [
+    "0c4a13"
+  ],
+  "blockhat": [
+    "4b75dd"
+  ],
+  "bow": [
+    "f2668c"
+  ],
+  "buckethat": [
+    "a4f055",
+    "a170f1"
+  ],
+  "bunnybag": [
+    "b59fe7",
+    "f4b7c6",
+    "ffffff",
+    "000000",
+    "e786af",
+    "e7e7e7",
+    "e77e50",
+    "b59fe7"
+  ],
+  "bunnyears": [
+    "ffffff",
+    "ff95b2"
+  ],
+  "bunnyheadband": [
+    "fa94b2"
+  ],
+  "butterflywings": [
+    "f28519"
+  ],
+  "candyhat": [
+    "dad5c8",
+    "f73f37",
+    "afb3bb",
+    "f7be36",
+    "84d537",
+    "6898f7"
+  ],
+  "cape": [
+    "db3331"
+  ],
+  "catbaseballcap": [
+    "f4f4f7",
+    "ff6f8b"
+  ],
+  "catears": [
+    "000000",
+    "ff95b2"
+  ],
+  "chefhat": [
+    "f5f5f7"
+  ],
+  "cloverhat": [
+    "7fd552",
+    "37a751",
+    "b5ef6a"
+  ],
+  "coldcap": [
+    "f3f3f7"
+  ],
+  "cowboyhat": [
+    "895638"
+  ],
+  "crown": [
+    "edcc31",
+    "9341d3"
+  ],
+  "curltail": [
+    "28282b"
+  ],
+  "devilhorns": [
+    "cc191f"
+  ],
+  "duckbeak": [
+    "ffc71f"
+  ],
+  "eyepatch": [
+    "000000"
+  ],
+  "facemask": [
+    "9ecceb"
+  ],
+  "fishbowl": [],
+  "frogcap": [
+    "89d73d",
+    "f95271",
+    "f6f6f7",
+    "2b2b2b"
+  ],
+  "froghat": [
+    "5bd857",
+    "e7e7e7",
+    "000000",
+    "5bd857"
+  ],
+  "fryingpothat": [
+    "a6a6a6",
+    "000000"
+  ],
+  "halo": [
+    "ffd652"
+  ],
+  "headband": [
+    "e7e7e7"
+  ],
+  "headphones": [
+    "e7e7e7",
+    "e7e7e7",
+    "e7e7e7"
+  ],
+  "headscrew": [
+    "a8adb8"
+  ],
+  "horns": [
+    "ffffff"
+  ],
+  "jellohat": [
+    "f3f3f7",
+    "8ce458",
+    "cb283f"
+  ],
+  "jesterhat": [
+    "f7b322",
+    "667fd6",
+    "f73f37",
+    "7e8188"
+  ],
+  "key": [
+    "f5c238",
+    "f5c238",
+    "f5c238"
+  ],
+  "knight": [
+    "6f6f6f",
+    "000000",
+    "6f0800"
+  ],
+  "mlgglasses": [
+    "000000",
+    "ffffff"
+  ],
+  "mouseear": [
+    "17171c"
+  ],
+  "nose_bandage": [
+    "f0bf8f",
+    "fae3c7"
+  ],
+  "orangebeanie": [
+    "f76c25",
+    "66c048"
+  ],
+  "partyhat": [
+    "6d95e7",
+    "e7343d",
+    "e7e7e7"
+  ],
+  "punk_glasses": [
+    "ff2b2b"
+  ],
+  "rainbowtophat": [
+    "7c51be",
+    "f75349",
+    "91e73d",
+    "f7782c",
+    "f7c136",
+    "558bf7"
+  ],
+  "roundglasses": [
+    "000000",
+    "000000"
+  ],
+  "royalcrown": [
+    "f6f6f7",
+    "f7aa12",
+    "57576d",
+    "f1332c"
+  ],
+  "scarf": [
+    "c7292e"
+  ],
+  "sleekvisor": [
+    "1d1d1d",
+    "ffffff",
+    "e7e7e7"
+  ],
+  "snailhat": [
+    "e98f3e",
+    "81b792",
+    "fafafa",
+    "474b52"
+  ],
+  "spinny_hat": [
+    "1c6de7",
+    "e7b900",
+    "ca0e00",
+    "1c6de7",
+    "23c836"
+  ],
+  "sprout": [
+    "27d200"
+  ],
+  "square_glasses": [
+    "000000",
+    "000000"
+  ],
+  "straighttail": [
+    "28282b"
+  ],
+  "strawhat": [
+    "f7a22c",
+    "f7332c"
+  ],
+  "sunflowerhead": [
+    "fac719"
+  ],
+  "swirlglasses": [
+    "000000",
+    "000000",
+    "ffffff"
+  ],
+  "tophat": [
+    "131313",
+    "ffffff"
+  ],
+  "trafficconehat": [
+    "ff9336",
+    "e7e7e7"
+  ],
+  "visor": [
+    "263873"
+  ],
+  "watermellon": [
+    "84d955",
+    "f7645d"
+  ],
+  "wings": [
+    "f7f7ff"
+  ],
+  "witch_hat": [
+    "19112e",
+    "030304",
+    "7d7d7d"
+  ]
+}

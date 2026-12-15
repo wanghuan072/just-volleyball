@@ -2267,5 +2267,241 @@
     },
     "requiredAccessories": [],
     "accessoryCost": 0
+  },
+  "cypher": {
+    "codecRevision": 3,
+    "crcValid": true,
+    "resourceMatch": true,
+    "gameVersion": "1.0.3",
+    "gameTested": false,
+    "evidenceType": "JV2 checksum and decoded IDs checked against local game resource catalog. Image is the source-listed preview.",
+    "decoded": {
+      "hairId": "",
+      "hairColor": "211a14",
+      "hairColors": [],
+      "jerseyNumber": 4,
+      "kitColors": [
+        "bb7c53",
+        "16100b",
+        "daded6",
+        "3d6292"
+      ]
+    },
+    "requiredAccessories": [
+      {
+        "id": "headband",
+        "displayName": "headband",
+        "price": 1000
+      },
+      {
+        "id": "cowboyhat",
+        "displayName": "cowboy hat",
+        "price": 1000
+      },
+      {
+        "id": "sleekvisor",
+        "displayName": "sleek visor",
+        "price": 1000
+      },
+      {
+        "id": "facemask",
+        "displayName": "face mask",
+        "price": 1000
+      },
+      {
+        "id": "cape",
+        "displayName": "cape",
+        "price": 1000
+      },
+      {
+        "id": "scarf",
+        "displayName": "scarf",
+        "price": 1000
+      }
+    ],
+    "accessoryCost": 6000
+  },
+  "all-might": {
+    "codecRevision": 3,
+    "crcValid": true,
+    "resourceMatch": true,
+    "gameVersion": "1.0.3",
+    "gameTested": false,
+    "evidenceType": "JV2 checksum and decoded IDs checked against local game resource catalog. Image is the source-listed preview.",
+    "decoded": {
+      "hairId": "hairm18",
+      "hairColor": "ffea5e",
+      "hairColors": [
+        "ffea5e"
+      ],
+      "jerseyNumber": 1,
+      "kitColors": [
+        "1346c9",
+        "1346c9",
+        "c93d3d",
+        "ffffff"
+      ]
+    },
+    "requiredAccessories": [
+      {
+        "id": "horns",
+        "displayName": "horns",
+        "price": 1000
+      },
+      {
+        "id": "punk_glasses",
+        "displayName": "punk glasses",
+        "price": 1000
+      },
+      {
+        "id": "scarf",
+        "displayName": "scarf",
+        "price": 1000
+      }
+    ],
+    "accessoryCost": 3000
+  },
+  "patrick-star": {
+    "codecRevision": 3,
+    "crcValid": true,
+    "resourceMatch": true,
+    "gameVersion": "1.0.3",
+    "gameTested": false,
+    "evidenceType": "JV2 checksum and decoded IDs checked against local game resource catalog. Image is the source-listed preview.",
+    "decoded": {
+      "hairId": "",
+      "hairColor": "211a14",
+      "hairColors": [],
+      "jerseyNumber": 1,
+      "kitColors": [
+        "f6a8c3",
+        "a5d661",
+        "ffffff",
+        "ad6585"
+      ]
+    },
+    "requiredAccessories": [
+      {
+        "id": "coldcap",
+        "displayName": "winter hat",
+        "price": 1000
+      },
+      {
+        "id": "adventurebackpack",
+        "displayName": "adventure backpack",
+        "price": 1000
+      }
+    ],
+    "accessoryCost": 2000
+  },
+  "sogeking": {
+    "codecRevision": 3,
+    "crcValid": true,
+    "resourceMatch": true,
+    "gameVersion": "1.0.3",
+    "gameTested": false,
+    "evidenceType": "JV2 checksum and decoded IDs checked against local game resource catalog. Image is the source-listed preview.",
+    "decoded": {
+      "hairId": "cornrow",
+      "hairColor": "211d19",
+      "hairColors": [
+        "211d19"
+      ],
+      "jerseyNumber": 0,
+      "kitColors": [
+        "362207",
+        "362207",
+        "362207",
+        "504a44"
+      ]
+    },
+    "requiredAccessories": [
+      {
+        "id": "headscrew",
+        "displayName": "head screw",
+        "price": 1000
+      },
+      {
+        "id": "headband",
+        "displayName": "headband",
+        "price": 1000
+      },
+      {
+        "id": "punk_glasses",
+        "displayName": "punk glasses",
+        "price": 1000
+      },
+      {
+        "id": "duckbeak",
+        "displayName": "duck beak",
+        "price": 1000
+      },
+      {
+        "id": "cape",
+        "displayName": "cape",
+        "price": 1000
+      },
+      {
+        "id": "scarf",
+        "displayName": "scarf",
+        "price": 1000
+      }
+    ],
+    "accessoryCost": 6000
+  },
+  "gohan": {
+    "codecRevision": 3,
+    "crcValid": true,
+    "resourceMatch": true,
+    "gameVersion": "1.0.3",
+    "gameTested": false,
+    "evidenceType": "JV2 checksum and decoded IDs checked against local game resource catalog. Image is the source-listed preview.",
+    "decoded": {
+      "hairId": "topknot",
+      "hairColor": "feef77",
+      "hairColors": [
+        "feef77"
+      ],
+      "jerseyNumber": 1,
+      "kitColors": [
+        "3f265d",
+        "3f265d",
+        "3f265d",
+        "3f265d"
+      ]
+    },
+    "requiredAccessories": [
+      {
+        "id": "crown",
+        "displayName": "crown",
+        "price": 1000
+      },
+      {
+        "id": "devilhorns",
+        "displayName": "devil horns",
+        "price": 1000
+      },
+      {
+        "id": "eyepatch",
+        "displayName": "eyepatch",
+        "price": 1000
+      },
+      {
+        "id": "angryeffect",
+        "displayName": "anger mark",
+        "price": 1000
+      },
+      {
+        "id": "cape",
+        "displayName": "cape",
+        "price": 1000
+      },
+      {
+        "id": "scarf",
+        "displayName": "scarf",
+        "price": 1000
+      }
+    ],
+    "accessoryCost": 6000
   }
 }

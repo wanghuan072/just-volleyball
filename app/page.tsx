@@ -8,6 +8,7 @@ import { SectionHeading, Panel, ImportSteps, Faq, SkinCard, JsonLd } from "@/com
 import { CopyButton } from "@/components/interactive";
 import { GuideCard, UpdateCard } from "@/components/cards";
 import { PriceFact } from "@/components/steam-widgets";
+import { ToolCards } from "@/components/tool-cards";
 import styles from "@/styles/site.module.css";
 
 export const metadata = pageMetadata("/");
@@ -80,9 +81,7 @@ export default function Home() {
         </Panel>
         <Panel>
           <SectionHeading icon="tool" title="Tools" href="/tools/" label="All tools" />
-          <div className={styles.toolGrid}>
-            <a className={styles.toolCard} href="/tools/locker/"><Icon name="shirt" /><div><h3>Player Locker</h3><p>Mix faces, hair, uniforms and accessories. Rotate your player, save a look and export its code.</p></div></a>
-          </div>
+          <ToolCards compact />
         </Panel>
       </div>
 

@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { cookies } from "next/headers";
 import { skins, findSkin } from "@/lib/content";
-import { metadata as makeMetadata, siteUrl } from "@/lib/site";
+import { dateLabel, metadata as makeMetadata, siteUrl } from "@/lib/site";
 import {
   Breadcrumbs,
   PageIntro,
@@ -13,10 +13,12 @@ import {
   Faq,
   JsonLd,
 } from "@/components/shared";
-import { PortraitImage } from "@/components/portrait-image";
 import { CopyButton } from "@/components/interactive";
 import { Catalog } from "@/components/catalog";
 import { SkinLikeButton } from "@/components/skin-like-button";
+import { SkinStage } from "@/components/skin-stage";
+import { SkinAppearance } from "@/components/skin-appearance";
+import { decodeLocalLook } from "@/lib/local-look";
 import { skinLikesConfigured, skinLikeSnapshot, voterCookie, voterKey } from "@/lib/skin-likes";
 import type { Query } from "@/lib/catalog";
 import { listMetadata } from "@/lib/list-metadata";
@@ -100,6 +102,7 @@ async function SkinContent({
   }
   const skin = findSkin(slug);
   if (!skin) notFound();
+  const look = await decodeLocalLook(skin.code).catch(() => null);
   const hair = skin.evidence.decoded.hairId || "Bald";
   const color = skin.evidence.decoded.hairColor;
   const number = skin.evidence.decoded.jerseyNumber;
@@ -122,18 +125,8 @@ async function SkinContent({
         ]}
       />
       <Panel className={styles.skinDetail}>
-        <div className={styles.skinDetailVisual}>
-          <div className={styles.skinDetailImage}>
-            <PortraitImage skin={skin} fitStage />
-          </div>
-          <dl className={styles.skinFacts}>
-            <div><dt>Hair style</dt><dd>{skin.evidence.decoded.hairId || "Bald"}</dd></div>
-            <div><dt>Jersey number</dt><dd>{skin.evidence.decoded.jerseyNumber}</dd></div>
-            <div><dt>Hair colour</dt><dd>#{skin.evidence.decoded.hairColor}</dd></div>
-          </dl>
-        </div>
-        <div className={styles.skinDetailInfo}>
-          <header>
+        <header className={styles.skinDetailHeading}>
+          <div>
             <p className={styles.skinCredit}>Community look · {skin.sourceAccount}</p>
             <h1>{skin.name}</h1>
             <div className={styles.tags}>
@@ -141,10 +134,20 @@ async function SkinContent({
                 <a key={tag} href={tag === "anime" || tag === "haikyuu" ? `/skins/${tag}/` : `/skins/?${new URLSearchParams({ category: tag })}`}>#{tag}</a>
               ))}
             </div>
-            <Suspense fallback={null}>
-              <SkinLike slug={skin.slug} name={skin.name} />
-            </Suspense>
-          </header>
+          </div>
+          <Suspense fallback={null}>
+            <SkinLike slug={skin.slug} name={skin.name} />
+          </Suspense>
+        </header>
+        <div className={styles.skinDetailVisual}>
+          <SkinStage key={skin.slug} config={look} />
+          <dl className={styles.skinFacts}>
+            <div><dt>Hair style</dt><dd>{skin.evidence.decoded.hairId || "Bald"}</dd></div>
+            <div><dt>Jersey number</dt><dd>{skin.evidence.decoded.jerseyNumber}</dd></div>
+            <div><dt>Hair colour</dt><dd>#{skin.evidence.decoded.hairColor}</dd></div>
+          </dl>
+        </div>
+        <div className={styles.skinDetailInfo}>
           <div className={styles.codeBox}>
             <h2>Just Volleyball Character Code</h2>
             <code>{skin.code}</code>
@@ -174,6 +177,7 @@ async function SkinContent({
           </section>
         </div>
       </Panel>
+      {look && <SkinAppearance key={skin.slug} look={look} />}
       <div className={styles.skinDetailSupport}>
         <Panel>
           <h2>How to import</h2>
@@ -190,7 +194,7 @@ async function SkinContent({
       </div>
       <Panel>
         <Faq items={faq} />
-        <p className={styles.sourceNote}>{skin.rightsNote} {skin.id.startsWith("spikedex-") ? "Source listing checked December 5, 2026." : "Source listing checked November 24, 2026."}</p>
+        <p className={styles.sourceNote}>{skin.rightsNote} Source listing checked {dateLabel(skin.sourceCheckedAt)}.</p>
       </Panel>
       <section className={styles.related}>
         <h2>More looks for your Locker</h2>

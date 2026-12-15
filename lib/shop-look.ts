@@ -1,5 +1,10 @@
 type LookConfig = Record<string, unknown>;
 export type AccessoryCategory = "head" | "face" | "extra";
+export type LookOutfit = "uniform" | "casual" | "pinny";
+
+export function readLookOutfit(value: string | null): LookOutfit {
+  return value === "casual" || value === "pinny" ? value : "uniform";
+}
 
 export function tryOnAccessory(config: LookConfig, id: string, category: AccessoryCategory) {
   const raw = config.acc;
@@ -28,16 +33,19 @@ export function previewShopAccessory(config: LookConfig, id: string, category: A
   return { ...config, acc: { ...accessories, [category]: { id } } };
 }
 
-export function shopHref(look?: string, item?: string) {
+export function shopHref(look?: string, item?: string, code?: string, outfit?: LookOutfit) {
   const query = new URLSearchParams();
   if (look) query.set("look", look);
   if (item) query.set("item", item);
+  if (code) query.set("code", code);
+  if (outfit && outfit !== "uniform") query.set("outfit", outfit);
   return query.size ? `/characters/shop/?${query}` : "/characters/shop/";
 }
 
-export function lockerHref(code?: string, item?: string) {
+export function lockerHref(code?: string, item?: string, outfit?: LookOutfit) {
   const query = new URLSearchParams();
   if (code) query.set("code", code);
   if (item) query.set("item", item);
+  if (outfit && outfit !== "uniform") query.set("outfit", outfit);
   return query.size ? `/tools/locker/?${query}` : "/tools/locker/";
 }
