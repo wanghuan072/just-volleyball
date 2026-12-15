@@ -174,7 +174,9 @@ test("Steam data distinguishes zero users, malformed data and failures; prices r
           data: { price_overview: { currency: "EUR", final: 999 } },
         },
       });
-    assert.equal((await getPrice()).price, null);
+    const fallback = await getPrice();
+    assert.equal(fallback.cached, true);
+    assert.deepEqual(fallback.price, load("data/steam-snapshot.json").price);
     globalThis.fetch = async () =>
       Response.json({
         5037200: {

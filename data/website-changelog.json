@@ -1,0 +1,33 @@
+[
+  {
+    "id": "skin-likes",
+    "date": "2026-12-14",
+    "category": "New feature",
+    "title": "Skin likes and popular sorting",
+    "description": "Like or unlike a skin on its detail page. To discover community favorites, choose Most liked in the Skins & Codes list.",
+    "links": [
+      { "href": "/skins/?sort=likes", "label": "Browse most-liked skins" }
+    ]
+  },
+  {
+    "id": "player-preview-improvements",
+    "date": "2026-12-07",
+    "category": "Improvement",
+    "title": "Improved accessory previews in Locker and Shop",
+    "description": "Accessory fitting was refined so you can better see how headwear and other pieces sit on a player before settling on a look.",
+    "links": [
+      { "href": "/tools/locker/", "label": "Open Player Locker" },
+      { "href": "/characters/shop/", "label": "Explore the Shop" }
+    ]
+  },
+  {
+    "id": "five-haikyuu-skins",
+    "date": "2026-12-05",
+    "category": "New skins",
+    "title": "Five new Haikyuu looks",
+    "description": "Bokuto, Kenma, Oikawa, Tendou and Ushijima joined the skin collection. Open each look to preview it, check required accessories and copy its character code.",
+    "links": [
+      { "href": "/skins/haikyuu/", "label": "Browse Haikyuu skins" }
+    ]
+  }
+]

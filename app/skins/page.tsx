@@ -35,6 +35,7 @@ export default function Page({ searchParams }: { searchParams: Promise<Query> })
         <div className={styles.actions}>
           <a className={styles.secondaryButton} href="/character-codes/how-to-import/">Read the import guide</a>
           <a className={styles.secondaryButton} href="/tools/locker/">Open Player Locker</a>
+          <a className={styles.secondaryButton} href="/updates/#website-changelog">Website Changelog</a>
         </div>
       </Panel>
     </>

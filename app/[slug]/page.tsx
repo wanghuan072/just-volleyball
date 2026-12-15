@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import { notFound, redirect } from "next/navigation";
 import { infoPages } from "@/data/info";
-import { metadata as makeMetadata, steamUrl, timestamp } from "@/lib/site";
+import { dateLabel, metadata as makeMetadata, steamUrl, timestamp } from "@/lib/site";
 import { getPrice } from "@/lib/steam";
 import { gameInfo } from "@/data/game-info";
 import { Breadcrumbs, PageIntro, Panel, Faq } from "@/components/shared";
@@ -25,7 +25,7 @@ async function Price() {
     <h2>US Steam price</h2>
     {data.price ? <p className={styles.priceAmount}>{data.price.final_formatted}</p> : <p>Open Steam for the current price in your region.</p>}
     {data.price && data.price.discount_percent > 0 && <p>{data.price.discount_percent}% off at the time checked. Regular price {data.price.initial_formatted}.</p>}
-    {data.fetchedAt && <p>{data.cached ? "Last available price" : "Price checked"} {timestamp(data.fetchedAt)} · USD</p>}
+    {data.fetchedAt && <p>{data.cached ? "Last available price" : "Price checked"} {data.fetchedAt.length === 10 ? dateLabel(data.fetchedAt) : timestamp(data.fetchedAt)} · USD</p>}
     <p>Prices, promotions and taxes can vary by region. Confirm the amount in your Steam checkout before purchasing.</p>
     <a className={styles.primaryButton} href={steamUrl}>Check price on Steam</a>
   </>;
@@ -57,7 +57,7 @@ async function InfoContent({params}:{params:Promise<{slug:string}>}) {
         <h2>Playing through a host PC</h2><p>Steam streaming can let a compatible device display a game running on a host computer. The host still runs the Windows game; the receiving device sends inputs and receives the video stream. Test your connection and controls before arranging a session.</p>
         <h2>Playing with friends</h2><p>For separate online clients, use compatible game versions and a supported installation. Remote Play Together can instead stream a supported local session from the owner’s PC. Check the intended input assignment for every player.</p>
         <p><a href="/guides/online/">Compare online, LAN and shared play →</a></p>
-        <h2>Steam Deck</h2><p>The developer reported improved Steam Deck support with <a href="/updates/#patch-1-0-5">the holiday update</a>. As checked on December 7, 2026, Steam lists the game’s Deck compatibility as Unknown. Check the current rating on the Steam store if Deck is your main device.</p>
+        <h2>Steam Deck</h2><p>The developer reported improved Steam Deck support with <a href="/updates/#patch-1-0-5">the holiday update</a>. On December 15, 2026, the Steam listing still showed Deck compatibility as Unknown. Check the current rating on the Steam store if Deck is your main device.</p>
       </>}
       <Faq items={slug==="price" ? [["Is the price the same everywhere?","Steam prices and promotions can vary by region. Confirm the final amount at checkout."],["Where can I see release information?","The Updates page includes Release & Price and patch history."]] : [["Can this website change my game account?","No. Contact the game or platform support route for purchases, licenses and account problems."]]}/>
     </Panel>

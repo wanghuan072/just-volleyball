@@ -9,6 +9,7 @@ const evidence = await json("data/preset-evidence.json");
 const renders = await json("data/portrait-renders.json");
 const published = skins.filter(skin => evidence[skin.slug]?.crcValid && evidence[skin.slug]?.resourceMatch && renders.items.some(item => item.slug === skin.slug));
 const legal = await json("data/legal.json");
+const { price, priceFetchedAt } = await json("data/steam-snapshot.json");
 let old = {};
 try { old = await json("seo/page-dates.json"); } catch { /* First content baseline. */ }
 const today = new Date().toISOString().slice(0, 10);
@@ -54,6 +55,7 @@ for (const [url, seo] of Object.entries(tdk)) {
     file = "app/legal/[slug]/page.tsx";
     content = [seo, legal[url.split("/")[2]]];
   }
+  if (["/", "/updates/", "/price/"].includes(url)) content = [content, price, priceFetchedAt];
   if (["/price/", "/discord/", "/mobile/"].includes(url)) file = "app/[slug]/page.tsx";
   if (["/skins/anime/", "/skins/haikyuu/"].includes(url)) file = "app/skins/[slug]/page.tsx";
   if (url === "/") content = [content, published.slice(0, 6), guides.map(({ slug, shortTitle, description, icon }) => ({ slug, shortTitle, description, icon })), (await json("data/updates.json")).slice(0, 3)];
@@ -63,7 +65,7 @@ for (const [url, seo] of Object.entries(tdk)) {
     content = [content, published.filter(skin => skin.tags.some(value => value.toLowerCase() === tag))];
   }
   if (url === "/guides/") content = [content, guides.map(guide => ({ slug: guide.slug, title: guide.title, description: guide.description, image: guide.image, category: guide.category }))];
-  if (url === "/updates/") content = [content, await json("data/updates.json")];
+  if (url === "/updates/") content = [content, await json("data/updates.json"), await json("data/website-changelog.json")];
   if (url === "/characters/shop/") content = [content, await json("data/shop-catalog.json")];
   if (url === "/characters/" || url === "/tools/locker/") content = [content, await json("data/locker-catalog.json")];
   if (url === "/customization/") content = [content, await json("data/extracted-assets.json")];

@@ -1,5 +1,85 @@
 [
   {
+    "slug": "patch-1-1-6",
+    "title": "1.1.6",
+    "publishedAt": "2026-12-11",
+    "version": "1.1.6",
+    "summary": "Ranked is now labeled Beta, with fixes for stalled results and further adjustments to dive trajectories.",
+    "content": [
+      {
+        "heading": "Ranked Beta",
+        "text": "The patch fixes some stalled ranked results. It removes the extra RP penalty for leaving after half your team has already left. The usual leaving penalty still applies."
+      },
+      {
+        "heading": "Dive trajectory",
+        "text": "Dive arcs were adjusted for targets on both your side and across the net."
+      },
+      {
+        "heading": "Matchmaking data",
+        "text": "Ranked matches now report ping to the backend to inform future matchmaking improvements."
+      }
+    ],
+    "sourceUrl": "https://steamcommunity.com/games/5037200/announcements/detail/676265773337936694",
+    "updatedAt": "2026-12-15"
+  },
+  {
+    "slug": "patch-1-1-2",
+    "title": "1.1.2",
+    "publishedAt": "2026-12-08",
+    "version": "1.1.2",
+    "summary": "The Ranked Beta rollout expanded to 6v6 and fixed a party matchmaking problem.",
+    "content": [
+      {
+        "heading": "Ranked 6v6",
+        "text": "The developer enabled 6v6 during the experimental rollout. Check the in-game queue for available formats."
+      },
+      {
+        "heading": "Mixed-rank parties",
+        "text": "Fixed matchmaking for parties with both a ranked and an unranked player."
+      }
+    ],
+    "sourceUrl": "https://steamcommunity.com/games/5037200/announcements/detail/702160837624728987",
+    "updatedAt": "2026-12-15"
+  },
+  {
+    "slug": "ranked-launch-hotfix",
+    "title": "1.10",
+    "publishedAt": "2026-12-08",
+    "version": "1.11",
+    "summary": "The launch-day hotfix adjusted dives and fixed profile display and menu crashes.",
+    "content": [
+      {
+        "heading": "Gameplay and stability",
+        "text": "The hotfix softened the dive arc, fixed incorrectly displayed levels and addressed crashes when returning to the menu."
+      }
+    ],
+    "sourceUrl": "https://steamcommunity.com/games/5037200/announcements/detail/702160837624728963",
+    "updatedAt": "2026-12-15"
+  },
+  {
+    "slug": "ranked-update-1-10",
+    "title": "Ranked Update - 1.10",
+    "publishedAt": "2026-12-08",
+    "version": "1.10",
+    "summary": "Ranked matchmaking opened under Online as an experimental mode.",
+    "content": [
+      {
+        "heading": "Ranked matchmaking",
+        "text": "Open Online and allow a moment for Ranked to appear. The launch introduced seven ranks, with three divisions per rank below the top rank, plus leaving penalties and AFK detection."
+      },
+      {
+        "heading": "Custom lobbies and Quickplay",
+        "text": "Custom lobbies gained a 10-foot-line rule. Quickplay fill bots use Hard difficulty, and the taskbar flashes when a match is found while the game is unfocused."
+      },
+      {
+        "heading": "Gameplay and cosmetics",
+        "text": "Dives now use 50% stamina, up from 45%. The release also added a high-five quick chat, new titles and a Nigeria flag title effect."
+      }
+    ],
+    "sourceUrl": "https://steamcommunity.com/games/5037200/announcements/detail/702160837624728915",
+    "updatedAt": "2026-12-15"
+  },
+  {
     "slug": "patch-1-0-6",
     "title": "1.0.6",
     "publishedAt": "2026-12-03",

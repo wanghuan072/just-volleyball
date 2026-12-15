@@ -153,7 +153,7 @@ export default function Page() {
           </div>
           <p className={styles.sourceNote}>These are the base payouts. The match chip payout has a 75-chip minimum when at least 14 eligible rallies are recorded. </p>
           <h3>Unlock and equip a title</h3>
-          <p>Open <strong>Profile → Edit Title</strong> to select an unlocked title. Choose a purchased or achievement-unlocked title for your player.</p>
+          <p>Open <strong>Profile → Edit Title</strong> to select an unlocked title. Choose a purchased or achievement-unlocked title for your player. The <a href="/updates/#ranked-update-1-10">December 8 update</a> added Jane Volleyball, which unlocks with John Volleyball.</p>
         </Panel>
       </section>
 

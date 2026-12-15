@@ -1,13 +1,56 @@
-import { Suspense } from "react";
+import { Suspense, type ReactNode } from "react";
 import { updates } from "@/lib/content";
 import { getNews } from "@/lib/news";
 import { getPrice } from "@/lib/steam";
 import { gameInfo } from "@/data/game-info";
+import websiteChangelog from "@/data/website-changelog.json";
 import { pageMetadata, dateLabel } from "@/lib/site";
 import { Breadcrumbs, PageIntro } from "@/components/shared";
 import styles from "@/styles/updates.module.css";
 
 export const metadata = pageMetadata("/updates/");
+
+function UpdateHistory({ entries, archiveLabel, className = styles.entries }: {
+  entries: ReactNode[];
+  archiveLabel: string;
+  className?: string;
+}) {
+  const recent = entries.slice(0, 3);
+  const older = entries.slice(3);
+  return (
+    <>
+      <ul className={className}>{recent}</ul>
+      {older.length > 0 && (
+        <details className={styles.archive}>
+          <summary>{archiveLabel} <span>{older.length}</span></summary>
+          <ul className={className}>{older}</ul>
+        </details>
+      )}
+    </>
+  );
+}
+
+function WebsiteChangelog() {
+  const entries = [...websiteChangelog].sort((a, b) => b.date.localeCompare(a.date));
+  return (
+    <section id="website-changelog" className={`${styles.section} ${styles.websiteSection}`}>
+      <header><h2>Website Changelog</h2></header>
+      <p className={styles.note}>See what’s new on JustVolleyball.app, from skins and character codes to improvements in the website’s Locker and Shop.</p>
+      <UpdateHistory archiveLabel="Older website updates" entries={entries.map(entry => (
+          <li key={entry.id} id={`website-${entry.id}`}>
+            <div className={styles.meta}><time dateTime={entry.date}>{dateLabel(entry.date)}</time><span>{entry.category}</span></div>
+            <div>
+              <h3>{entry.title}</h3>
+              <p className={styles.note}>{entry.description}</p>
+              <div className={styles.related}>
+                {entry.links.map(link => <a key={link.href} href={link.href}>{link.label} →</a>)}
+              </div>
+            </div>
+          </li>
+        ))} />
+    </section>
+  );
+}
 
 async function ReleasePrice() {
   const { price, cached, fetchedAt } = await getPrice();
@@ -40,7 +83,11 @@ const groups = [
   { id: "patches", title: "Patch Notes & Fixes", label: "Released", items: updates.filter(item => item.version || item.slug === "controller-fixes") },
   { id: "gameplay", title: "Gameplay & Player Tips", label: "Player guidance", items: updates.filter(item => item.slug === "new-player-tips") },
   { id: "upcoming", title: "Upcoming Updates", label: "Planned", items: updates.filter(item => item.slug === "future-updates-ranked-music") },
-];
+].map(group => ({
+  ...group,
+  items: group.items.sort((a, b) => b.publishedAt.localeCompare(a.publishedAt)),
+}));
+const latestPatch = groups[0].items.find(item => item.version);
 
 async function Announcements() {
   const data = await getNews();
@@ -49,7 +96,7 @@ async function Announcements() {
   if (!items.length) return null;
   return <section id="announcements" className={styles.section}>
     <header><h2>More Announcements</h2><span>{data.cached ? "Saved announcements" : "Latest announcements"}</span></header>
-    <ul className={styles.announcements}>{items.map(item => <li key={item.id}><time dateTime={item.publishedAt}>{dateLabel(item.publishedAt)}</time><a href={item.url}>{item.title} ↗</a></li>)}</ul>
+    <UpdateHistory archiveLabel="Older announcements" className={styles.announcements} entries={items.map(item => <li key={item.id}><time dateTime={item.publishedAt}>{dateLabel(item.publishedAt)}</time><a href={item.url}>{item.title} ↗</a></li>)} />
   </section>;
 }
 
@@ -57,25 +104,37 @@ export default function Page() {
   return <>
     <Breadcrumbs items={[{ name: "Updates", href: "/updates/" }]} />
     <PageIntro title="Just Volleyball Updates — Patch Notes & News" description="Catch up on patch notes, player tips, release information and what’s coming next." />
-    <nav className={styles.nav} aria-label="Update sections">
-      <a href="#release-price">Release &amp; Price</a>
-      {groups.map(group => <a key={group.id} href={`#${group.id}`}>{group.title}</a>)}
-    </nav>
+    <div className={styles.shell}>
+    <aside className={styles.sidebar}>
+      {latestPatch && <a className={styles.latest} href={`#${latestPatch.slug}`}>
+        <span>Latest game patch</span>
+        <strong>v{latestPatch.version}</strong>
+        <time dateTime={latestPatch.publishedAt}>{dateLabel(latestPatch.publishedAt)}</time>
+      </a>}
+      <nav className={styles.nav} aria-label="Update sections">
+        <a href="#release-price">Release &amp; Price</a>
+        {groups.map(group => <a key={group.id} href={`#${group.id}`}>{group.title}</a>)}
+        <a href="#website-changelog">Website Changelog</a>
+      </nav>
+    </aside>
     <div className={styles.layout}>
       <Suspense fallback={<section id="release-price" className={styles.section}><h2>Release &amp; Price</h2><p role="status">Checking Steam pricing…</p></section>}><ReleasePrice /></Suspense>
       {groups.map(group => <section key={group.id} id={group.id} className={styles.section}>
         <header><h2>{group.title}</h2><span>{group.label}</span></header>
-        {group.id === "upcoming" && <p className={styles.note}>The November 22 development update describes the plans below. Any timing is a target and remains subject to testing and development.</p>}
-        {group.id === "upcoming" && <p className={styles.note}>December 7 status: Crow Gym, Snow Grass Court and new cosmetics are available from <a href="#patch-1-0-5">patch 1.0.5</a>. Ranked remains in development. The latest <a href="#patch-1-0-6">1.0.6 patch</a> focuses on Quickplay.</p>}
-        <ul className={styles.entries}>{group.items.map(item => <li key={item.slug} id={item.slug}>
+        {group.id === "upcoming" && <p className={styles.note}>The November 22 development update below is an archive of the original plans and targets.</p>}
+        {group.id === "upcoming" && <p className={styles.note}>Ranked opened in the <a href="#ranked-update-1-10">December 8 update</a> and is now marked Beta in <a href="#patch-1-1-6">patch 1.1.6</a>. The developer’s December 8 update lists netcode, action camera improvements and league mode as work in progress.</p>}
+        <UpdateHistory archiveLabel={group.id === "patches" ? "Older patches" : `Older ${group.title.toLowerCase()}`} entries={group.items.map(item => <li key={item.slug} id={item.slug}>
           <div className={styles.meta}><time dateTime={item.publishedAt}>{dateLabel(item.publishedAt)}</time>{item.version && <span>v{item.version}</span>}</div>
           <div><h3>{item.version ? `Patch ${item.version}` : item.slug === "future-updates-ranked-music" ? "Ranked, music & stability improvements" : item.slug === "new-player-tips" ? "New player tips & tricks" : item.title}</h3>
             <p className={styles.note}>{item.summary}</p>
             <ul className={styles.changes}>{item.content.map(change => <li key={change.heading}><strong>{change.heading}</strong><p>{change.text}</p></li>)}</ul>
+            <a className={styles.link} href={item.sourceUrl}>Read the Steam announcement →</a>
           </div>
-        </li>)}</ul>
+        </li>)} />
       </section>)}
+      <WebsiteChangelog />
       <Suspense fallback={null}><Announcements /></Suspense>
+    </div>
     </div>
   </>;
 }

@@ -57,7 +57,7 @@ export default function Page() {
       </section>
       <Panel className={styles.article}>
         <h2>Which items does the web Shop show?</h2>
-        <p>The try-on catalog uses game version {shop.gameVersion}. <a href="/updates/#patch-1-0-5">Patch 1.0.5</a> added more accessories, titles and title effects in the game. Check the in-game Shop for those items and their prices.</p>
+        <p>The try-on catalog uses game version {shop.gameVersion}. <a href="/updates/#patch-1-0-5">Patch 1.0.5</a> added more accessories, titles and title effects. The <a href="/updates/#ranked-update-1-10">December 8 update</a> added more titles, including Jane Volleyball, and a Nigeria flag title effect. Check the in-game Shop and title editor for the newer items and their unlock requirements.</p>
         <h2>Try an accessory with your current look</h2>
         <p>Choose an item to see it on the player, then use the Locker action to continue editing the combination. If you arrived from a skin, check how the accessory fits that hairstyle and outfit rather than judging only the item thumbnail. In the Locker you can adjust placement and colours before saving a separate preset.</p>
         <h2>Check what you already own before spending chips</h2>
