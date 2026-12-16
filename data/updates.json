@@ -1,5 +1,28 @@
 [
   {
+    "slug": "patch-1-1-7",
+    "title": "1.1.7",
+    "publishedAt": "2026-12-15",
+    "version": "1.1.7",
+    "summary": "Ranked adds a rank preview and host abuse reporting, fixes the reconnect card and adjusts pre-match ping checks.",
+    "content": [
+      {
+        "heading": "Ranked and reconnecting",
+        "text": "The patch adds a screen for viewing ranks and fixes the missing Ranked reconnect card. It also prevents changing profiles while searching for a Ranked match. The developer can now change the ranked map pool without shipping a game patch."
+      },
+      {
+        "heading": "Host reports and rating points",
+        "text": "Ranked adds a reporting option for suspected host abuse. The developer says RP lost in the match is refunded once enforcement action is taken on that report."
+      },
+      {
+        "heading": "Ping checks and compatibility mode",
+        "text": "Quickplay and Ranked use revised ping checks before forming a lobby. The patch also improves performance in compatibility mode."
+      }
+    ],
+    "sourceUrl": "https://steamcommunity.com/games/5037200/announcements/detail/676265773337938179",
+    "updatedAt": "2026-12-16"
+  },
+  {
     "slug": "patch-1-1-6",
     "title": "1.1.6",
     "publishedAt": "2026-12-11",

@@ -1,5 +1,5 @@
 import { Suspense } from "react";
-import { Catalog } from "@/components/catalog";
+import { Catalog, CatalogView } from "@/components/catalog";
 import { Breadcrumbs, PageIntro, Panel } from "@/components/shared";
 import { listMetadata } from "@/lib/list-metadata";
 import type { Query } from "@/lib/catalog";
@@ -24,7 +24,7 @@ export default function Page({ searchParams }: { searchParams: Promise<Query> })
       />
       <Panel>
         <h2 id="character-codes">Just Volleyball Character Codes</h2>
-        <Suspense fallback={<p role="status">Loading community skins…</p>}>
+        <Suspense fallback={<CatalogView />}>
           <Catalog searchParams={searchParams} />
         </Suspense>
       </Panel>

@@ -28,12 +28,13 @@ async function record(url, file, content) {
   // Visible content can change in a shared component or image without changing
   // the route file. Keep these dependencies local to the affected page family.
   const dependencies = ["app/layout.tsx", "components/chrome.tsx", "components/shared.tsx"];
+  if (url === "/characters/shop/" || url === "/tools/locker/") dependencies.push("data/cosmetic-updates.json");
   if (url === "/" || url === "/tools/") dependencies.push("components/tool-cards.tsx", "styles/tools.module.css");
   if (url === "/tools/") dependencies.push("styles/tools-hero.module.css");
   if (url === "/" || url.startsWith("/skins/")) dependencies.push("components/portrait-image.tsx");
   if (url.startsWith("/skins/")) dependencies.push("components/catalog.tsx");
   const skinDetail = skinDetailUrls.has(url);
-  if (skinDetail) dependencies.push("components/skin-appearance.tsx", "components/appearance-controls.tsx", "data/locker-catalog.json");
+  if (skinDetail) dependencies.push("components/skin-appearance.tsx", "components/appearance-controls.tsx", "components/accessory-cost.tsx", "data/locker-catalog.json", "data/shop-catalog.json");
   if (url === "/tools/locker/") dependencies.push("components/locker-studio.tsx", "components/preview-orbit.tsx", "lib/orbit-atlas.ts");
   if (url === "/characters/shop/") dependencies.push("components/shop-catalog.tsx", "components/preview-orbit.tsx", "lib/orbit-atlas.ts");
   const usesPreview = skinDetail || ["/tools/locker/", "/characters/shop/"].includes(url);

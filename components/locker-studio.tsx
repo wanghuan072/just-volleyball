@@ -254,6 +254,8 @@ export function LockerStudio({catalog}:{catalog:LockerCatalog}) {
         <summary>Share &amp; export</summary>
         <div className={styles.row}><button disabled={!result||busy||exporting||!currentPreview} onClick={()=>void exportPlayer()}>{exporting ? "Rendering PNG…" : "Download PNG"}</button><button disabled={!result?.code||busy||renderedConfig!==JSON.stringify(config)} onClick={async()=>{try{await navigator.clipboard.writeText(result!.code);setMessage("Appearance code copied");}catch{setMessage("Copy the code from the export field below.");}}}>Copy appearance code</button></div>
         {result?.code&&<label className={styles.export}><span>Game appearance code</span><textarea readOnly value={result.code} rows={3}/></label>}
+        <p className={styles.note}>The web Locker exports a JV1 code. Preview it in your current Steam game before applying it. Appearance codes and JSON backups work without the 3D preview. PNG export needs a rendered player.</p>
+        <button onClick={() => download("just-volleyball-look.json", `data:application/json;charset=utf-8,${encodeURIComponent(JSON.stringify(config, null, 2))}`)}>Download look JSON</button>
         {!!(result?.requiredAccessories??result?.missingAccessories)?.length&&<p className={styles.note}>Required items: {(result?.requiredAccessories??result?.missingAccessories)?.join(", ")}. Importing does not unlock them.</p>}
       </details>
     </section>

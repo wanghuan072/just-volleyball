@@ -1,4 +1,5 @@
 import catalog from "@/data/locker-catalog.json";
+import cosmetics from "@/data/cosmetic-updates.json";
 import { LockerStudio, type LockerCatalog } from "@/components/locker-studio";
 import { Breadcrumbs, Panel } from "@/components/shared";
 import { pageMetadata } from "@/lib/site";
@@ -17,6 +18,7 @@ export default function Page(){return <><Breadcrumbs items={[{name:"Tools",href:
     <p>If a file will not open, try the original text code rather than a cropped or converted image. The <a href="/guides/appearance-code-troubleshooting/">troubleshooting guide</a> explains how to check a code and card separately.</p>
     <h2>Previewing an item does not unlock it</h2>
     <p>The editor does not check your game inventory or spend chips. Before taking a shared look into the game, check its required accessories in the <a href="/characters/shop/">Shop</a>. In-game lighting, team uniforms and accessory fitting can differ from this browser preview; confirm the final result in your game before sharing it as tested.</p>
-    <p>The browser catalog is based on version {catalog.gameVersion}. For newer cosmetics and the option to wear different socks on each leg, use the in-game Locker after <a href="/updates/#patch-1-0-5">the 1.0.5 update</a>.</p>
+    <h2>What the browser Locker can preview</h2>
+    <p>The editable parts and try-on models use the v{catalog.gameVersion} catalog. Patch notes were checked through v{cosmetics.reviewedThrough}. The in-game Locker added independent left and right socks in <a href="/updates/#patch-1-0-5">v1.0.5</a>. Use the game for that option and later accessories. The <a href="/characters/shop/#catalog-coverage">Shop catalog notes</a> explain which newer titles and effects can be looked up and where their prices come from.</p>
   </Panel>
 </>;}

@@ -124,12 +124,67 @@ const articles: Guide[] = [
       { heading: "Just Volleyball online options", paragraphs: ["The released game supports online matches alongside offline practice and local multiplayer. Formats range from 1v1 to 6v6. Choose a team size that suits the people joining your session.", "Quickplay searches for a match. The server browser lets you choose a listed lobby. A private group can use party and lobby options to organize a session and configure its rules."] },
       { heading: "How to play Just Volleyball with friends", paragraphs: ["Agree on the host and match format before sending invitations. Everyone should finish updates and use a compatible edition. The game menu includes party creation to organize players before selecting a match."], steps: ["Launch compatible updated game clients.", "Create a party or host a custom lobby through the current Play menu.", "Use the available game or Steam invitation controls to bring friends into the session.", "Choose teams, court, rules and CPU fill for empty positions.", "Check that everyone has joined and is ready before starting."] },
       { heading: "Quickplay and queue times", paragraphs: ["Region, time of day and selected formats influence who is available to match. Selecting several formats does not guarantee a faster queue when the local pool is small."] },
-      { heading: "How to join Ranked Beta", paragraphs: ["Update through Steam, then open Online and look for Ranked. It may take a moment to appear while the game connects. Patch 1.1.2 enabled 6v6 during the experimental rollout and fixed matchmaking for parties with ranked and unranked players.", "Leaving a ranked match can still cost rating points. Patch 1.1.6 removed the extra penalty when half your team had already left. If you just want to play with your own group and choose the rules, use a custom lobby."] },
+      { heading: "How to join Ranked Beta", paragraphs: ["Update through Steam, then open Online and look for Ranked. It may take a moment to appear while the game connects. Patch 1.1.2 enabled 6v6 during the experimental rollout and fixed matchmaking for parties with ranked and unranked players.", "Patch 1.1.7 adds a rank preview and fixes the Ranked reconnect card. Leaving can still cost rating points. Use the Ranked guide linked below for reconnecting, leaving penalties and host reports."] },
       { heading: "Custom lobbies for mixed-skill groups", paragraphs: ["Hosts can configure modifiers including player collision, ball indicators and CPU fill. The December 8 update added a modifier to enforce the 10-foot line. Use a helpful lobby description so joining players understand whether the session is for learning or competitive practice.", "Give new players time to test serves and receives. Short matches let the host adjust teams and rules between rounds. For public games, use the server browser to look for a suitable session rather than assuming every quickplay match will fit the group."] },
       { heading: "LAN, local play and Remote Play Together", paragraphs: ["Steam lists LAN and shared or split-screen multiplayer, plus Remote Play Together. Choose the connection method before arranging a session and test each local input device.", "LAN players need the intended network and compatible versions. Local players follow the game’s join prompts. The local setup supports up to four local players, which is separate from selecting a team format such as 6v6.", "Remote Play Together streams a supported local session from the host. Guests use Steam’s invitation and input-sharing options; this does not give them an independent full-game license or a separate online client."] },
       { heading: "A friend cannot find or join the lobby", paragraphs: ["Start with version and visibility checks. A private invitation and a public server search follow different paths. Confirm that the lobby still has room and refresh the list after changing filters."], steps: ["Check that everyone finished Steam updates and is using a compatible edition.", "Check visibility, invitations, region and server-browser filters.", "Refresh the browser or ask the host to resend an invitation.", "For LAN, check the network and the game’s firewall permission.", "If one host repeatedly fails, try another group member as host and compare the result."] },
       { heading: "Muting, reporting and finishing matches", paragraphs: ["During a match, open Pause → Players & Teams and select a player to mute them. The developer says this hides their chat and distracting avatar content. Use the game’s reporting options for disruptive behavior.", "Version 1.0.3 removed the quick-match matchmaking penalty. That note did not say every loss-recording or match-result rule was removed. Finish the match properly when possible and read the current update notes before relying on an old rule."] }
-    ], faq: [["Does Just Volleyball have online multiplayer?", "Yes. Online team formats range from 1v1 to 6v6."], ["Does 6v6 mean twelve local players on one PC?", "No. Team format and local input capacity are separate. The local setup supports up to four players."], ["Can console friends join?", "The confirmed release is Windows PC through Steam. A console crossplay arrangement is not established here."]], sources, related: ["beginner", "controls", "release-date"]
+    ], faq: [["Does Just Volleyball have online multiplayer?", "Yes. Online team formats range from 1v1 to 6v6."], ["Does 6v6 mean twelve local players on one PC?", "No. Team format and local input capacity are separate. The local setup supports up to four players."], ["Can console friends join?", "The confirmed release is Windows PC through Steam. A console crossplay arrangement is not established here."]], sources, related: ["ranked", "beginner", "controls", "release-date"]
+  },
+  {
+    slug: "ranked",
+    title: "Just Volleyball Ranked Guide",
+    shortTitle: "Ranked",
+    description: "Learn how to queue for Ranked Beta, check your rank, reconnect to a match and report suspected host abuse.",
+    category: "Multiplayer",
+    icon: "users",
+    image: "/images/game/steam-arena.webp",
+    status: "Ranked Beta · Patch 1.1.7",
+    seo: {
+      title: "Just Volleyball Ranked Guide - Ranks, RP & Reconnect",
+      description: "Learn how Just Volleyball Ranked Beta works in patch 1.1.7. Find rank divisions, party queue tips, reconnect steps, leaving penalties and host reports."
+    },
+    sections: [
+      {
+        heading: "Before you join the Ranked queue",
+        paragraphs: [
+          "Update through Steam, pick the profile you intend to play on and open Ranked from the online menu. Patch 1.1.7 fixed an issue that let players switch profiles during matchmaking, so settle on the profile before you start searching.",
+          "If you are queuing with friends, assemble the party first and agree on a team size. Patch 1.1.2 enabled 6v6 during the Beta and fixed a queue issue for groups with both ranked and unranked players. Available formats and matchmaking rules can change. Use the options shown in the current client."
+        ]
+      },
+      {
+        heading: "Where to check ranks and rating points",
+        paragraphs: [
+          "The original rollout introduced seven ranks, with three divisions per rank except at the highest tier. Version 1.1.7 adds a screen to browse the ranks. Use that screen to check the current names and divisions before relying on a screenshot from launch.",
+          "RP means rating points. The developer has continued to tune rating, placement and skill-gap handling on the backend. Record what the results screen shows if you are tracking your own progress across matches. Avoid assuming a fixed gain or loss from a few early results."
+        ]
+      },
+      {
+        heading: "Reconnect instead of leaving the match",
+        paragraphs: [
+          "If you return to the menu during a Ranked match, look for the reconnect card before entering another queue. Patch 1.1.7 fixed an issue where this card failed to appear. If the card is available, try rejoining the current match.",
+          "The usual RP penalty for leaving still applies. Patch 1.1.6 removed an extra penalty in the case where half your team had already left. The Beta also includes inactivity detection, so stay in the match and finish it when you can."
+        ]
+      },
+      {
+        heading: "Lag, map rotation and host reports",
+        paragraphs: [
+          "Patch 1.1.7 changes ping checks before Quickplay and Ranked lobbies form. When diagnosing a bad match, note your region, whether you queued solo or in a party and how long matchmaking took. Those are the details the developer asked for when comparing connection problems.",
+          "Ranked now offers a separate report option for suspected host abuse. If the report leads to enforcement, the developer says the RP lost in that match is returned. An ordinary lag spike can have several causes, so describe what happened and when.",
+          "The ranked map pool can now be managed from the backend without a game download. Check the current queue and official notices if a court you previously played is missing from rotation."
+        ]
+      }
+    ],
+    faq: [
+      ["Can I queue with an unranked friend?", "Patch 1.1.2 fixed a problem affecting parties with ranked and unranked players. Check the current in-game queue for party restrictions."],
+      ["Can I leave if teammates disconnect?", "Leaving can still cost RP. Patch 1.1.6 removed the additional penalty when half your team had already left."],
+      ["Does a host report refund RP immediately?", "The announced refund follows enforcement action. Submitting a report starts the review."]
+    ],
+    sources: [
+      { label: "Developer patch notes for 1.1.7", url: "https://steamcommunity.com/games/5037200/announcements/detail/676265773337938179" },
+      ...sources,
+    ],
+    related: ["online", "controls", "beginner"]
   }
 ];
 
@@ -276,7 +331,7 @@ export const guides: Guide[] = articles.map(guide => ({
   ...guide,
   sections: [
     ...guide.sections.map((section, index) => ({ ...section, image: illustrations[guide.slug]?.[index] })),
-    ...expandedSections[guide.slug],
+    ...(expandedSections[guide.slug] ?? []),
     ...(patchFollowups[guide.slug] ?? []),
   ],
 }));

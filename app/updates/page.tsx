@@ -1,7 +1,7 @@
 import { Suspense, type ReactNode } from "react";
 import { updates } from "@/lib/content";
 import { getNews } from "@/lib/news";
-import { getPrice } from "@/lib/steam";
+import { getPrice, getSavedPrice } from "@/lib/steam";
 import { gameInfo } from "@/data/game-info";
 import websiteChangelog from "@/data/website-changelog.json";
 import { pageMetadata, dateLabel } from "@/lib/site";
@@ -52,8 +52,7 @@ function WebsiteChangelog() {
   );
 }
 
-async function ReleasePrice() {
-  const { price, cached, fetchedAt } = await getPrice();
+function ReleasePrice({ price, cached, fetchedAt }: Awaited<ReturnType<typeof getPrice>>) {
   return (
     <section id="release-price" className={styles.section}>
       <header><h2>Release &amp; Price</h2><span>Game information</span></header>
@@ -77,6 +76,10 @@ async function ReleasePrice() {
       <a className={styles.link} href="https://store.steampowered.com/app/5037200/">View on Steam →</a>
     </section>
   );
+}
+
+async function LiveReleasePrice() {
+  return <ReleasePrice {...await getPrice()} />;
 }
 
 const groups = [
@@ -118,11 +121,11 @@ export default function Page() {
       </nav>
     </aside>
     <div className={styles.layout}>
-      <Suspense fallback={<section id="release-price" className={styles.section}><h2>Release &amp; Price</h2><p role="status">Checking Steam pricing…</p></section>}><ReleasePrice /></Suspense>
+      <Suspense fallback={<ReleasePrice {...getSavedPrice()} />}><LiveReleasePrice /></Suspense>
       {groups.map(group => <section key={group.id} id={group.id} className={styles.section}>
         <header><h2>{group.title}</h2><span>{group.label}</span></header>
         {group.id === "upcoming" && <p className={styles.note}>The November 22 development update below is an archive of the original plans and targets.</p>}
-        {group.id === "upcoming" && <p className={styles.note}>Ranked opened in the <a href="#ranked-update-1-10">December 8 update</a> and is now marked Beta in <a href="#patch-1-1-6">patch 1.1.6</a>. The developer’s December 8 update lists netcode, action camera improvements and league mode as work in progress.</p>}
+        {group.id === "upcoming" && <p className={styles.note}>Ranked opened in the <a href="#ranked-update-1-10">December 8 update</a> and was marked Beta in <a href="#patch-1-1-6">patch 1.1.6</a>. See the <a href="/guides/ranked/">Ranked guide</a> for the current queue, reconnecting and host reports. The developer’s December 8 update lists netcode, action camera improvements and league mode as work in progress.</p>}
         <UpdateHistory archiveLabel={group.id === "patches" ? "Older patches" : `Older ${group.title.toLowerCase()}`} entries={group.items.map(item => <li key={item.slug} id={item.slug}>
           <div className={styles.meta}><time dateTime={item.publishedAt}>{dateLabel(item.publishedAt)}</time>{item.version && <span>v{item.version}</span>}</div>
           <div><h3>{item.version ? `Patch ${item.version}` : item.slug === "future-updates-ranked-music" ? "Ranked, music & stability improvements" : item.slug === "new-player-tips" ? "New player tips & tricks" : item.title}</h3>

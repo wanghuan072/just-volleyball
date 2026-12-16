@@ -1334,6 +1334,21 @@
   border-radius: 16px;
   background: #f5f8ff;
 }
+.skinStageStill {
+  position: absolute;
+  inset: 0;
+  padding: 12px 12px 46px;
+  pointer-events: none;
+}
+.skinStageNotice {
+  margin-inline: auto;
+  width: fit-content;
+  max-width: calc(100% - 24px);
+  padding: 6px 12px;
+  border-radius: 12px;
+  background: #fff;
+}
+.skinStageNotice p { margin: 0 0 6px; }
 .skinStageControls {
   display: flex;
   flex-wrap: wrap;
@@ -1449,6 +1464,15 @@
 .skinRequirements li strong {
   flex-shrink: 0;
 }
+.skinRequirements .accessoryOwned {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-inline-end: 8px;
+  color: #445776;
+  font-size: .9rem;
+}
+.accessoryOwned input { accent-color: var(--blue); }
 .skinRequirements p {
   margin: 0 0 8px;
 }

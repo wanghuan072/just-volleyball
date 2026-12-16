@@ -22,6 +22,7 @@ export type ShopItem = {
   category: (typeof categories)[number][0];
   price: number | null;
   requirement?: string;
+  announcedIn?: string;
 };
 
 export type ShopLook = {
@@ -42,14 +43,16 @@ function isAccessory(item: ShopItem): item is ShopItem & { category: AccessoryCa
 }
 
 function ChipPrice({ item }: { item: ShopItem }) {
+  if (item.announcedIn && !item.requirement) return <span className={styles.earned}>Price not listed</span>;
   if (item.price === null) return <span className={styles.earned}>Achievement</span>;
   return <span className={styles.price}><span aria-hidden="true">◆</span> {chips.format(item.price)} chips</span>;
 }
 
-export function ShopCatalog({ items, looks, baseConfig }: {
+export function ShopCatalog({ items, looks, baseConfig, priceVersion }: {
   items: ShopItem[];
   looks: ShopLook[];
   baseConfig: Record<string, unknown>;
+  priceVersion: string;
 }) {
   const [context, setContext] = useState<Context>({ look: "", code: "" });
   const [contextReady, setContextReady] = useState(false);
@@ -124,7 +127,7 @@ export function ShopCatalog({ items, looks, baseConfig }: {
   const needle = query.trim().toLowerCase();
   const filtered = items.filter(item =>
     (requiredOnly ? isAccessory(item) && look?.accessories.includes(item.id) : item.category === category) &&
-    (!earnedOnly || item.price === null) &&
+    (!earnedOnly || (item.price === null && (!item.announcedIn || Boolean(item.requirement)))) &&
     (!needle || [item.name, item.id, item.requirement].some(value => value?.toLowerCase().includes(needle))),
   );
   const results = sort === "default" ? filtered : filtered.sort((a, b) => {
@@ -217,6 +220,7 @@ export function ShopCatalog({ items, looks, baseConfig }: {
             <>
               <div><strong>{selected.name}</strong> <ChipPrice item={selected} /></div>
               {selected.requirement ? <p>{selected.requirement}</p> : null}
+              {selected.announcedIn && <p>Announced in v{selected.announcedIn}. Check the game for availability.</p>}
               {!isAccessory(selected) ? <p>{selected.category === "effect" ? "Equip purchased effects in the in-game title editor." : "Equip unlocked titles in Profile → Edit Title."}</p> : null}
             </>
           ) : <p>Try one accessory per category. Choosing another item in the same category replaces it.</p>}
@@ -257,6 +261,7 @@ export function ShopCatalog({ items, looks, baseConfig }: {
             <span aria-live="polite">{results.length} items</span>
             <a className={styles.viewPlayer} href="#shop-player">View player ↑</a>
           </div>
+          <a className={styles.catalogCoverage} href="#catalog-coverage">Recorded chip prices · v{priceVersion}</a>
           {look && requirements.length ? (
             <div className={styles.requirements}>
               <a href={`/skins/${look.slug}/`}>{look.name}</a>

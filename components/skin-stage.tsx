@@ -13,7 +13,7 @@ const motions: [PlayerMotion, string][] = [["idle", "Idle"], ["still", "Still"],
 const views: [number, string][] = [[0, "Front"], [90, "Side"], [180, "Back"]];
 
 export function SkinStage({
-  config, outfit = "uniform", loading = false, emptyMessage, viewportClassName, overlay,
+  config, outfit = "uniform", loading = false, emptyMessage, viewportClassName, overlay, stillPreview,
   orbit: controlledOrbit, onOrbit, view = "full", onViewChange, onReady, onError, onImage, previewRef,
 }: {
   config: Look | null;
@@ -22,6 +22,7 @@ export function SkinStage({
   emptyMessage?: string;
   viewportClassName?: string;
   overlay?: ReactNode;
+  stillPreview?: ReactNode;
   orbit?: Orbit;
   onOrbit?: (orbit: Orbit) => void;
   view?: "full" | "head";
@@ -47,6 +48,7 @@ export function SkinStage({
   return (
     <div className={styles.skinStage}>
       <div className={viewportClassName ?? styles.skinDetailImage} aria-busy={loading || (!!config && !ready && !error)}>
+        {(!ready || error) && stillPreview && <div className={styles.skinStageStill}>{stillPreview}</div>}
         {config && !error && (
           <Preview key={attempt} ref={previewRef} config={config} outfit={outfit} view={view}
             orbit={orbit} onOrbit={changeOrbit} motion={motion} fitFullView onImage={onImage}
@@ -55,7 +57,7 @@ export function SkinStage({
         )}
         {(loading || (config && !ready && !error)) && <p className={styles.skinStageMessage} role="status">Loading 3D preview…</p>}
         {!config && !loading && <p className={styles.skinStageMessage}>{emptyMessage ?? "This character code could not be read for the preview."}</p>}
-        {error && <div className={styles.skinStageMessage}>
+        {error && <div className={`${styles.skinStageMessage} ${stillPreview ? styles.skinStageNotice : ""}`}>
           <p role="status">{error}</p>
           <button type="button" onClick={() => {
             setFailure(undefined);

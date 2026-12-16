@@ -64,9 +64,7 @@ export async function getPrice(): Promise<{
 }> {
   "use cache";
   cacheLife({ stale: 300, revalidate: 3600, expire: 86400 });
-  if (process.env.NEXT_PHASE === "phase-production-build") return {
-    price: snapshot.price as Price | null, fetchedAt: snapshot.priceFetchedAt, cached: true,
-  };
+  if (process.env.NEXT_PHASE === "phase-production-build") return getSavedPrice();
   try {
     const response = await fetch(
       "https://store.steampowered.com/api/appdetails?appids=5037200&cc=us&l=english&filters=price_overview",
@@ -85,10 +83,10 @@ export async function getPrice(): Promise<{
       throw new Error("No price");
     return { price, fetchedAt: new Date().toISOString(), cached: false };
   } catch {
-    return {
-      price: snapshot.price as Price | null,
-      fetchedAt: snapshot.priceFetchedAt,
-      cached: true,
-    };
+    return getSavedPrice();
   }
+}
+
+export function getSavedPrice() {
+  return { price: snapshot.price as Price | null, fetchedAt: snapshot.priceFetchedAt, cached: true };
 }

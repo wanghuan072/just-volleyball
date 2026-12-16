@@ -1,0 +1,23 @@
+{
+  "reviewedThrough": "1.1.7",
+  "titlesFrom104": [
+    "Setter Man", "Spiker Man", "Blocker Man", "Libero Man", "Potential Man", "puppy", "bunny"
+  ],
+  "rankedUpdate": {
+    "version": "1.10",
+    "titles": [
+      "alien", "coderot", "dessert!", "fulfillment", "i'm full", "laggy", "longing",
+      "proceed with caution", "ragebait", "ranked mode pls", "rush hour", "slippery slope",
+      "student driver", "sweet!", "all my rage", "arise", "blazing heart", "day one",
+      "everything man", "far off memory", "final rally", "forever together",
+      "give me everything", "i'm you", "just this once", "keep moving forward", "my domain",
+      "nigeria", "pure love", "sactuary", "scattered dream", "the world", "true love",
+      "ukraine", "you and i", "your turn"
+    ],
+    "achievementTitle": {
+      "name": "Jane Volleyball",
+      "requirement": "Unlocks alongside John Volleyball."
+    },
+    "effects": ["Nigeria flag"]
+  }
+}

@@ -24,7 +24,17 @@ export async function Catalog({
   const configured = skinLikesConfigured();
   const popular = configured && query.sort === "likes";
   const votes = popular ? await skinLikeSnapshot(null) : null;
-  const result = catalog(query, category, skins, 20, votes ?? undefined);
+  return <CatalogView query={query} category={category} votes={votes ?? undefined} />;
+}
+
+export function CatalogView({ query = {}, category = "", votes }: {
+  query?: Query;
+  category?: string;
+  votes?: NonNullable<Awaited<ReturnType<typeof skinLikeSnapshot>>>;
+}) {
+  const configured = skinLikesConfigured();
+  const popular = configured && query.sort === "likes";
+  const result = catalog(query, category, skins, 20, votes);
   const base = category ? `/skins/${category}/` : "/skins/";
   function filterUrl(tag: string, page = 1) {
     const params = new URLSearchParams();

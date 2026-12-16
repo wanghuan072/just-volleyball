@@ -1,5 +1,26 @@
 [
   {
+    "id": "shop-announced-titles-and-effects",
+    "date": "2026-12-16",
+    "category": "Improvement",
+    "title": "Look up newer titles and effects in Shop",
+    "description": "The Shop now includes titles named in patches 1.0.4 and 1.10 and the Nigeria flag effect. Recorded chip prices show the catalog version. Jane Volleyball lists its published unlock condition.",
+    "links": [
+      { "href": "/characters/shop/#catalog-coverage", "label": "See Shop catalog coverage" }
+    ]
+  },
+  {
+    "id": "ranked-guide-and-outfit-cost",
+    "date": "2026-12-16",
+    "category": "Improvement",
+    "title": "Ranked guide and outfit cost estimates",
+    "description": "Read about Ranked Beta, reconnecting and host reports. On skin pages, mark accessories you own to estimate the remaining chip cost. The portrait stays visible while the 3D preview loads.",
+    "links": [
+      { "href": "/guides/ranked/", "label": "Read the Ranked guide" },
+      { "href": "/skins/", "label": "Browse skins" }
+    ]
+  },
+  {
     "id": "shop-and-locker-try-on",
     "date": "2026-12-15",
     "category": "Improvement",
