@@ -2,10 +2,10 @@ import type { IconName } from "@/components/icon";
 
 export type Guide = {
   slug: string; title: string; shortTitle: string; description: string;
-  category: string; icon: IconName; image: string; status: string;
+  category: string; icon: IconName; image: string; imageAlt: string; status: string;
   seo: { title: string; description: string };
   sections: {
-    heading: string; paragraphs: string[]; steps?: string[];
+    heading: string; paragraphs: string[]; steps?: string[]; copyPath?: string; chipBudget?: boolean;
     image?: { src: string; alt: string; caption: string };
     table?: { caption: string; headings: string[]; rows: string[][] };
   }[];
@@ -23,11 +23,12 @@ const articles: Guide[] = [
     seo: {"title": "Just Volleyball Release Date - Launch & Buying Guide", "description": "Find the Just Volleyball release date, launch times by region and full-game features. Check what to install and how to prepare your first session with friends."},
     slug: "release-date", title: "Just Volleyball Release Date & Launch Details", shortTitle: "Release Date",
     description: "The confirmed launch date, regional release times, full-game features and what to check before installing.",
-    category: "Game & Availability", icon: "calendar", image: "/images/game/character-match.jpg",
+    category: "Game & Availability", icon: "calendar", image: "/images/game/grass-spike.webp", imageAlt: "A spike clears the net on the outdoor grass court",
     status: "Released November 16, 2026 · Windows PC / Steam",
     sections: [
       { heading: "Just Volleyball release date — November 16, 2026", paragraphs: [
         "Just Volleyball released on Steam on November 16, 2026. Developed by temkosoft, the PC game supports offline practice and online volleyball. The full game can now be purchased through Steam.",
+        "On December 21, 2026, the US Steam store listed a 30% discount from $7.99 to $5.59 with an advertised end date of January 4, 2027. For today’s price, check the Steam checkout for your region.",
         "Older announcements mention November 4 or a possible November 10–15 window. Those dates belonged to earlier plans during the release review. November 16 is the actual Steam release date."
       ] },
       { heading: "Launch time and regional dates", paragraphs: [
@@ -57,7 +58,7 @@ const articles: Guide[] = [
     seo: {"title": "Just Volleyball Demo - Access, Outfits & Full Game Guide", "description": "Check Just Volleyball demo access, the Encore Demo timeline, outfit codes and save questions. Learn what to verify before switching to the full Steam game."},
     slug: "demo", title: "Just Volleyball Demo — Access, Outfits & Full Game", shortTitle: "Demo",
     description: "The Encore Demo timeline, how to check current Steam access, outfit codes and the move to the full release.",
-    category: "Game & Availability", icon: "ball", image: "/images/game/locker.webp",
+    category: "Game & Availability", icon: "ball", image: "/images/game/beach.webp", imageAlt: "A player running towards the ball on the beach court",
     status: "Encore Demo dates are historical · Check Steam for current access",
     sections: [
       { heading: "Just Volleyball demo availability", paragraphs: [
@@ -89,7 +90,7 @@ const articles: Guide[] = [
     seo: {"title": "Just Volleyball Beginner Guide - Learn Your First Rally", "description": "Start playing with this Just Volleyball beginner guide. Practice receiving, setting, serving and attacks, improve positioning and prepare for your first match."},
     slug: "beginner", title: "Just Volleyball Beginner Guide — Your First Rally", shortTitle: "Beginner",
     description: "Learn positioning, receiving, setting and attacking through a repeatable first-session routine.",
-    category: "Learn to Play", icon: "ball", image: "/images/game/character-on-court.jpg", status: "Start with local play, bot matches or a private lobby",
+    category: "Learn to Play", icon: "ball", image: "/images/game/character-on-court.jpg", imageAlt: "Overhead view of a player lining up a touch on the orange court", status: "Start with local play, bot matches or a private lobby",
     sections: [
       { heading: "Just Volleyball beginner starting point", paragraphs: ["Begin by reaching the ball and sending a controlled touch toward a teammate. A useful receive creates time for the rest of the rally. Winning the first match is a less helpful practice goal than repeating that action.", "Use the tutorial, local play or a private lobby with friends. The routine below is a suggested practice sequence you can repeat at your own pace."] },
       { heading: "Move first, then make contact", paragraphs: ["Movement brings your player into reach; the mouse chooses the outgoing target. Watch the landing indicator and move early. During a serve, sprint into the ball’s path instead of standing still and repeatedly pressing receive.", "Aim toward a teammate who can make the next touch. After passing, return to useful coverage rather than chasing the ball into another player’s space."] },
@@ -104,7 +105,7 @@ const articles: Guide[] = [
     seo: {"title": "Just Volleyball Controls - Keyboard & Controller Guide", "description": "Learn Just Volleyball controls for movement, aiming, serving, setting and attacks. Check default keys, controller setup and fixes for missed or late contacts."},
     slug: "controls", title: "Just Volleyball Controls — Keyboard, Mouse & Controller", shortTitle: "Controls",
     description: "Keyboard and mouse defaults, contact contexts, serving, camera settings and controller troubleshooting.",
-    category: "Learn to Play", icon: "book", image: "/images/game/character-match.jpg", status: "Game 1.0.3 keyboard defaults · Your active remapped bindings take priority",
+    category: "Learn to Play", icon: "book", image: "/images/game/gym-aim.webp", imageAlt: "Player markers and ball indicators during a gym rally", status: "Game 1.0.3 keyboard defaults · Your active remapped bindings take priority",
     sections: [
       { heading: "Just Volleyball controls reference", paragraphs: ["The table below summarizes keyboard and mouse defaults from the game configuration. Check Settings before practicing, especially after changing movement options or switching profiles.", "An action can change with context. Grounded, airborne and serving inputs should be practiced alongside positioning and aiming."] },
       { heading: "Left click — receive and spike", paragraphs: ["The main contact action receives on the ground and attacks in the air. Move close enough to the ball and aim the cursor before contact.", "If an attack fails, check your approach and jump timing. Jumping only when the ball reaches you can leave you below the intended contact point."] },
@@ -119,12 +120,12 @@ const articles: Guide[] = [
     seo: {"title": "Just Volleyball Online - Multiplayer & Friends Guide", "description": "Play Just Volleyball online with friends. Learn lobby setup, invitations, LAN, local play and Remote Play Together, with checks for common joining problems."},
     slug: "online", title: "Just Volleyball Online — Multiplayer & Friends", shortTitle: "Online & Friends",
     description: "Join quickplay, host a lobby, invite friends and troubleshoot online, LAN and shared local sessions.",
-    category: "Multiplayer", icon: "users", image: "/images/game/steam-arena.webp", status: "Online, LAN and local options · Match availability varies by region and time",
+    category: "Multiplayer", icon: "users", image: "/images/game/team-grass.webp", imageAlt: "Two teams playing on grass with the score above the court", status: "Online, LAN and local options · Match availability varies by region and time",
     sections: [
       { heading: "Just Volleyball online options", paragraphs: ["The released game supports online matches alongside offline practice and local multiplayer. Formats range from 1v1 to 6v6. Choose a team size that suits the people joining your session.", "Quickplay searches for a match. The server browser lets you choose a listed lobby. A private group can use party and lobby options to organize a session and configure its rules."] },
       { heading: "How to play Just Volleyball with friends", paragraphs: ["Agree on the host and match format before sending invitations. Everyone should finish updates and use a compatible edition. The game menu includes party creation to organize players before selecting a match."], steps: ["Launch compatible updated game clients.", "Create a party or host a custom lobby through the current Play menu.", "Use the available game or Steam invitation controls to bring friends into the session.", "Choose teams, court, rules and CPU fill for empty positions.", "Check that everyone has joined and is ready before starting."] },
       { heading: "Quickplay and queue times", paragraphs: ["Region, time of day and selected formats influence who is available to match. Selecting several formats does not guarantee a faster queue when the local pool is small."] },
-      { heading: "How to join Ranked Beta", paragraphs: ["Update through Steam, then open Online and look for Ranked. It may take a moment to appear while the game connects. Patch 1.1.2 enabled 6v6 during the experimental rollout and fixed matchmaking for parties with ranked and unranked players.", "Patch 1.1.7 adds a rank preview and fixes the Ranked reconnect card. Leaving can still cost rating points. Use the Ranked guide linked below for reconnecting, leaving penalties and host reports."] },
+      { heading: "How to join Ranked Beta", paragraphs: ["Since 1.1.8, Quick Match appears above Ranked. If a search seems stuck, check that everyone has updated and note the mode, region, party size and elapsed time before reporting it. The patch fixed one queue issue, but others may remain.", "Update through Steam, then open Online and look for Ranked. It may take a moment to appear while the game connects. Patch 1.1.2 enabled 6v6 during the experimental rollout and fixed matchmaking for parties with ranked and unranked players.", "Patch 1.1.7 adds a rank preview and fixes the Ranked reconnect card. Leaving can still cost rating points. Use the Ranked guide linked below for reconnecting, leaving penalties and host reports."] },
       { heading: "Custom lobbies for mixed-skill groups", paragraphs: ["Hosts can configure modifiers including player collision, ball indicators and CPU fill. The December 8 update added a modifier to enforce the 10-foot line. Use a helpful lobby description so joining players understand whether the session is for learning or competitive practice.", "Give new players time to test serves and receives. Short matches let the host adjust teams and rules between rounds. For public games, use the server browser to look for a suitable session rather than assuming every quickplay match will fit the group."] },
       { heading: "LAN, local play and Remote Play Together", paragraphs: ["Steam lists LAN and shared or split-screen multiplayer, plus Remote Play Together. Choose the connection method before arranging a session and test each local input device.", "LAN players need the intended network and compatible versions. Local players follow the game’s join prompts. The local setup supports up to four local players, which is separate from selecting a team format such as 6v6.", "Remote Play Together streams a supported local session from the host. Guests use Steam’s invitation and input-sharing options; this does not give them an independent full-game license or a separate online client."] },
       { heading: "A friend cannot find or join the lobby", paragraphs: ["Start with version and visibility checks. A private invitation and a public server search follow different paths. Confirm that the lobby still has room and refresh the list after changing filters."], steps: ["Check that everyone finished Steam updates and is using a compatible edition.", "Check visibility, invitations, region and server-browser filters.", "Refresh the browser or ask the host to resend an invitation.", "For LAN, check the network and the game’s firewall permission.", "If one host repeatedly fails, try another group member as host and compare the result."] },
@@ -138,8 +139,8 @@ const articles: Guide[] = [
     description: "Learn how to queue for Ranked Beta, check your rank, reconnect to a match and report suspected host abuse.",
     category: "Multiplayer",
     icon: "users",
-    image: "/images/game/steam-arena.webp",
-    status: "Ranked Beta · Patch 1.1.7",
+    image: "/images/game/character-match.jpg", imageAlt: "A hitter faces a blocker at the net in an indoor match",
+    status: "Ranked Beta · Patch 1.1.8",
     seo: {
       title: "Just Volleyball Ranked Guide - Ranks, RP & Reconnect",
       description: "Learn how Just Volleyball Ranked Beta works in patch 1.1.7. Find rank divisions, party queue tips, reconnect steps, leaving penalties and host reports."
@@ -148,6 +149,8 @@ const articles: Guide[] = [
       {
         heading: "Before you join the Ranked queue",
         paragraphs: [
+          "Quick Match moved above Ranked in 1.1.8. Check the mode name before you queue. The patch addressed one cause of stuck searches, but a long wait alone cannot tell you whether matchmaking has stalled.",
+          "Watching a replay without rank badges? Check when you played the match. The badge fix applies to new recordings only. An older replay with no badge tells you nothing about your current rating.",
           "Update through Steam, pick the profile you intend to play on and open Ranked from the online menu. Patch 1.1.7 fixed an issue that let players switch profiles during matchmaking, so settle on the profile before you start searching.",
           "If you are queuing with friends, assemble the party first and agree on a team size. Patch 1.1.2 enabled 6v6 during the Beta and fixed a queue issue for groups with both ranked and unranked players. Available formats and matchmaking rules can change. Use the options shown in the current client."
         ]
@@ -181,6 +184,7 @@ const articles: Guide[] = [
       ["Does a host report refund RP immediately?", "The announced refund follows enforcement action. Submitting a report starts the review."]
     ],
     sources: [
+      sources[1],
       { label: "Developer patch notes for 1.1.7", url: "https://steamcommunity.com/games/5037200/announcements/detail/676265773337938179" },
       ...sources,
     ],
@@ -200,7 +204,7 @@ const expandedSections: Record<string, Guide["sections"]> = {
       "Set aside time for installation and one short local test before promising friends an immediate online match. Download completion, the first launch and checking controls are separate steps. A connection problem is easier to investigate after confirming that local play works.",
       "If the game is already installed, let Steam apply pending updates. Version differences matter for online sessions. If the install appears damaged, use Steam’s file-integrity check before replacing files manually. For a machine with limited storage, remember that keeping replays can increase disk usage.",
       "On the first run, choose your profile and check the active bindings. Test the camera, movement and a basic contact. Create a simple recognizable outfit, then join a private session. This gives you a known working setup before adding unfamiliar rules or playing with strangers."
-    ], image: { src: "/images/game/character-profile.png", alt: "Just Volleyball profile panel beside a custom player on court", caption: "Check the selected player profile before starting a new session." } },
+    ] },
     { heading: "Platforms, editions and what to buy", paragraphs: [
       "The confirmed release covered Windows PC on Steam. Check the current platform information if you are buying for a different operating system. Streaming through a host PC and running a native release are different arrangements, with different input and network requirements.",
       "For an online group, agree on the edition everyone will launch. An expired demo cannot be assumed to join a licensed full-game session. For shared local play, review the available player inputs before the group arrives. Remote Play Together is another option for streaming a supported local session from the owner’s PC.",
@@ -212,7 +216,7 @@ const expandedSections: Record<string, Guide["sections"]> = {
       "A useful demo session answers whether the movement, aiming and match pace suit you. Start with the tutorial or a local session and learn how your player reaches the ball. Then try the three-contact rally with a friend or bots. Leave enough time to test the camera and your preferred input device.",
       "Look at how the game performs during an active rally, rather than judging only the menu. Try a court view where you can read the floor indicator and see teammates. If you plan to play online, test an actual session with the people you expect to join, because solo practice cannot tell you how that connection feels.",
       "Treat any future demo as its own event. Check the access notice for its dates, features and version. A full-game store feature list does not by itself prove that every feature is included in every demo build."
-    ], image: { src: "/images/game/character-match.jpg", alt: "An indoor Just Volleyball rally with multiple custom players near the net", caption: "A full-game rally illustrates the movement and team positioning to evaluate during play." } },
+    ], image: { src: "/images/game/clouds.webp", alt: "A player tracking the ball on the Clouds court", caption: "Clouds is a full-release court. In a demo session, use whichever stage is available to practise moving under the ball." } },
     { heading: "Demo app, full game and playtest", paragraphs: [
       "Steam can keep separate entries for a demo, a playtest and the released game. Check the product name before launching from an old shortcut. Seeing two related installations is not automatically a broken update.",
       "The full game uses app 5037200; the demo entry used app 5401090. Availability belongs to the specific product and account. If a store link redirects to the full game, inspect the options currently offered instead of assuming the old demo remains downloadable.",
@@ -222,7 +226,7 @@ const expandedSections: Record<string, Guide["sections"]> = {
       "If you have a screenshot but no code, rebuild the visible parts systematically. Begin with skin tone, head shape and face features. Add hair next, then match the jersey number and major uniform colors. Accessories are easier to identify once the base look is close.",
       "Check the selected outfit context as you work. Captain and gym outfits can use different colors and clothing choices. A player pictured in casual clothing will not necessarily match a captain-uniform preview, even when the underlying profile is the same.",
       "When importing a code, inspect the entire character from several angles. A hat can hide hair, a cape may be visible primarily from behind, and the lighting can alter how a color reads. Save the updated code only after checking the combination you intend to use."
-    ], image: { src: "/images/game/locker.webp", alt: "Locker controls for a green jersey and the player wearing it", caption: "Match the outfit context, jersey number and main colors before adding accessories." }, steps: ["Save a copy of the original appearance code or screenshot.", "Match the face, body and hairstyle.", "Choose the intended outfit and set its number and colors.", "Check accessory requirements and inspect front and rear views.", "Export a new code after checking the finished combination."] },
+    ], steps: ["Save a copy of the original appearance code or screenshot.", "Match the face, body and hairstyle.", "Choose the intended outfit and set its number and colors.", "Check accessory requirements and inspect front and rear views.", "Export a new code after checking the finished combination."] },
     { heading: "When a demo will not launch or connect", paragraphs: [
       "First distinguish installation problems from access problems. An event that has ended can prevent play even if local files are present. Reinstalling the same expired build does not establish fresh event access.",
       "If access is currently offered, finish pending downloads and check file integrity through Steam. For a friend session, compare editions and patch versions before changing network settings. When local play works but joining fails, move to the online guide’s visibility and connection checks.",
@@ -230,11 +234,11 @@ const expandedSections: Record<string, Guide["sections"]> = {
     ] }
   ],
   beginner: [
-    { heading: "Practice block — receiving under a little pressure", paragraphs: [
+    { heading: "Practice block — receiving under a little pressure", image: { src: "/images/game/steam-arena.webp", alt: "A defender diving towards a fast ball on the orange court", caption: "Try to reach the ball on foot first. Save the dive for a ball just outside your reach." }, paragraphs: [
       "Once a stationary receive feels comfortable, add movement before contact. Begin slightly away from the anticipated landing area, then move into place and aim at your teammate. Repeat from both sides so you learn to receive after moving in either direction.",
       "Use a small batch of attempts and notice why each one fails. Were you late to the ball, aiming at an awkward target, or diving when a step would have worked? Change the part that caused the miss before increasing the speed. These are suggested practice checks, rather than hidden game requirements.",
       "The receiver’s job continues after the pass. Recover into space that lets you cover the next touch. Following your own pass all the way to the setter can remove the room they need to create an attack."
-    ], image: { src: "/images/game/character-on-court.jpg", alt: "A player and ball on the orange court in Just Volleyball", caption: "Read the court space, then move into the ball’s path before choosing the next touch." } },
+    ] },
     { heading: "Practice block — build a hittable set", paragraphs: [
       "Choose one attacker and one approach area for a short exercise. Receive toward the setter, make the set and let the attacker approach without chasing the ball at the last moment. Keep the same target for several repetitions to make differences easier to notice.",
       "If the hitter arrives late, move the approach earlier before changing the set. If the ball lands behind the hitter, adjust the target and repeat. If both players change timing and target on every attempt, it becomes difficult to identify which change helped.",
@@ -244,7 +248,7 @@ const expandedSections: Record<string, Guide["sections"]> = {
       "As the set develops, look at the defenders and the block. Decide where you want the attack to go before you make contact. This reduces the temptation to aim hurriedly while also trying to jump and hit.",
       "In early practice, choose a broad open area and focus on staying in the rally. A playable return gives you another chance to receive and set. Once contact becomes consistent, try placing attacks toward different areas and watch how the defense responds.",
       "After hitting, get ready for the ball to return. An attack that is blocked or defended is still part of the same rally. A teammate who covers behind you can turn a difficult rebound into another organized attempt."
-    ], image: { src: "/images/game/character-match.jpg", alt: "Several Just Volleyball players jumping and covering near the net", caption: "An attack draws players toward the net; coverage behind the hitter keeps the next ball playable." } },
+    ] },
     { heading: "Track improvement with a simple practice log", paragraphs: [
       "Compare similar sessions. A clean receive in a quiet bot game and a desperate save in a crowded public match measure different things. Keep the format and goal similar for a few sessions before deciding whether a change helped.",
       "A short note is enough: what you practiced, the mistake you noticed and the adjustment to try next time. Reviewing every point can be overwhelming. Pick one rally that shows the issue clearly, then repeat the relevant movement in practice.",
@@ -256,7 +260,7 @@ const expandedSections: Record<string, Guide["sections"]> = {
       "Practice the two jobs separately before combining them. First move around the court while keeping the cursor on a chosen target. Then hold position and aim at different areas. Finally move into a receive while preparing the target before contact.",
       "If moving makes your aim wander, lower the pace and repeat. You are trying to make the target deliberate while your player gets into reach. A camera change can also affect how easy it is to judge screen space, so test the view before changing several bindings.",
       "When checking an input, watch what happens in the game. A button press that registers outside contact range will not create the same result as a correctly timed touch. This is why local slow practice is useful even when you already know the key map."
-    ], image: { src: "/images/game/character-on-court.jpg", alt: "A single player standing beside the ball in the Just Volleyball court", caption: "Movement establishes contact range while cursor aim prepares the outgoing touch." } },
+    ] },
     { heading: "Ground and air action checklist", paragraphs: [
       "The main and secondary contact buttons change with your movement context. When diagnosing an unexpected action, check whether you were actually airborne at the moment you pressed it.",
       "Use a local exercise to test jump, contact and recovery in that order. Begin with grounded receives, then add a jump before the main contact. Test the secondary contact separately so a hurried press does not become an unintended dive."
@@ -269,18 +273,18 @@ const expandedSections: Record<string, Guide["sections"]> = {
       "If you remap movement and contact buttons together, a failed touch can be difficult to diagnose. Change one assignment, test it in local play and keep the result only when it feels clear. Take a screenshot of the layout if you want a quick reference while learning.",
       "For controllers, check whether Steam Input is applying a layout in addition to the game’s bindings. Review device assignments when multiple local players are joining. A second device controlling the wrong player is a different problem from a missed contact.",
       "If an input works locally but feels late online, compare another session before repeatedly remapping it. Network conditions can affect the experience, while a local input failure points you back toward the device, binding or action context. Use the online guide for the connection checks."
-    ], image: { src: "/images/game/character-match.jpg", alt: "A busy indoor Just Volleyball rally with several players", caption: "Verify your input layout in practice before relying on it during a fast multiplayer rally." } }
+    ] }
   ],
   online: [
     { heading: "Choose the connection setup for your group", paragraphs: [
       "Start with where everyone is playing and how many PCs are available. Friends in different homes generally need an online session. A room with several PCs can test LAN. A shared local game uses the player-join and device options on one host PC.",
       "Remote Play Together adds another arrangement: the host runs a supported local session and streams it to guests. Test that arrangement before planning a competitive game, because the host’s performance and both sides’ connections affect the result."
     ], table: { caption: "Match the session to the group", headings: ["Your setup", "Option to test", "Check before starting"], rows: [["Separate homes, individual clients", "Online lobby", "Compatible editions, updates and invitations."], ["Several PCs on one network", "LAN", "Network visibility and firewall permission."], ["Several players at one PC", "Local multiplayer", "Input devices, profiles and local-player capacity."], ["Remote guest joining a host’s local game", "Remote Play Together", "Steam invitation, stream quality and shared inputs."]] } },
-    { heading: "Organize the party before the match", paragraphs: [
+    { heading: "Organize the party before the match", image: { src: "/images/game/practice.webp", alt: "Four players spread across a white court", caption: "For a small group, start with two players on each side so everyone gets a turn on the ball." }, paragraphs: [
       "Choose one person to host and tell the group which route you are using. A party invitation, an in-game lobby invitation and a Remote Play invitation are not interchangeable. State whether each friend should launch their own client or accept a streamed local session.",
       "Agree on team size, CPU fill and the intended pace before the first serve. If only a few people are present, choose a format that lets everyone participate regularly. A large lobby with unclear teams can make a simple input or visibility issue look like a matchmaking failure.",
       "Keep the first round short. Confirm that each person can move, aim and make contact, then adjust the session. When teaching a new player, give them a clear responsibility for a few rallies rather than changing roles after every missed ball."
-    ], image: { src: "/images/game/character-profile.png", alt: "A selected Just Volleyball profile beside its custom avatar", caption: "Check the active profile and player assignment before starting with friends." } },
+    ] },
     { heading: "Connection quality and host checks", paragraphs: [
       "A session can be technically connected while still feeling inconsistent. Compare the same basic contact locally and online. If local movement is responsive but an online session is unstable, check the host and network before replacing your control layout.",
       "Pause large downloads and compare a wired connection when available. If one host produces a poor session for everyone, try another group member as host. Compare the result under similar conditions so you can identify whether the problem follows the host or one joining player.",
@@ -294,16 +298,16 @@ const expandedSections: Record<string, Guide["sections"]> = {
     { heading: "Troubleshooting by the point of failure", paragraphs: [
       "Describe the failure precisely when comparing with friends: the lobby is missing, the invite fails, the player joins but cannot control, or the match starts but feels unstable. Those symptoms call for different checks.",
       "After a successful test, keep the working setup for the next session. Note the host, connection route and device assignments. Repeating a known setup is easier than rebuilding the party, lobby and input layout from scratch every time."
-    ], table: { caption: "A practical joining checklist", headings: ["Symptom", "First checks"], rows: [["Lobby absent", "Visibility, filters, version and whether the host is still in that lobby."], ["Invitation fails", "Current session, compatible edition and a fresh invitation."], ["Joined but no control", "Assigned player profile, input device and Steam sharing permissions."], ["LAN discovery fails", "Same network, host visibility and the game’s firewall permission."], ["Only streamed play feels delayed", "Host performance, connection and streaming settings."], ["All players have a poor session", "Background downloads and comparison with another host."]] }, image: { src: "/images/game/character-match.jpg", alt: "An active indoor Just Volleyball multiplayer match", caption: "Test a short round after everyone joins so input and connection issues surface early." } }
+    ], table: { caption: "A practical joining checklist", headings: ["Symptom", "First checks"], rows: [["Lobby absent", "Visibility, filters, version and whether the host is still in that lobby."], ["Invitation fails", "Current session, compatible edition and a fresh invitation."], ["Joined but no control", "Assigned player profile, input device and Steam sharing permissions."], ["LAN discovery fails", "Same network, host visibility and the game’s firewall permission."], ["Only streamed play feels delayed", "Host performance, connection and streaming settings."], ["All players have a poor session", "Background downloads and comparison with another host."]] } }
   ]
 };
 
 const illustrations: Record<string, Record<number, NonNullable<Guide["sections"][number]["image"]>>> = {
-  "release-date": { 2: { src: "/images/game/locker.webp", alt: "Just Volleyball Locker uniform editor", caption: "The Locker is where you prepare your player’s appearance for the full game." } },
-  demo: { 3: { src: "/images/game/locker.webp", alt: "Custom player and outfit settings in the Locker", caption: "An outfit combines the player’s base appearance with the selected uniform and accessories." } },
-  beginner: { 2: { src: "/images/game/steam-arena.webp", alt: "Players spread across an indoor volleyball court", caption: "Leave room for the next teammate as the rally moves from receive to set to attack." } },
-  controls: { 2: { src: "/images/game/steam-arena.webp", alt: "An indoor court and players on both sides of the net", caption: "A useful set gives the attacker time to approach while the rest of the team covers." } },
-  online: { 3: { src: "/images/game/steam-arena.webp", alt: "Just Volleyball indoor team match", caption: "Agree on teams and session settings before the first round." } }
+  "release-date": { 2: { src: "/images/game/space.webp", alt: "A rally under a starry sky on the Space court", caption: "Space joined the court selection at launch alongside Clouds and Nationals Arena." } },
+  demo: { 3: { src: "/images/game/locker.webp", alt: "The Locker showing a green number 25 jersey and uniform options", caption: "The full game’s Locker lets you check your shirt number, socks and kneepads when recreating a demo outfit." } },
+  beginner: { 2: { src: "/images/game/gameplay.jpg", alt: "A player under the ball with a teammate near the net on grass", caption: "Watch the gap between the receiver and the net. That’s where a teammate can move in for the second touch." } },
+  controls: { 2: { src: "/images/game/trailer-net.jpg", alt: "Players lined up for a touch near the net in the arena", caption: "Aim the set where your hitter will jump, leaving enough room for the approach." } }
+
 };
 
 const patchFollowups: Record<string, Guide["sections"]> = {
@@ -343,7 +347,8 @@ guides.push({
   "description": "Work out why a code, player-card picture or saved preset is not behaving as expected, and keep a recoverable copy of your look.",
   "category": "Customization",
   "icon": "book",
-  "image": "/images/game/character-match.jpg",
+  "image": "/images/game/web-presets.webp",
+  "imageAlt": "Website Locker with Presets open and the JV1 or JV2 import field visible",
   "status": "Web Locker workflow checked December 4, 2026",
   "seo": {
     "title": "Just Volleyball Code Troubleshooting - Import Fixes",
@@ -381,8 +386,8 @@ guides.push({
     {
       "heading": "When a player-card picture will not import",
       "paragraphs": [
-        "Use the original exported PNG whenever possible. The web importer reads embedded appearance information, not the visible pixels alone. A screenshot can look exactly like the original card while containing none of the data needed to restore the player. Renaming a JPEG to end in .png will not turn it into an exported card.",
-        "Image editors, messaging applications and social platforms may recompress a picture or remove its metadata. Keep an untouched original before cropping, adding text or preparing a social post. The web tool does not read a QR-only screenshot as an appearance card. If the original picture is unavailable but its complete appearance code survives, try the code import instead."
+        "Use the original exported PNG whenever possible. The [web Locker](/tools/locker/) looks for an embedded code first, then a readable QR code. A screenshot can look exactly like the original card while containing none of the data needed to restore the player. Renaming a JPEG to end in .png will not turn it into an exported card.",
+        "Image editors, messaging applications and social platforms may recompress a picture or remove its metadata. Keep an untouched original before cropping, adding text or preparing a social post. If you only have a screenshot, save it as a PNG and make sure the whole QR code is visible. If the original picture is unavailable but its complete appearance code survives, try the code import instead."
       ]
     },
     {
@@ -414,7 +419,7 @@ guides.push({
     ],
     [
       "Will a screenshot restore my player?",
-      "Only a supported original card with embedded appearance information can be read by the web PNG importer. A screenshot or QR-only picture is not sufficient."
+      "A PNG screenshot can work if it includes a readable player QR code. A picture of the character alone can’t restore a preset."
     ]
   ],
   "sources": [
@@ -428,6 +433,159 @@ guides.push({
     "controls",
     "online"
   ]
+});
+
+const saveFolder = String.raw`%APPDATA%\Godot\app_userdata\volleyball\data`;
+
+guides.push({
+  slug: "save-file", shortTitle: "Save File",
+  title: "Just Volleyball Save File Location & Recovery",
+  description: "Find the Windows save folder, keep your player presets when changing PCs and get help if your level or chips disappeared after a format.",
+  category: "Player Progress", icon: "book", image: "/images/game/character-profile.png", imageAlt: "Profile screen showing the selected player, level and chip balance",
+  status: "Windows · Steam App 5037200 · Recovery notes for 1.1.8",
+  seo: {
+    title: "Just Volleyball Save File Location & Backup Guide",
+    description: "Find the Just Volleyball save file location on Windows, back up your character presets and learn how to request help for missing levels and chips."
+  },
+  sections: [
+    {
+      heading: "Open the save folder on Windows",
+      paragraphs: [
+        "Press Windows + R, paste the path below and press Enter.",
+        saveFolder
+      ],
+      copyPath: saveFolder,
+      table: {
+        caption: "Files listed in the Steam Cloud settings for Just Volleyball",
+        headings: ["File", "What it covers"],
+        rows: [
+          ["profiles.json", "Player profiles"],
+          ["character.json", "Your current character"],
+          ["character_slots.json", "Saved character slots"]
+        ]
+      }
+    },
+    {
+      heading: "What if Windows can’t find it?",
+      paragraphs: [
+        "Check the spelling of the last two folders. The game uses volleyball, without “just”, followed by data. You can also type %APPDATA% into the File Explorer address bar and open Godot, then app_userdata, volleyball and data.",
+        "That shortcut opens the folder for whoever is signed in to Windows. If you’re looking through an old drive, it’ll take you to the wrong place. Open Users on the old drive, find your old Windows username and look under AppData → Roaming. You may need to turn on Hidden items in File Explorer to see AppData.",
+        "If you made the outfit in the [website Locker](/tools/locker/), open it in the same browser on the original device. Those presets stay in the browser, so they won’t appear in the Steam save folder."
+      ]
+    },
+    {
+      heading: "Moving to a new PC",
+      paragraphs: [
+        "While the old PC still works, open Profile and take a screenshot with your level and chip balance visible. You’ll have something to check against when you launch the game on the new machine."
+      ],
+      steps: [
+        "Open Locker → Presets. For each look you’d miss, keep a copy of its appearance code or original player card. A screenshot is handy for matching colours, but you can’t import it as a preset.",
+        "Close the game and let Steam finish syncing. Copy the entire data folder to a separate drive. Give the copy a date so you can tell it apart from a fresh save.",
+        "On the new PC, sign in to the same Steam account and let Steam Cloud sync. Check your profile and open a couple of preset slots before wiping the old drive."
+      ]
+    },
+    {
+      heading: "Steam asks which save to keep",
+      paragraphs: [
+        "Think back to the last time you saw the right profile. If you played on Friday and opened a blank profile on the new PC on Saturday, Saturday’s file could be newer but empty.",
+        "Before choosing a copy, close the game and back up the local data folder on each computer you still have. Label each copy with the computer name. If you can’t tell which one has your progress, leave the conflict unresolved until you’ve checked both copies."
+      ]
+    },
+    {
+      heading: "My level and chips disappeared after a format",
+      paragraphs: [
+        "First check the profile selector. If you’re on the right profile and your old match history is gone too, you may have run into the save deletion bug fixed in [patch 1.1.8](/updates/#patch-1-1-8). The fix doesn’t automatically bring back a lost save.",
+        "The developer asked affected players to post in the tech support section of the official Discord. Use the [Discord invite](/discord/) and include your SteamID and roughly what level you’d reached. If you kept a screenshot of your profile, you can use it to check the number.",
+        "The developer may be able to restore your level and chips. They can’t recover your saved outfits."
+      ]
+    },
+    {
+      heading: "My progress is there, but my outfits are missing",
+      paragraphs: [
+        "If a friend still has a look you shared, ask them to send the full code or the original PNG as a file. In the game, open Locker → Presets → Import and try it in an empty slot. If the picture opens in a photo viewer but the game won’t accept it, try the [player card troubleshooting steps](/guides/appearance-code-troubleshooting/).",
+        "If you see a list of missing accessories, the game has read the look. Check which profile owns the items before spending chips on them again."
+      ]
+    }
+  ],
+  faq: [
+    ["I installed the game on another drive. Does the path change?", "Steam’s install folder and your Windows profile are separate. Try the same %APPDATA% path even if the game is on D:."],
+    ["Can I put a look JSON from the website into the save folder?", "No. Load it in the web Locker and copy the appearance code from there. Leave the game’s JSON files alone."],
+    ["Should I replace just character_slots.json?", "Keep the files from the same backup together. Mixing files from different saves risks losing the slots you still have."]
+  ],
+  sources: [...sources, { label: "Steam Cloud configuration", url: "https://steamdb.info/app/5037200/ufs/" }],
+  related: []
+}, {
+  slug: "how-to-get-chips", shortTitle: "How to Get Chips",
+  title: "How to Get Chips in Just Volleyball",
+  description: "Check your Awards, work out a match payout and see how many chips you still need for the accessories in a character code.",
+  category: "Player Progress", icon: "tag", image: "/images/game/character-awards.png", imageAlt: "Daily Awards screen with a chip reward ready to claim",
+  status: "Match examples use v1.0.3 reward values · Check current payouts in game",
+  seo: {
+    title: "How to Get Chips in Just Volleyball - Rewards Guide",
+    description: "Learn how to get chips in Just Volleyball from matches, daily awards and level-ups. Calculate your next Shop purchase and check which accessories you own."
+  },
+  sections: [
+    {
+      heading: "Where to collect chips",
+      paragraphs: [
+        "You earn chips by playing eligible matches, claiming awards and levelling up. You can earn them even when you lose.",
+        "If you’re just short of a purchase, open Awards in the game and check Daily. Look for a green Claim button. The amount next to an unfinished task is what you’ll earn later. Only the rewards ready to claim count towards what you can spend now.",
+        "Check Weekly and This Profile too. If a goal calls for a particular stage, read the reset timer before starting a match. There’s little point waiting for Outer Space if the task will expire before your group can play there."
+      ]
+    },
+    {
+      heading: "How much does a match pay?",
+      paragraphs: [
+        "Match length matters. Every eligible rally counts, including points the other team wins. A win adds a bonus, and MVP has its own bonus. That’s why a close loss can pay more than a quick win.",
+        "Here’s how the game calculated rewards in v1.0.3. If your results screen shows different amounts, use those figures for your budget."
+      ],
+      table: {
+        caption: "Recorded match rewards in v1.0.3",
+        headings: ["What happened", "Chips earned"],
+        rows: [
+          ["Played a rally", "3 per eligible rally"],
+          ["Played a set", "5 per set"],
+          ["Won the match", "10 extra"],
+          ["Earned MVP", "15 extra"]
+        ]
+      }
+    },
+    {
+      heading: "Why did I get exactly 75 chips?",
+      paragraphs: [
+        "In v1.0.3, a match with at least 14 eligible rallies paid a minimum of 75 chips. Say you played one set with 16 rallies and lost without MVP. The rallies earned 48 chips and the set added 5. The minimum brought that 53 up to 75.",
+        "In a longer match, you can clear the minimum on rallies alone. With 32 rallies over two sets and a win, you’d earn 96 + 10 + 10, or 116 chips. You don’t add another 75."
+      ]
+    },
+    {
+      heading: "Work out what you still need",
+      paragraphs: [
+        "Take [Itadori Yuji’s outfit](/skins/itadori-yuji/). It uses a nose bandage, round glasses and a scarf. On the skin page, tick Owned beside each piece you already have. If you have the glasses and scarf, the only piece left is the bandage, listed at 1,000 chips. Want to see how the pieces fit together? [Try on Itadori’s outfit in the Shop](/characters/shop/?look=itadori-yuji).",
+        "With 740 chips in your account, you’re 260 short. At 90 chips a match, that’s about three matches. A 100-chip daily claim would bring it down to two."
+      ],
+      image: { src: "/images/game/web-itadori.webp", alt: "Itadori Yuji in the web Shop beside round glasses, a nose bandage and a scarf", caption: "The Shop shows all three items in the code. Count only the ones you still need." }
+    },
+    {
+      heading: "Chip budget calculator",
+      chipBudget: true,
+      paragraphs: [
+        "Enter the price of the items you still need, your current balance and what you usually earn per match. If you’re unsure of the last number, average your last few results. Leave out daily claims and level bonuses."
+      ]
+    },
+    {
+      heading: "Where did the extra chips come from?",
+      paragraphs: [
+        "Check the XP bar beside your portrait. In v1.0.3, levelling up took 400 XP and paid 150 chips. Claiming an award could push you over that line.",
+        "For example, a 100-chip award also gave 80 XP. If you were already at 350 XP, you’d level up as you claimed it. Your balance would rise by 250 chips even though the button said 100. The [XP and reward table](/characters/#progression) shows which match bonuses also count towards your next level."
+      ]
+    }
+  ],
+  faq: [
+    ["Can I earn chips by importing a character code?", "No. An appearance code tells the game how to dress your player. You still need to own any paid accessories."],
+    ["Do I need to buy the same accessory twice for two outfits?", "Once you own the item on that profile, you can reuse it. Check the name if the colours look different between presets."],
+    ["Can I try a look before spending chips?", "Yes. Use the web Shop to preview accessories on a player. Purchases happen in the game."]
+  ],
+  sources, related: []
 });
 
 export const guideRedirects: Record<string, string> = {

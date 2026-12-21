@@ -3,7 +3,7 @@ import { useState } from "react";
 import { Icon } from "./icon";
 import { checkCode } from "@/lib/check-code";
 import styles from "@/styles/site.module.css";
-export function CopyButton({ code }: { code: string }) {
+export function CopyButton({ code, label = "Copy Code" }: { code: string; label?: string }) {
   const [status, setStatus] = useState("");
   async function copy() {
     try {
@@ -17,14 +17,14 @@ export function CopyButton({ code }: { code: string }) {
     <div className={styles.copyWrap}>
       <button type="button" className={styles.copyButton} onClick={copy}>
         <Icon name={status === "Copied!" ? "check" : "copy"} />
-        {status === "Copied!" ? "Copied!" : "Copy Code"}
+        {status === "Copied!" ? "Copied!" : label}
       </button>
       <span role="status" className={styles.copyStatus}>
         {status}
       </span>
       {status && status !== "Copied!" && (
         <textarea
-          aria-label="Code for manual copying"
+          aria-label={label + " manually"}
           readOnly
           value={code}
           onFocus={(e) => e.target.select()}

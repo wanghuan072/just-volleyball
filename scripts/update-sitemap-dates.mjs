@@ -33,6 +33,7 @@ async function record(url, file, content) {
   if (url === "/tools/") dependencies.push("styles/tools-hero.module.css");
   if (url === "/" || url.startsWith("/skins/")) dependencies.push("components/portrait-image.tsx");
   if (url.startsWith("/skins/")) dependencies.push("components/catalog.tsx");
+  if (url === "/guides/how-to-get-chips/") dependencies.push("components/chip-budget.tsx");
   const skinDetail = skinDetailUrls.has(url);
   if (skinDetail) dependencies.push("components/skin-appearance.tsx", "components/appearance-controls.tsx", "components/accessory-cost.tsx", "data/locker-catalog.json", "data/shop-catalog.json");
   if (url === "/tools/locker/") dependencies.push("components/locker-studio.tsx", "components/preview-orbit.tsx", "lib/orbit-atlas.ts");

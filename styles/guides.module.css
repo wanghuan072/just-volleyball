@@ -93,3 +93,11 @@
 .intro p { margin-bottom: 14px; }
 .articleHero img { max-height: 230px; object-fit: cover; }
 @media(max-width: 768px) { .article { padding:18px 16px; } .intro,.articleHero { padding:16px; } .articleHero { gap:14px; } .articleHero img { max-height:190px; } }
+
+.article p { overflow-wrap:anywhere; }
+.article p a { color:#124fb5; text-decoration:underline; text-underline-offset:3px; }
+.budget { min-width:0; background:#edf4ff; border:1px solid #c4d8f8; border-radius:16px; padding:16px; margin:18px 0; }
+.budget legend,.budget output { font-size:1.1rem; font-weight:800; color:#103b87; }
+.budget div { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,155px),1fr)); gap:12px; margin-bottom:12px; }
+.budget label { font-weight:700; min-width:0; }
+.budget input { box-sizing:border-box; display:block; width:100%; margin-top:5px; border:1px solid #a6bada; border-radius:9px; padding:10px; font:inherit; background:white; color:#152748; }

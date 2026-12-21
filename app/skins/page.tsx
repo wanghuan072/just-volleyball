@@ -32,6 +32,7 @@ export default function Page({ searchParams }: { searchParams: Promise<Query> })
         <h2>Customize Your Just Volleyball Character</h2>
         <h3>How to Use Just Volleyball Skins Codes</h3>
         <p>Copy a code and open <strong>Locker → Presets → Import</strong> in the game. Review the required accessories before applying the appearance.</p>
+        <p>If the slot already holds a favourite look, keep its code or original player card before saving over it.</p>
         <div className={styles.actions}>
           <a className={styles.secondaryButton} href="/character-codes/how-to-import/">Read the import guide</a>
           <a className={styles.secondaryButton} href="/tools/locker/">Open Player Locker</a>

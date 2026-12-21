@@ -32,7 +32,7 @@ export async function PriceFact() {
         <strong>Price</strong>
         <span>
           {data.price
-            ? `${data.price.final_formatted} · US / USD`
+            ? `${data.price.final_formatted} · US${data.cached ? " (saved)" : " / USD"}`
             : "Check Steam pricing"}
         </span>
       </div>

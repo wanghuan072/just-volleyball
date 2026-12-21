@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Icon } from "./icon";
 import { SkinStage } from "./skin-stage";
-import { decodeLocalLook, encodeLocalLook } from "@/lib/local-look";
+import { decodeLocalLook, encodeLocalLook, previewNotice } from "@/lib/local-look";
 import { lockerHref, previewShopAccessory, readLookOutfit, shopHref, type AccessoryCategory, type LookOutfit } from "@/lib/shop-look";
 import styles from "@/styles/shop.module.css";
 
@@ -250,6 +250,7 @@ export function ShopCatalog({ items, looks, baseConfig, priceVersion }: {
             ) : <a href={lockerHref(previewError ? undefined : code, undefined, outfit)}>Edit player in Locker</a>}
           </div>
           <p className={styles.status} role="status">{previewError || (busy ? "Loading look…" : status)}</p>
+          {!previewError && !busy && previewNotice(previewConfig) && <p className={styles.status}>{previewNotice(previewConfig)}</p>}
           {previewError ? <button type="button" onClick={() => setRetry(current => current + 1)}>Retry preview</button> : null}
         </div>
       </section>

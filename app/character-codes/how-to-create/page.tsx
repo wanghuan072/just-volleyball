@@ -56,6 +56,7 @@ export default function Page() {
         <p>For picture sharing, keep the downloaded PNG intact. A screenshot can show the outfit but does not carry the original card’s embedded appearance data. If a messaging app converts the picture, send the original as a file or include the text code alongside it.</p>
         <h2>Check the result before publishing</h2>
         <p>Load your saved code back into the website to check that it opens, then test it in your game before describing it as game-tested. Compare the hairstyle, outfit and accessory placement. The website preview uses its own lighting, so colours and fitted items can look different in a match. If import fails, work through the <a href="/guides/appearance-code-troubleshooting/">appearance code troubleshooting guide</a> with the original code still available.</p>
+        <p>Moving your presets to a new computer? Follow the <a href="/guides/save-file/">save file checklist</a> before clearing the old device.</p>
       </Panel>
     </>
   );

@@ -6,12 +6,12 @@ import { LockerCardStudio } from "./locker-card-studio";
 import { frontOrbit, type Orbit } from "./preview-orbit";
 import type { PlayerPreviewHandle } from "./local-player-preview";
 import { SkinStage } from "./skin-stage";
-import { encodeLocalLook, decodeLocalLook } from "@/lib/local-look";
+import { encodeLocalLook, decodeLocalLook, previewNotice } from "@/lib/local-look";
 import faceAssets from "@/public/models/locker/faces/index.json";
 import accessoryColours from "@/data/locker-accessory-colours.json";
 import { validateLockerInput } from "@/lib/locker-validation";
 
-import { embedAppearanceCodeInPng, extractAppearanceCodeFromPng, MAX_APPEARANCE_PNG_BYTES } from "@/lib/appearance-png";
+import { embedAppearanceCodeInPng, readPlayerCard } from "@/lib/appearance-png";
 import { readLookOutfit, shopHref, tryOnAccessory, type AccessoryCategory, type LookOutfit } from "@/lib/shop-look";
 import styles from "@/styles/locker.module.css";
 
@@ -63,6 +63,9 @@ export function LockerStudio({catalog}:{catalog:LockerCatalog}) {
   const [message,setMessage]=useState("Preparing your player…");
   const [available,setAvailable]=useState<boolean|null>(null);
   const [auto,setAuto]=useState(true);
+  const [importError,setImportError]=useState("");
+  const [importStatus,setImportStatus]=useState("");
+  const [readingCard,setReadingCard]=useState(false);
   const [code,setCode]=useState("");
   const [json,setJson]=useState("");
   const [saved,setSaved]=useState<Saved[]>([]);
@@ -105,7 +108,11 @@ export function LockerStudio({catalog}:{catalog:LockerCatalog}) {
   },[catalog,setConfig]);
   const render=useCallback(async function run(payload:Record<string,unknown>) {
     const current=++version.current;
-    if(payload.code)importing.current=true;
+    if(payload.code){
+      importing.current=true;
+      setImportError("");
+      setImportStatus("Reading appearance code…");
+    }
     setBusy(true);
     try {
       const appearance=payload.code?await decodeLocalLook(String(payload.code)):payload.config as Config;
@@ -121,11 +128,15 @@ export function LockerStudio({catalog}:{catalog:LockerCatalog}) {
       setMessage("Updating player preview…");
       if(payload.code){
         initialCode.current="";initialItem.current=null;
-        setConfig(configValue);setCode("");
+        setConfig(configValue);setCode("");setImportStatus("Look imported.");
       }
     }catch(error){
       if(mounted.current&&current===version.current){
-        if (payload.code) { initialCode.current="";initialItem.current=null; }
+        if (payload.code) {
+          initialCode.current="";initialItem.current=null;
+          setImportStatus("");
+          setImportError(error instanceof Error ? error.message : "Could not import this look.");
+        }
         setMessage(error instanceof Error?error.message:"Could not load this look.");
       }
     } finally {
@@ -245,6 +256,7 @@ export function LockerStudio({catalog}:{catalog:LockerCatalog}) {
           onError={error => { setPreviewReady(undefined); setMessage(error); }} />
       <div className={styles.previewFooter}>
         <p role="status" className={styles.status}>{message}</p>
+        {previewNotice(result?.config) && <p className={styles.note}>{previewNotice(result?.config)}</p>}
         <div className={styles.row}>
           <label><input type="checkbox" checked={auto} onChange={e=>setAuto(e.target.checked)}/> Auto update</label>
           <button disabled={available!==true} onClick={()=>void render({config,...orbit,outfit,view})}>Update preview</button>
@@ -293,10 +305,39 @@ export function LockerStudio({catalog}:{catalog:LockerCatalog}) {
           })}</div>
         </details>}
         {section==="face"&&<details className={styles.adjust}><summary>adjust {faceTab==="look"?"blush":faceTab}</summary>{fields.filter(f=>faceTab==="look"?["bz","bw","bhy","bx","bo","blr"].includes(f.key):faceTab==="eyes"?["eyc","elc","ez","ew","eyz","eh","ex","er","epx"].includes(f.key):faceTab==="brows"?["bwc","bh","br","bsp","bsz","bwid","bht","bpx"].includes(f.key):faceTab==="nose"?f.key.startsWith("n")&&f.key!=="ns":f.key.startsWith("m")&&f.key!=="ms").map(control)}</details>}
-        {section==="accessories"&&<><p>Up to nine slots. Reusing an item does not grant ownership.</p><input aria-label="Filter accessory options" placeholder="Filter accessories…" value={search} onChange={e=>setSearch(e.target.value)}/>{slots.map(slot=>{const acc=dict(config.acc);const item=dict(acc[slot]);const palette=(accessoryColours as Record<string,string[]>)[String(item.id)]??[];return <div key={slot}><label className={styles.control}><span>{slot}</span><select value={String(item.id??"")} onChange={e=>equip(slot,e.target.value)}><option value="">None</option>{catalog.accessories.filter(a=>a.label.toLowerCase().includes(search.toLowerCase())||a.id===item.id).map(a=><option key={a.id} value={a.id} disabled={a.availableInBuild===false}>{a.label} · {a.availableInBuild===false?"Unavailable in this build":a.supporter?"Supporter":`${a.price} coins`}</option>)}</select></label>{Boolean(item.id)&&<details><summary>adjust {slot}</summary>{!palette.length&&<p className={styles.note}>This item has fixed material colours.</p>}<div className={styles.accessoryColours}>{palette.map((defaultColour,i)=><label key={i}><span>Colour {i+1}</span><input type="color" value={`#${String((item.cols as string[]|undefined)?.[i]||defaultColour).replace(/^#/,"")}`} onChange={e=>{const cols=[...((item.cols as string[])??[])];while(cols.length<=i)cols.push("");cols[i]=e.target.value.slice(1);accessoryField(slot,"cols",cols);}}/></label>)}</div>{palette.length>0&&<button onClick={()=>setConfig(c=>{const entries=dict(c.acc);return {...c,acc:{...entries,[slot]:{...dict(entries[slot]),cols:[],grads:[]}}};})}>Reset item colours</button>}{["px","py","pz","rx","ry","rz","sc","sx","sy","sz"].map(key=><label key={key} className={styles.control}><span>{({px:"Move horizontal",py:"Move vertical",pz:"Move depth",rx:"Rotate X",ry:"Rotate Y",rz:"Rotate Z",sc:"Overall scale",sx:"Scale X",sy:"Scale Y",sz:"Scale Z"} as Record<string,string>)[key]}</span><div className={styles.range}><input type="range" min="0" max="1" step="0.02" value={Number(item[key]??0.5)} onChange={e=>accessoryField(slot,key,Number(e.target.value))}/><output>{Number(item[key]??0.5).toFixed(2)}</output></div></label>)}<label className={styles.control}><span>Flip item</span><input type="checkbox" checked={Boolean(item.fl)} onChange={e=>accessoryField(slot,"fl",e.target.checked)}/></label></details>}</div>;})}<p>Additional imported slots and per-material gradients are preserved in the complete configuration below.</p></>}
+        {section==="accessories"&&<><p>Up to nine slots. Reusing an item does not grant ownership.</p><input aria-label="Filter accessory options" placeholder="Filter accessories…" value={search} onChange={e=>setSearch(e.target.value)}/>{slots.map(slot=>{const acc=dict(config.acc);const item=dict(acc[slot]);const palette=(accessoryColours as Record<string,string[]>)[String(item.id)]??[];return <div key={slot}><label className={styles.control}><span>{slot}</span><select value={String(item.id??"")} onChange={e=>equip(slot,e.target.value)}><option value="">None</option>{typeof acc.id==="string" && acc.id && !catalog.accessories.some(a=>a.id===acc.id) && <option value={acc.id}>{acc.id} · Preview unavailable</option>}{catalog.accessories.filter(a=>a.label.toLowerCase().includes(search.toLowerCase())||a.id===item.id).map(a=><option key={a.id} value={a.id} disabled={a.availableInBuild===false}>{a.label} · {a.availableInBuild===false?"Unavailable in this build":a.supporter?"Supporter":`${a.price} chips`}</option>)}</select></label>{Boolean(item.id)&&<details><summary>adjust {slot}</summary>{!palette.length&&<p className={styles.note}>This item has fixed material colours.</p>}<div className={styles.accessoryColours}>{palette.map((defaultColour,i)=><label key={i}><span>Colour {i+1}</span><input type="color" value={`#${String((item.cols as string[]|undefined)?.[i]||defaultColour).replace(/^#/,"")}`} onChange={e=>{const cols=[...((item.cols as string[])??[])];while(cols.length<=i)cols.push("");cols[i]=e.target.value.slice(1);accessoryField(slot,"cols",cols);}}/></label>)}</div>{palette.length>0&&<button onClick={()=>setConfig(c=>{const entries=dict(c.acc);return {...c,acc:{...entries,[slot]:{...dict(entries[slot]),cols:[],grads:[]}}};})}>Reset item colours</button>}{["px","py","pz","rx","ry","rz","sc","sx","sy","sz"].map(key=><label key={key} className={styles.control}><span>{({px:"Move horizontal",py:"Move vertical",pz:"Move depth",rx:"Rotate X",ry:"Rotate Y",rz:"Rotate Z",sc:"Overall scale",sx:"Scale X",sy:"Scale Y",sz:"Scale Z"} as Record<string,string>)[key]}</span><div className={styles.range}><input type="range" min="0" max="1" step="0.02" value={Number(item[key]??0.5)} onChange={e=>accessoryField(slot,key,Number(e.target.value))}/><output>{Number(item[key]??0.5).toFixed(2)}</output></div></label>)}<label className={styles.control}><span>Flip item</span><input type="checkbox" checked={Boolean(item.fl)} onChange={e=>accessoryField(slot,"fl",e.target.checked)}/></label></details>}</div>;})}<p>Additional imported slots and per-material gradients are preserved in the complete configuration below.</p></>}
         {section==="outfit"&&<p className={styles.note}>Editing {outfit==="uniform"?"uniform equipment":"gym equipment (casual and pinny)"}. Change “showing” above the player to switch equipment sets.</p>}
         {section==="outfit"&&outfit==="uniform"&&<fieldset><legend>Captain kit colours</legend>{["Jersey","Shorts","Trim","Number"].map((label,i)=><label key={label} className={styles.control}><span>{label}</span><input type="color" value={`#${String((config.kh as string[]|undefined)?.[i]??"ffffff")}`} onChange={e=>{const kh=[...((config.kh as string[])??["4d8cf2","17171c","ffffff","ffffff"])];kh[i]=e.target.value.slice(1);change("kh",kh);}}/></label>)}</fieldset>}
-        {section==="presets"&&<><label className={styles.export}><span>Import a JV1 / JV2 appearance code</span><textarea rows={4} value={code} onChange={e=>setCode(e.target.value)} placeholder="JV2:…"/></label><button className={styles.primary} disabled={!code.trim()||available!==true} onClick={()=>void render({code:code.trim(),...orbit,outfit,view})}>Import and preview</button><label className={styles.export}><span>Import a game-exported PNG player card</span><input type="file" accept="image/png,.png" disabled={available!==true} onChange={async e=>{const input=e.currentTarget;const file=input.files?.[0];if(!file)return;try{if(file.size>MAX_APPEARANCE_PNG_BYTES)throw Error("Player card is too large (maximum 8 MB).");const imported=extractAppearanceCodeFromPng(new Uint8Array(await file.arrayBuffer()));setCode(imported);await render({code:imported,...orbit,outfit,view});}catch(error){setMessage(error instanceof Error?error.message:"Could not read the player card.");}finally{input.value="";}}}/><small>Reads the embedded appearance code locally. Plain screenshots and QR-only pictures are not supported.</small></label><hr/><label className={styles.control}><span>Preset name</span><input value={name} maxLength={60} onChange={e=>setName(e.target.value)} placeholder="My look"/></label><button disabled={saved.length>=50} onClick={()=>savePresets([...saved,{name:name.trim()||`Look ${saved.length+1}`,config}])}>Save on this device · {saved.length}/50</button>{saved.map((s,i)=><div key={i} className={styles.saved}><button onClick={()=>{setConfig(s.config);setMessage(`Loaded ${s.name}`);}}>{s.name}</button><button aria-label={`Remove ${s.name}`} onClick={()=>savePresets(saved.filter((_,n)=>n!==i))}>Remove</button></div>)}<button onClick={()=>download("just-volleyball-look.json",`data:application/json;charset=utf-8,${encodeURIComponent(JSON.stringify(renderedConfig===JSON.stringify(config)?result?.config??config:config,null,2))}`)}>Download look JSON</button><label className={styles.export}><span>Load look JSON</span><input type="file" accept="application/json,.json" onChange={async e=>{const file=e.target.files?.[0];if(!file)return;try{if(file.size>128000)throw Error("File too large");const parsed=JSON.parse(await file.text());if(!parsed||typeof parsed!=="object"||Array.isArray(parsed))throw Error("Expected a look object");setConfig(validateLockerInput({config:normalizeAccessorySlots(parsed)}).config!);setMessage("Configuration loaded");}catch(error){setMessage(error instanceof Error?error.message:"Invalid JSON");}e.target.value="";}}/></label></>}
+        {section==="presets"&&<><label className={styles.export}>
+          <span>Import a JV1 / JV2 appearance code</span>
+          <textarea rows={4} value={code} disabled={readingCard} onChange={e=>{
+            setCode(e.target.value);setImportError("");setImportStatus("");
+          }} placeholder="JV2:…"/>
+        </label>
+        <button className={styles.primary} disabled={!code.trim()||available!==true||readingCard||busy}
+          onClick={()=>void render({code:code.trim(),...orbit,outfit,view})}>Import and preview</button>
+        {importError && <p role="alert" className={styles.importError}>{importError}</p>}
+        {importStatus && <p role="status" className={styles.importStatus}>{importStatus} {importStatus === "Look imported." && previewNotice(result?.config)}</p>}
+        <label className={styles.export}>
+          <span>Import a game-exported PNG player card</span>
+          <input type="file" accept="image/png,.png" disabled={available!==true||readingCard||busy} onChange={async e=>{
+            const input=e.currentTarget;
+            const file=input.files?.[0];
+            if(!file)return;
+            setReadingCard(true);setImportError("");setImportStatus("Reading player card…");
+            try {
+              const imported=await readPlayerCard(file);
+              setCode(imported);
+              await render({code:imported,...orbit,outfit,view});
+            } catch(error) {
+              setImportStatus("");
+              setImportError(error instanceof Error?error.message:"Could not read the player card.");
+            } finally {
+              input.value="";setReadingCard(false);
+            }
+          }}/>
+          <small>Use a PNG with embedded appearance data or a readable player QR code. Up to 8 MB, processed on your device.</small>
+        </label><hr/><label className={styles.control}><span>Preset name</span><input value={name} maxLength={60} onChange={e=>setName(e.target.value)} placeholder="My look"/></label><button disabled={saved.length>=50} onClick={()=>savePresets([...saved,{name:name.trim()||`Look ${saved.length+1}`,config}])}>Save on this device · {saved.length}/50</button>{saved.map((s,i)=><div key={i} className={styles.saved}><button onClick={()=>{setConfig(s.config);setMessage(`Loaded ${s.name}`);}}>{s.name}</button><button aria-label={`Remove ${s.name}`} onClick={()=>savePresets(saved.filter((_,n)=>n!==i))}>Remove</button></div>)}<button onClick={()=>download("just-volleyball-look.json",`data:application/json;charset=utf-8,${encodeURIComponent(JSON.stringify(renderedConfig===JSON.stringify(config)?result?.config??config:config,null,2))}`)}>Download look JSON</button><label className={styles.export}><span>Load look JSON</span><input type="file" accept="application/json,.json" onChange={async e=>{const file=e.target.files?.[0];if(!file)return;try{if(file.size>128000)throw Error("File too large");const parsed=JSON.parse(await file.text());if(!parsed||typeof parsed!=="object"||Array.isArray(parsed))throw Error("Expected a look object");setConfig(validateLockerInput({config:normalizeAccessorySlots(parsed)}).config!);setMessage("Configuration loaded");}catch(error){setMessage(error instanceof Error?error.message:"Invalid JSON");}e.target.value="";}}/></label></>}
         <details className={styles.advanced} onToggle={e=>{if(e.currentTarget.open)setJson(JSON.stringify(config,null,2));}}><summary>Complete appearance configuration</summary><p>Edit appearance fields, accessory transforms and material colours. Import/export keeps appearance fields, including additional settings in imported looks.</p><textarea aria-label="Complete appearance JSON" rows={12} value={json} onChange={e=>setJson(e.target.value)}/><button onClick={()=>{try{const parsed=JSON.parse(json);if(!parsed||typeof parsed!=="object"||Array.isArray(parsed))throw Error("Expected an object");setConfig(parsed);setMessage("Configuration applied");}catch(error){setMessage(error instanceof Error?error.message:"Invalid JSON");}}}>Apply configuration</button></details>
       </div>
       <footer className={styles.editorFooter}>

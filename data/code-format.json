@@ -1,6 +1,15 @@
 {
   "sourcePath": "game/character/look_pack.gd",
   "shareSourcePath": "game/character/look_share.gd",
+  "revision4": {
+    "gear": [
+      ["sksl", 1, 0, 2, 4],
+      ["sks", 1, 0, 2, 4],
+      ["skm", 0, true, 0, 4],
+      ["sklc", 4, "17171c", 0, 4]
+    ],
+    "accessories": ["santahat", "snowman", "antlers", "caneback", "giftback", "reindeernose", "earmuffs", "bluebellhat", "sheriffhat", "meadowcap", "rainbowwitchhat", "tasselcap", "pineconehat", "fedora", "hardhat", "bearhat", "bikerhat", "punkbeanie", "detectivehat", "squirehat", "leafhat", "candlehat", "explorerhat", "pilgrimhat", "egghat", "captainhat"]
+  },
   "gameVersion": "1.0.3",
   "dataTypes": {
     "BOOL": 0,

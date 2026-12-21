@@ -64,7 +64,7 @@ export async function getPrice(): Promise<{
 }> {
   "use cache";
   cacheLife({ stale: 300, revalidate: 3600, expire: 86400 });
-  if (process.env.NEXT_PHASE === "phase-production-build") return getSavedPrice();
+  if (process.env.NEXT_PHASE === "phase-production-build") return getSavedPrice(new Date());
   try {
     const response = await fetch(
       "https://store.steampowered.com/api/appdetails?appids=5037200&cc=us&l=english&filters=price_overview",
@@ -83,10 +83,14 @@ export async function getPrice(): Promise<{
       throw new Error("No price");
     return { price, fetchedAt: new Date().toISOString(), cached: false };
   } catch {
-    return getSavedPrice();
+    return getSavedPrice(new Date());
   }
 }
 
-export function getSavedPrice() {
+export function getSavedPrice(now?: Date) {
+  // The static shell has no request time. Only show a sale in a dated cache read.
+  if (snapshot.price.discount_percent > 0 && (!now || now.toISOString().slice(0, 10) >= snapshot.saleEndDate)) {
+    return { price: null, fetchedAt: null, cached: true };
+  }
   return { price: snapshot.price as Price | null, fetchedAt: snapshot.priceFetchedAt, cached: true };
 }

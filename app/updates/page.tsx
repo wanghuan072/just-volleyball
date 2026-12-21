@@ -31,23 +31,22 @@ function UpdateHistory({ entries, archiveLabel, className = styles.entries }: {
 }
 
 function WebsiteChangelog() {
-  const entries = [...websiteChangelog].sort((a, b) => b.date.localeCompare(a.date));
+  const days = Object.entries(websiteChangelog).sort(([a], [b]) => b.localeCompare(a));
   return (
     <section id="website-changelog" className={`${styles.section} ${styles.websiteSection}`}>
       <header><h2>Website Changelog</h2></header>
-      <p className={styles.note}>See what’s new on JustVolleyball.app, from skins and character codes to improvements in the website’s Locker and Shop.</p>
-      <UpdateHistory archiveLabel="Older website updates" entries={entries.map(entry => (
-          <li key={entry.id} id={`website-${entry.id}`}>
-            <div className={styles.meta}><time dateTime={entry.date}>{dateLabel(entry.date)}</time><span>{entry.category}</span></div>
-            <div>
-              <h3>{entry.title}</h3>
-              <p className={styles.note}>{entry.description}</p>
-              <div className={styles.related}>
-                {entry.links.map(link => <a key={link.href} href={link.href}>{link.label} →</a>)}
-              </div>
-            </div>
-          </li>
-        ))} />
+      <UpdateHistory archiveLabel="Older website updates" entries={days.map(([date, changes]) => (
+        <li key={date}>
+          <time className={styles.meta} dateTime={date}>{dateLabel(date)}</time>
+          <ol>
+            {changes.map(change => (
+              <li key={change.id} id={`website-${change.id}`}>
+                {"href" in change && change.href ? <a href={change.href}>{change.text}</a> : change.text}
+              </li>
+            ))}
+          </ol>
+        </li>
+      ))} />
     </section>
   );
 }
@@ -63,6 +62,7 @@ function ReleasePrice({ price, cached, fetchedAt }: Awaited<ReturnType<typeof ge
         <li><strong>{cached ? "Last recorded US price" : "US Steam price"}</strong><span>{price ? price.final_formatted : "Check Steam for current pricing"}{price && price.discount_percent > 0 ? ` · ${price.discount_percent}% off` : ""}</span></li>
       </ul>
       {fetchedAt && <p className={styles.note}>Price checked {dateLabel(fetchedAt)} · USD · Prices and promotions vary by region.</p>}
+      <p className={styles.note}>On December 21, 2026, Steam listed the US holiday price at $5.59, down from $7.99, with an end date of January 4, 2027.</p>
       <h3>What arrived with the full release</h3>
       <ul className={styles.changes}>
         <li><strong>Save data and character creation</strong><p>Steam Cloud support for save data and the Photo Studio inside the Locker joined the full-release feature set. Customize a player, save appearances and create player pictures.</p></li>
@@ -131,6 +131,10 @@ export default function Page() {
           <div><h3>{item.version ? `Patch ${item.version}` : item.slug === "future-updates-ranked-music" ? "Ranked, music & stability improvements" : item.slug === "new-player-tips" ? "New player tips & tricks" : item.title}</h3>
             <p className={styles.note}>{item.summary}</p>
             <ul className={styles.changes}>{item.content.map(change => <li key={change.heading}><strong>{change.heading}</strong><p>{change.text}</p></li>)}</ul>
+            {item.slug === "patch-1-1-8" && <div className={styles.related}>
+              <a href="/guides/save-file/">Check your save recovery options →</a>
+              <a href="/guides/ranked/">Read the Ranked guide →</a>
+            </div>}
             <a className={styles.link} href={item.sourceUrl}>Read the Steam announcement →</a>
           </div>
         </li>)} />

@@ -1,5 +1,28 @@
 [
   {
+    "slug": "patch-1-1-8",
+    "title": "1.1.8",
+    "publishedAt": "2026-12-19",
+    "version": "1.1.8",
+    "summary": "A Ranked queue fix, badges in new replays and help for players who lost progress after formatting a PC.",
+    "content": [
+      {
+        "heading": "Matchmaking and menus",
+        "text": "Quick Match now sits above Ranked. This patch fixes one cause of stalled Ranked searches. The developer is still working on queue reliability."
+      },
+      {
+        "heading": "Ranked badges in replays",
+        "text": "New recordings show rank badges. Matches recorded before the fix will still play without them."
+      },
+      {
+        "heading": "Missing progress after a PC format",
+        "text": "The developer fixed a save deletion issue. If it affected you, post your SteamID and approximate level in the official Discord tech support section. Level and chip recovery may be possible. Character presets cannot be restored through this process."
+      }
+    ],
+    "sourceUrl": "https://steamcommunity.com/app/5037200/allnews/",
+    "updatedAt": "2026-12-21"
+  },
+  {
     "slug": "patch-1-1-7",
     "title": "1.1.7",
     "publishedAt": "2026-12-15",

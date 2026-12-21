@@ -1,78 +1,26 @@
-[
-  {
-    "id": "shop-announced-titles-and-effects",
-    "date": "2026-12-16",
-    "category": "Improvement",
-    "title": "Look up newer titles and effects in Shop",
-    "description": "The Shop now includes titles named in patches 1.0.4 and 1.10 and the Nigeria flag effect. Recorded chip prices show the catalog version. Jane Volleyball lists its published unlock condition.",
-    "links": [
-      { "href": "/characters/shop/#catalog-coverage", "label": "See Shop catalog coverage" }
-    ]
-  },
-  {
-    "id": "ranked-guide-and-outfit-cost",
-    "date": "2026-12-16",
-    "category": "Improvement",
-    "title": "Ranked guide and outfit cost estimates",
-    "description": "Read about Ranked Beta, reconnecting and host reports. On skin pages, mark accessories you own to estimate the remaining chip cost. The portrait stays visible while the 3D preview loads.",
-    "links": [
-      { "href": "/guides/ranked/", "label": "Read the Ranked guide" },
-      { "href": "/skins/", "label": "Browse skins" }
-    ]
-  },
-  {
-    "id": "shop-and-locker-try-on",
-    "date": "2026-12-15",
-    "category": "Improvement",
-    "title": "Try on gear in Shop and keep editing in Locker",
-    "description": "Open Shop & Try-On from Tools. Send your current look from Player Locker to Shop, try accessories together, and carry the resulting outfit back to Locker. Use the 3D preview to rotate the player or see how the outfit moves during a jump.",
-    "links": [
-      { "href": "/tools/", "label": "Browse tools" },
-      { "href": "/characters/shop/", "label": "Try on gear in Shop" },
-      { "href": "/tools/locker/", "label": "Open Player Locker" }
-    ]
-  },
-  {
-    "id": "five-community-skins-december",
-    "date": "2026-12-15",
-    "category": "New skins",
-    "title": "Five more community looks",
-    "description": "Cypher, All Might, Patrick Star, Sogeking and Gohan (3) joined the collection. Each detail page includes a preview, the character code and the items used in the outfit.",
-    "links": [
-      { "href": "/skins/cypher/", "label": "Preview Cypher" },
-      { "href": "/skins/patrick-star/", "label": "Preview Patrick Star" },
-      { "href": "/skins/", "label": "Browse all skins" }
-    ]
-  },
-  {
-    "id": "skin-likes",
-    "date": "2026-12-14",
-    "category": "New feature",
-    "title": "Skin likes and popular sorting",
-    "description": "Like or unlike a skin on its detail page. To discover community favorites, choose Most liked in the Skins & Codes list.",
-    "links": [
-      { "href": "/skins/?sort=likes", "label": "Browse most-liked skins" }
-    ]
-  },
-  {
-    "id": "player-preview-improvements",
-    "date": "2026-12-07",
-    "category": "Improvement",
-    "title": "Improved accessory previews in Locker and Shop",
-    "description": "Accessory fitting was refined so you can better see how headwear and other pieces sit on a player before settling on a look.",
-    "links": [
-      { "href": "/tools/locker/", "label": "Open Player Locker" },
-      { "href": "/characters/shop/", "label": "Explore the Shop" }
-    ]
-  },
-  {
-    "id": "five-haikyuu-skins",
-    "date": "2026-12-05",
-    "category": "New skins",
-    "title": "Five new Haikyuu looks",
-    "description": "Bokuto, Kenma, Oikawa, Tendou and Ushijima joined the skin collection. Open each look to preview it, check required accessories and copy its character code.",
-    "links": [
-      { "href": "/skins/haikyuu/", "label": "Browse Haikyuu skins" }
-    ]
-  }
-]
+{
+  "2026-12-21": [
+    { "id": "locker-jv2-and-player-cards", "text": "Fixed a Locker bug that blocked newer JV2 codes and PNG player cards.", "href": "/tools/locker/" },
+    { "id": "player-card-qr", "text": "Added QR code scanning for PNG player cards." },
+    { "id": "chip-budget-calculator", "text": "Added a guide to earning chips and a match calculator.", "href": "/guides/how-to-get-chips/" },
+    { "id": "windows-save-guide", "text": "Added a Windows save file and backup guide.", "href": "/guides/save-file/" }
+  ],
+  "2026-12-16": [
+    { "id": "shop-announced-titles-and-effects", "text": "Added new titles and the Nigeria flag effect to the Shop.", "href": "/characters/shop/" },
+    { "id": "ranked-guide-and-outfit-cost", "text": "Added a Ranked Beta guide.", "href": "/guides/ranked/" },
+    { "id": "outfit-cost", "text": "Added an option to subtract owned accessories from outfit costs." }
+  ],
+  "2026-12-15": [
+    { "id": "shop-and-locker-try-on", "text": "Added 3D try-ons and outfit transfers between Shop and Locker.", "href": "/tools/" },
+    { "id": "five-community-skins-december", "text": "Added Cypher, All Might, Patrick Star, Sogeking and Gohan (3).", "href": "/skins/" }
+  ],
+  "2026-12-14": [
+    { "id": "skin-likes", "text": "Added skin likes and Most liked sorting.", "href": "/skins/?sort=likes" }
+  ],
+  "2026-12-07": [
+    { "id": "player-preview-improvements", "text": "Improved accessory fit in Locker and Shop previews." }
+  ],
+  "2026-12-05": [
+    { "id": "five-haikyuu-skins", "text": "Added Bokuto, Kenma, Oikawa, Tendou and Ushijima.", "href": "/skins/haikyuu/" }
+  ]
+}

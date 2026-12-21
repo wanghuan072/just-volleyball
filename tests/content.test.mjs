@@ -412,3 +412,46 @@ test("pcapusso additions expose five distinct creator-filtered looks and detail 
   assert.equal(result.items[0].evidence.accessoryCost,1000);
   assert.ok(result.items.slice(1).every(skin=>skin.evidence.accessoryCost===0));
 });
+
+test("guide covers and illustrations use distinct image files", () => {
+  const { guides } = load("data/guides.ts");
+  const seen = new Map();
+  for (const guide of guides) {
+    assert.ok(guide.imageAlt.trim());
+    for (const src of [guide.image, ...guide.sections.flatMap(s => s.image ? [s.image.src] : [])]) {
+      const digest = createHash("sha256").update(readFileSync(path.join(root, "public", src))).digest("hex");
+      assert.ok(!seen.has(digest), `${guide.slug}: ${src} already used by ${seen.get(digest)}`);
+      seen.set(digest, guide.slug);
+    }
+  }
+});
+
+test("revision 4 keeps gear alignment and newer accessory IDs across imports", async () => {
+  // Public compatibility fixture: https://spikedex.com/just-volleyball/hunbean/remy/
+  const code = "JV2:eeDDMxuEKgk5xojAw4IAJ5crSQipy74N1i0xZEPDlHGKMAAD8n65RxGsZ4n08Jptd4eTymdmc9yGqnIFDNiw43LPz8fTioqQFu4tNu8TloR9o6O8P30DksK1GNfRzR-eA4iVUqVjRWvXUcEcFlAgSzZAna0c0fVLOz03IA";
+  const { decodeLocalLook, encodeLocalLook, previewNotice } = load("lib/local-look.ts");
+  const parsed = await checkCode(code);
+  assert.equal(parsed.revision, 4);
+  const config = await decodeLocalLook(code.slice(0, 33) + "\n" + code.slice(33));
+  assert.equal(config.sks, 0);
+  assert.equal(config.sksl, 1);
+  assert.equal(config.gg.sksl, 1);
+  assert.equal(config.skm, true);
+  assert.equal(config.sklc, "17171c");
+  assert.deepEqual(Object.values(config.acc).map(item => item.id), [
+    "snowman", "mouseear", "chefhat", "reindeernose", "facemask", "straighttail"
+  ]);
+  assert.match(previewNotice(config), /reindeernose/);
+  assert.deepEqual(await decodeLocalLook(await encodeLocalLook(config)), config);
+  const { embedAppearanceCodeInPng, extractAppearanceCodeFromPng } = load("lib/appearance-png.ts");
+  const card = embedAppearanceCodeInPng(readFileSync("public/images/logo.png"), code);
+  assert.deepEqual(await decodeLocalLook(extractAppearanceCodeFromPng(card)), config);
+});
+
+test("all published look codes still load in the shared Shop and Locker decoder", async () => {
+  const { decodeLocalLook } = load("lib/local-look.ts");
+  for (const skin of [...skins, ...load("data/community-skins.json")]) {
+    const config = await decodeLocalLook(skin.code);
+    assert.equal(config.num, (await checkCode(skin.code)).look.number, skin.slug);
+  }
+});

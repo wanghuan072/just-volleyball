@@ -80,6 +80,7 @@ export default function Page() {
         <h2>Check what you already own before spending chips</h2>
         <p>The prices here help you plan a look, but this website cannot read your game inventory. A skin’s total accessory cost assumes you own none of its required items; subtract the items you already have when deciding what you still need. Check the in-game Shop before purchasing, particularly if your game version differs from the catalog.</p>
         <p>Trying on an item here is a preview, not a purchase. An imported code does not grant ownership, and website selections do not change your chip balance. Titles and effects also have their own price or achievement requirement; they are not automatically unlocked by copying an outfit.</p>
+        <p><a href="/guides/how-to-get-chips/#calculator">How many matches will it take to afford this look?</a></p>
         <h2>Keep the finished combination</h2>
         <p>Once you are happy with the outfit, save it in the <a href="/tools/locker/">Locker</a> and export its appearance code. For ready-made combinations, browse <a href="/skins/">Skins &amp; Codes</a> and compare each look’s required accessories before choosing one.</p>
       </Panel>

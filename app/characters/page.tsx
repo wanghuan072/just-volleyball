@@ -152,6 +152,9 @@ export default function Page() {
             </table>
           </div>
           <p className={styles.sourceNote}>These are the base payouts. The match chip payout has a 75-chip minimum when at least 14 eligible rallies are recorded. </p>
+          <p><a href="/guides/how-to-get-chips/">How match payouts and level bonuses work →</a></p>
+          <h3>Missing levels or chips after a PC format?</h3>
+          <p>Patch 1.1.8 fixed a save issue that could wipe progress. The developer can help with levels and chips, but cannot recover your presets. <a href="/guides/save-file/">Find the save folder and prepare a recovery request.</a></p>
           <h3>Unlock and equip a title</h3>
           <p>Open <strong>Profile → Edit Title</strong> to select an unlocked title. Choose a purchased or achievement-unlocked title for your player. The <a href="/updates/#ranked-update-1-10">December 8 update</a> added Jane Volleyball, which unlocks with John Volleyball.</p>
         </Panel>

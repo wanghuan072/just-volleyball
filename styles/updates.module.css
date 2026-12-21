@@ -29,8 +29,11 @@
 .entries h3 { font-size:1.2rem; margin:0; }
 .websiteSection { background:#f5f8ff; }
 .websiteSection .entries { --timeline-color:#167765; }
-.websiteSection .meta span { color:#146254; background:#ddf3ec; }
-.websiteSection .related { margin:10px 0 0; }
+.websiteSection .meta { color:#146254; font-weight:800; line-height:1.8; }
+.websiteSection ol { margin:0; padding-left:1.5em; list-style:decimal; line-height:1.65; }
+.websiteSection ol li::marker { color:#146254; font-weight:800; }
+.websiteSection ol a { color:inherit; text-decoration:underline; text-decoration-color:#b9cbe4; text-underline-offset:3px; }
+.websiteSection ol a:hover { color:#174fae; }
 .archive { margin-top:10px; border-top:1px solid #dce5f3; }
 .archive > summary { padding:12px 8px; color:#174fae; cursor:pointer; font-weight:800; }
 .archive > summary span { display:inline-block; margin-left:6px; padding:1px 8px; border-radius:999px; background:#e9f2ff; }

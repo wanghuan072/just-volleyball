@@ -45,3 +45,17 @@ export const controlRows = [
     "Camera zoom"
   ]
 ];
+
+const imageSizes: Record<string, [number, number]> = {
+  "/images/game/gameplay.jpg": [1560, 808],
+  "/images/game/trailer-net.jpg": [600, 337],
+  "/images/game/web-presets.webp": [1485, 1070],
+  "/images/game/web-itadori.webp": [1485, 1104],
+  "/images/game/character-profile.png": [1763, 910],
+  "/images/game/character-awards.png": [1763, 910],
+};
+
+export function guideImageSize(src: string) {
+  const [width, height] = imageSizes[src] ?? [1920, 1080];
+  return { width, height };
+}

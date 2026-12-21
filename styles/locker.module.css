@@ -225,3 +225,7 @@
   .studio .tabs button { flex-direction: column; gap: 3px; overflow-wrap: anywhere; }
   .editorFooter .saveLook { width: 100%; }
 }
+
+.importError,.importStatus { margin:10px 0; padding:10px 12px; border-radius:10px; font-weight:700; overflow-wrap:anywhere; }
+.importError { background:#fff0f0; border:1px solid #eb9b9b; color:#961528; }
+.importStatus { background:#ebf5ff; border:1px solid #98bfed; color:#153f80; }

@@ -1,4 +1,4 @@
-/** Metadata-only import matching LookShare.PNG_KEY. This does not decode QR images. */
+/** Validate PNG structure before reading game metadata or looking for a QR code. */
 export const MAX_APPEARANCE_PNG_BYTES = 8 * 1024 * 1024;
 const SIGNATURE = [137, 80, 78, 71, 13, 10, 26, 10];
 const MAX_CODE_LENGTH = 16384 + 4;
@@ -60,7 +60,7 @@ function parsePng(bytes: Uint8Array): ParsedPng {
 }
 export function extractAppearanceCodeFromPng(bytes: Uint8Array): string {
   const {code} = parsePng(bytes);
-  if (!code) throw Error("No embedded appearance code found. Import an original game-exported PNG player card; QR-only pictures and screenshots are not supported.");
+  if (!code) throw Error("No embedded appearance code found. Select a player card or paste its JV1 or JV2 code.");
   return code;
 }
 
@@ -86,4 +86,46 @@ export function embedAppearanceCodeInPng(bytes: Uint8Array, code: string): Uint8
     offset += item.end - item.start;
   }
   return output;
+}
+
+// LookShare.qr_bytes stores a J byte followed by the raw JV2 envelope.
+// Only try pixels when the metadata is absent. Never mask a broken CRC.
+export async function readPlayerCard(file: File): Promise<string> {
+  if (file.size > MAX_APPEARANCE_PNG_BYTES) throw Error("Player cards must be 8 MB or smaller.");
+  const bytes = new Uint8Array(await file.arrayBuffer());
+  const { code } = parsePng(bytes);
+  if (code) return code;
+
+  const header = new DataView(bytes.buffer);
+  const width = header.getUint32(16), height = header.getUint32(20);
+  if (!width || !height || width > 8192 || height > 8192 || width * height > 16777216)
+    throw Error("The card is too large to scan. Paste the appearance code instead.");
+
+  const { default: scan } = await import("jsqr");
+  const canvas = document.createElement("canvas");
+  const scale = Math.min(1, 2048 / Math.max(width, height));
+  canvas.width = Math.max(1, Math.round(width * scale));
+  canvas.height = Math.max(1, Math.round(height * scale));
+  const ctx = canvas.getContext("2d");
+  if (!ctx) throw Error("Cannot scan the picture. Paste the appearance code instead.");
+  const image = await createImageBitmap(file);
+  try {
+    ctx.fillStyle = "#fff";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.drawImage(image, 0, 0, canvas.width, canvas.height);
+  } finally {
+    image.close();
+  }
+  const pixels = ctx.getImageData(0, 0, canvas.width, canvas.height);
+  const qr = scan(pixels.data, pixels.width, pixels.height);
+  if (!qr) throw Error("No appearance data or readable QR code. Choose the original PNG player card or paste the code.");
+  if (/^JV[12]:/i.test(qr.data.trim())) {
+    const text = qr.data.trim();
+    validateCode(text);
+    return text;
+  }
+  if (qr.binaryData[0] !== 74 || qr.binaryData.length < 4)
+    throw Error("This QR code does not contain a Just Volleyball look.");
+  return "JV2:" + btoa(String.fromCharCode(...qr.binaryData.slice(1)))
+    .replaceAll("+", "-").replaceAll("/", "_").replace(/=+$/, "");
 }

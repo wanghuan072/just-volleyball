@@ -23,8 +23,8 @@ export default function Page() {
       />
       <Panel className={styles.article}>
         <p className={styles.notice}>
-          Based on the game 1.0.3 Locker and importer scripts. Reviewed November
-          23, 2026; not independently captured or tested in-game.
+          The <a href="/tools/locker/">web Locker</a> accepts JV1 and JV2 codes through revision 4.
+          Check the outfit in the game before replacing a saved preset. Some newer items won’t appear in the web preview.
         </p>
         <h2>The short version</h2>
         <ImportSteps />
@@ -54,6 +54,7 @@ export default function Page() {
           list each unique required item and its game-coin price; repeated slots
           using one item do not require duplicate purchases. Importing preserves
           your current display name, title and level.</p>
+        <p>Short on chips? Enter the cost of the missing items in the <a href="/guides/how-to-get-chips/#calculator">chip budget calculator</a> to estimate how many matches you’ll need.</p>
         <h2>If the code is rejected</h2>
         <ul>
           <li>

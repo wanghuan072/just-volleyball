@@ -1,3 +1,4 @@
+import { guideImageSize } from "@/data/guides";
 import Image from "next/image";
 import { guides } from "@/lib/content";
 import { Breadcrumbs, PageIntro, Panel } from "@/components/shared";
@@ -16,7 +17,7 @@ export default function Page() {
     </div>
     <div className={styles.list}>
       {guides.map(guide => <a key={guide.slug} href={`/guides/${guide.slug}/`} className={styles.listCard}>
-        <div className={styles.listCover}><Image src={guide.image} alt={guide.title} width={1920} height={1080} sizes="(max-width:700px) 90vw, 400px"/></div>
+        <div className={styles.listCover}><Image src={guide.image} alt={guide.imageAlt} {...guideImageSize(guide.image)} sizes="(max-width:700px) 90vw, 400px"/></div>
         <div className={styles.cardBody}><h2>{guide.title}</h2><p>{guide.description}</p><span>Read guide →</span></div>
       </a>)}
     </div>

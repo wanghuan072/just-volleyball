@@ -1,4 +1,5 @@
-import { checkCode, crc32, unpackLook } from "./look-codec";
+import format from "@/data/code-format.json";
+import { crc32, readLook } from "./look-codec";
 import { validateLockerInput } from "./locker-validation";
 export type Look = Record<string, unknown>;
 export async function encodeLocalLook(config: Look) {
@@ -18,20 +19,18 @@ export async function encodeLocalLook(config: Look) {
   );
 }
 export async function decodeLocalLook(code: string): Promise<Look> {
-  const checked = await checkCode(code);
-  if (checked.status !== "notice") throw Error(checked.message);
-  const match = /JV(1|2):([A-Za-z0-9_+/=-]+)/i.exec(code)!;
-  const b64 = match[2].replaceAll("-", "+").replaceAll("_", "/");
-  const bytes = Uint8Array.from(
-    atob(b64 + "=".repeat((4 - (b64.length % 4)) % 4)),
-    (c) => c.charCodeAt(0),
-  );
-  if (match[1] === "2") return unpackLook(bytes.slice(2)).dictionary;
-  return JSON.parse(
-    await new Response(
-      new Blob([bytes.slice(4)])
-        .stream()
-        .pipeThrough(new DecompressionStream("deflate")),
-    ).text(),
-  );
+  const parsed = await readLook(code);
+  if (!parsed.dictionary) throw Error(parsed.message);
+  return validateLockerInput({config: parsed.dictionary}).config!;
+}
+
+export function previewNotice(config?: Look) {
+  const ids = Object.values((config?.acc ?? {}) as Look).map(item => (item as Look)?.id);
+  const missing = format.revision4.accessories.filter(id => ids.includes(id));
+  const gear = [config, config?.gg as Look | undefined];
+  const split = gear.some(g => g?.gso !== false && (g?.skm === false || Number(g?.sks) > 0));
+  return [
+    missing.length ? "Included in the code but unavailable in 3D: " + missing.join(", ") + "." : "",
+    split ? "The code keeps separate sock settings. The preview uses one pair." : ""
+  ].filter(Boolean).join(" ");
 }
