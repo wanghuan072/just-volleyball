@@ -28,7 +28,7 @@ const articles: Guide[] = [
     sections: [
       { heading: "Just Volleyball release date — November 16, 2026", paragraphs: [
         "Just Volleyball released on Steam on November 16, 2026. Developed by temkosoft, the PC game supports offline practice and online volleyball. The full game can now be purchased through Steam.",
-        "On December 21, 2026, the US Steam store listed a 30% discount from $7.99 to $5.59 with an advertised end date of January 4, 2027. For today’s price, check the Steam checkout for your region.",
+        "On December 28, 2026, the US Steam store listed a 30% discount from $7.99 to $5.59 with an advertised end date of January 4, 2027. For today’s price, check the Steam checkout for your region.",
         "Older announcements mention November 4 or a possible November 10–15 window. Those dates belonged to earlier plans during the release review. November 16 is the actual Steam release date."
       ] },
       { heading: "Launch time and regional dates", paragraphs: [
@@ -586,6 +586,91 @@ guides.push({
     ["Can I try a look before spending chips?", "Yes. Use the web Shop to preview accessories on a player. Purchases happen in the game."]
   ],
   sources, related: []
+});
+
+guides.push({
+  slug: "outfit-codes", shortTitle: "Outfit Codes",
+  title: "Just Volleyball Outfit Codes: Five Looks to Try",
+  category: "Locker", icon: "shirt",
+  description: "Start with Yamaguchi for 1,000 chips or build a matching Karasuno squad. See which pieces carry over, then change the kit without losing the original.",
+  status: "Five JV2 presets · Chip estimates assume you own none of the listed accessories.",
+  image: "/images/game/outfit-lineup.png",
+  imageAlt: "Tsukishima, Yamaguchi, Shimizu and Yachi wearing black Karasuno kits numbered 11 to 14",
+  seo: {
+    title: "Just Volleyball Outfit Codes - 5 Looks & Chip Costs",
+    description: "Try five Just Volleyball outfit codes, compare accessory costs and see which Shop items you can reuse across four Karasuno looks and a Killua preset."
+  },
+  sections: [
+    {
+      heading: "Which outfit should you copy first?",
+      paragraphs: [
+        "If you have 1,000 chips and want a black and orange kit, open [Tadashi Yamaguchi’s number 12](/skins/yamaguchi/). The nose bandage is the only Shop item on the list. You’ll see it twice in the preset because the creator placed it in two slots.",
+        "Already own square glasses and headphones? Try [Kei Tsukishima](/skins/tsukishima/) next. His list is longer, but those two purchases bring the remaining cost down from 4,000 to 2,000 chips. Open the look and tick each item you own to see your own total."
+      ],
+      table: {
+        caption: "What each creator saved in the outfit code",
+        headings: ["Look", "Shirt", "Distinct Shop items", "Chips"],
+        rows: [
+          ["Tsukishima", "11", "Head screw, headphones, square glasses, nose bandage", "4,000"],
+          ["Yamaguchi", "12", "Nose bandage", "1,000"],
+          ["Shimizu", "13", "All four Tsukishima items plus anger mark", "5,000"],
+          ["Yachi", "14", "Antennae, nose bandage", "2,000"],
+          ["Killua", "1", "Bow, scarf", "2,000"]
+        ]
+      }
+    },
+    {
+      heading: "Copy the code and check the preview",
+      paragraphs: [
+        "Open the skin page on the PC where you play. Copy Code takes the full appearance string, including the JV2 prefix. The game reads the hair, face, kit and accessory placements together, so keep a copy of your current look if you only want to borrow the colours.",
+        "The number is a handy way to check that you copied the right teammate. In these four Karasuno presets the numbers run from 11 through 14. They belong to the shared outfits and you can change them."
+      ],
+      steps: [
+        "Save your current appearance in a separate slot or keep its original code.",
+        "Choose Copy Code on the skin page. In the game open Locker → Presets → Import.",
+        "Paste the entire code. Check the player preview and compare any missing items with the list above.",
+        "Confirm when the look matches. Use a spare slot if you want to keep both versions."
+      ]
+    },
+    {
+      heading: "Six placements can mean four purchases",
+      paragraphs: [
+        "On Tsukishima’s page, compare Accessories under Appearance settings with the required items list. The head screw and nose bandage each appear twice. Each placement has its own adjustments. Removing one to tidy up the list can change just one side of the face.",
+        "If something looks unfamiliar, rotate the [Tsukishima Shop preview](/characters/shop/?look=tsukishima) before changing it. Small pieces can be recoloured and tucked behind the hair or glasses. The thumbnail shows the item on its own, in its Shop colours."
+      ],
+      image: { src: "/images/game/outfit-costs.png", alt: "Tsukishima’s two head screws, headphones, square glasses and two nose bandages count as four unlocks", caption: "The six slots in the saved look use four different items. The cost list counts each unlock once." }
+    },
+    {
+      heading: "How much for all four Karasuno looks?",
+      paragraphs: [
+        "Adding the four individual prices gives 12,000 chips. On one profile, buying each distinct item once brings that down to 6,000. The order only changes which look you can wear along the way.",
+        "Start with Yamaguchi’s nose bandage for 1,000. Add antennae for another 1,000 to cover [Hitoka Yachi’s number 14 outfit](/skins/hitoka-yachi/). Headphones, square glasses and the head screw take the running total to 5,000 and cover Tsukishima. The last 1,000 buys the anger mark for [Kiyoko Shimizu](/skins/kiyoko-shimizu/).",
+        "If four friends are dressing up for a match, each player should check their own profile. Someone else buying the glasses won’t unlock them for you. Enter your remaining cost and balance in the [match calculator](/guides/how-to-get-chips/#calculator) to plan the next purchase."
+      ]
+    },
+    {
+      heading: "Keep your face and borrow Killua’s palette",
+      paragraphs: [
+        "For a lighter uniform, open [Killua Zoldyck](/skins/killua-zoldyck/) and choose Uniform in Appearance settings. Select a colour swatch to copy its hex value. Leave your own player open in a second tab in the [web Locker](/tools/locker/).",
+        "Choose the captain uniform under Outfits and match the jersey and shorts first. The shirt is almost white and the shorts are muted purple. Try the navy trim on your own shirt before changing the number colour. If the number disappears against a pale panel, use the navy value for the digits too.",
+        "This gives you a colour variation with your own hair, face and number. To get Killua’s full silhouette as well, import his complete code and check the bow and scarf."
+      ],
+      image: { src: "/images/game/outfit-colours.png", alt: "Killua beside the four saved colours FAFAFA, 786596, 000758 and FFFFFF", caption: "Killua’s captain kit uses #FAFAFA for the jersey, #786596 for shorts, #000758 for trim and #FFFFFF for the number." }
+    },
+    {
+      heading: "If the result looks different",
+      paragraphs: [
+        "A plain shirt where you expected a number is a good reason to check whether you’re viewing the gym outfit or the captain uniform. If the kit matches but a face detail is missing, check the accessory list before changing the hair or face settings.",
+        "If the import window rejects the text before you see a player, copy the code again directly from the skin page. A cropped screenshot of the character won’t carry the full text. For an original PNG player card or a code that still fails, follow the [import troubleshooting steps](/guides/appearance-code-troubleshooting/)."
+      ]
+    }
+  ],
+  faq: [
+    ["Can I use an outfit code without any chips?", "Yes, if you already own the required items or the look uses none. For example, the Hinata preset in this collection needs no Shop accessories."],
+    ["Why are Shimizu’s glasses pink when the Shop thumbnail is black?", "The preset stores its own colours. Check the square glasses under Accessories to see the colours used in this version."],
+    ["Does copying a code save it to my Steam profile?", "Copy Code puts text on your clipboard. Import and save the appearance in the game to keep it there."]
+  ],
+  sources, related: ["how-to-get-chips", "appearance-code-troubleshooting", "save-file"]
 });
 
 export const guideRedirects: Record<string, string> = {

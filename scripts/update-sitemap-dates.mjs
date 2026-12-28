@@ -47,6 +47,14 @@ async function record(url, file, content) {
   const sources = await Promise.all(dependencies.map(async path => {
     if (path.startsWith("public/")) return createHash("sha256").update(await readFile(path)).digest("hex");
     const source = await readFile(path, "utf8");
+    // Ignore preset-specific drawing adjustments on unrelated skin pages.
+    // Shop and Locker can load any look, so they still track the whole renderer.
+    if (skinDetail && path === "components/local-player-preview.tsx") {
+      const adjustment = source.match(/^    \/\/ Portrait adjustments: (.+)\r?\n[\s\S]*?^    \/\/ End portrait adjustments\r?\n/m);
+      if (adjustment && !adjustment[1].split(" ").includes(content[0].slug)) {
+        return source.replace(adjustment[0], "").replace("paintFace(face)", "paintFace(config)").replace("numberInk ?? ", "");
+      }
+    }
     return path === "app/layout.tsx" ? source.replace(/      <head>\r?\n        <script\r?\n          id="google-adsense"[\s\S]*?      <\/head>\r?\n/, "").replace(/^import Script from "next\/script";\r?\n/m, "").replace(/        <Script id="(?:google-tag-manager|make-this-better)"[\s\S]*?        <\/Script>\r?\n/g, "").replace(/^  verification: \{ other: \{ "msvalidate\.01": "[A-F0-9]+" \} \},\r?\n/m, "") : source;
   }));
   if (usesPreview) sources.push(...await modelHashes);

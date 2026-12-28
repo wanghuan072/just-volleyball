@@ -62,7 +62,7 @@ function ReleasePrice({ price, cached, fetchedAt }: Awaited<ReturnType<typeof ge
         <li><strong>{cached ? "Last recorded US price" : "US Steam price"}</strong><span>{price ? price.final_formatted : "Check Steam for current pricing"}{price && price.discount_percent > 0 ? ` · ${price.discount_percent}% off` : ""}</span></li>
       </ul>
       {fetchedAt && <p className={styles.note}>Price checked {dateLabel(fetchedAt)} · USD · Prices and promotions vary by region.</p>}
-      <p className={styles.note}>On December 21, 2026, Steam listed the US holiday price at $5.59, down from $7.99, with an end date of January 4, 2027.</p>
+      <p className={styles.note}>On December 28, 2026, Steam still listed the US holiday price at $5.59, down from $7.99. The advertised sale ends January 4, 2027.</p>
       <h3>What arrived with the full release</h3>
       <ul className={styles.changes}>
         <li><strong>Save data and character creation</strong><p>Steam Cloud support for save data and the Photo Studio inside the Locker joined the full-release feature set. Customize a player, save appearances and create player pictures.</p></li>
@@ -124,6 +124,7 @@ export default function Page() {
       <Suspense fallback={<ReleasePrice {...getSavedPrice()} />}><LiveReleasePrice /></Suspense>
       {groups.map(group => <section key={group.id} id={group.id} className={styles.section}>
         <header><h2>{group.title}</h2><span>{group.label}</span></header>
+        {group.id === "patches" && <p className={styles.note}>The latest patch listed on Steam as of December 28, 2026 was 1.1.8, released on December 19.</p>}
         {group.id === "upcoming" && <p className={styles.note}>The November 22 development update below is an archive of the original plans and targets.</p>}
         {group.id === "upcoming" && <p className={styles.note}>Ranked opened in the <a href="#ranked-update-1-10">December 8 update</a> and was marked Beta in <a href="#patch-1-1-6">patch 1.1.6</a>. See the <a href="/guides/ranked/">Ranked guide</a> for the current queue, reconnecting and host reports. The developer’s December 8 update lists netcode, action camera improvements and league mode as work in progress.</p>}
         <UpdateHistory archiveLabel={group.id === "patches" ? "Older patches" : `Older ${group.title.toLowerCase()}`} entries={group.items.map(item => <li key={item.slug} id={item.slug}>

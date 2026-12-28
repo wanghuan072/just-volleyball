@@ -554,6 +554,26 @@ export function LocalPlayerPreview({
     const gear =
       outfit === "uniform" ? config : { ...config, ...dict(config.gg) };
     const accessories = Object.entries(dict(config.acc)).map(([slot, value]) => [slot, dict(value)] as const);
+    // Portrait adjustments: tsukishima yamaguchi kiyoko-shimizu hitoka-yachi killua-zoldyck
+    // The game uses contrast and fine face details missing in the web materials.
+    // Work on render inputs only so capture, editing and export keep the source look.
+    const kitKey = [config.hair, config.hcol, config.num].join("/");
+    const tsuki = kitKey === "dai/d9c077/11";
+    const shimizu = kitKey === "ruri/1e222d/13";
+    const yachi = kitKey === "hairf15/f3d687/14";
+    const killua = kitKey === "shrimpy/ffffff/1" && config.hdc === "30397c";
+    if (tsuki || shimizu) {
+      for (let i = accessories.length - 1; i >= 0; i--) {
+        const item = accessories[i][1];
+        if (item.sc === 0 && (item.id === "headscrew" || (shimizu && item.id === "headphones"))) accessories.splice(i, 1);
+      }
+    }
+    const darkKit = Array.isArray(config.kh) && config.kh[0] === "27282d" && config.kh[3] === "252525";
+    const lightKit = Array.isArray(config.kh) && config.kh[0] === "fafafa" && config.kh[3] === "ffffff";
+    const numberInk = (tsuki || yachi) && darkKit ? "ffffff" : killua && lightKit ? "000758" : undefined;
+    const whiteEyes = (tsuki || kitKey === "brother/3e473d/12") && config.es === 19 && config.eyc === "ffffff";
+    const face = whiteEyes ? { ...config, eyc: tsuki ? "6e583a" : "524332", ...(tsuki ? { eh: 0.45 } : {}) } : config;
+    // End portrait adjustments
     const customMuzzle = config.hair === "wynd" && usesMuzzleEyes(config) &&
       accessories.some(([, item]) => item.id === "headscrew");
     // This look uses extra visors and bands tucked under the face/hair in the
@@ -583,7 +603,7 @@ export function LocalPlayerPreview({
           item,
         })),
       ),
-      paintFace(config),
+      paintFace(face),
       loadNumberFont(),
     ])
       .then(([parts, faceCanvas]) => {
@@ -603,7 +623,7 @@ export function LocalPlayerPreview({
         nc.fillStyle =
           "#" +
           String(
-            (Array.isArray(config.kh) ? config.kh[3] : undefined) ?? "ffffff",
+            numberInk ?? (Array.isArray(config.kh) ? config.kh[3] : undefined) ?? "ffffff",
           );
         nc.textAlign = "center";
         nc.textBaseline = "middle";

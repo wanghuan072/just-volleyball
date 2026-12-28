@@ -1,7 +1,7 @@
 {
   "/": {
-    "lastModified": "2026-12-21T00:00:00.000Z",
-    "fingerprint": "ba9beb578a5ec4b329331a9744782e437e498c90732196269cf569edc6d0ec55"
+    "lastModified": "2026-12-28T00:00:00.000Z",
+    "fingerprint": "87b1339b8c23a96e3cfbd2038c9b2cc33196ff14f56a77d36ff4cd0ae406ed4c"
   },
   "/character-codes/how-to-create/": {
     "lastModified": "2026-12-21T00:00:00.000Z",
@@ -16,8 +16,8 @@
     "fingerprint": "e3006d14ac5650d5ce89912184534186e56966869ce6dda49f6993647fb14362"
   },
   "/characters/shop/": {
-    "lastModified": "2026-12-21T00:00:00.000Z",
-    "fingerprint": "85dbec254d3b5a18281a3322b7bed55c61e54bee288af9bfbd5b2340a6d1fc35"
+    "lastModified": "2026-12-28T00:00:00.000Z",
+    "fingerprint": "e0f9211b7860ebe3a57ea141a1630f740d9774b6b0a8974733a80c29914b0493"
   },
   "/characters/spectators/": {
     "lastModified": "2026-11-25T09:43:24.334Z",
@@ -32,8 +32,8 @@
     "fingerprint": "556d433f4b8dc3cdb5c64dd9e2f7092831e56e6fab65e732d8366d4857ccc1f0"
   },
   "/guides/": {
-    "lastModified": "2026-12-21T00:00:00.000Z",
-    "fingerprint": "e26e6a71e3109de444833f5878590259fc69ee4eb484d3e6646184dcfc9271ad"
+    "lastModified": "2026-12-28T00:00:00.000Z",
+    "fingerprint": "15343c619d18d4e947ffbdc5a1eebf1a1a7f7f49e1490ef3f50461e822c12778"
   },
   "/guides/appearance-code-troubleshooting/": {
     "lastModified": "2026-12-21T00:00:00.000Z",
@@ -59,13 +59,17 @@
     "lastModified": "2026-12-21T00:00:00.000Z",
     "fingerprint": "b09b552478e86a942594e0b9d40dd10cd1b83af533f57af060c22a2632eddda9"
   },
+  "/guides/outfit-codes/": {
+    "lastModified": "2026-12-28T00:00:00.000Z",
+    "fingerprint": "307779962965f791de4ebf3ee4c447588fc2459520b8258bcde5d217d8bb6274"
+  },
   "/guides/ranked/": {
     "lastModified": "2026-12-21T00:00:00.000Z",
     "fingerprint": "758bd8dde4842ec2e526f413874ba7855f961a70587345369f5e4ea77c6a69da"
   },
   "/guides/release-date/": {
-    "lastModified": "2026-12-21T00:00:00.000Z",
-    "fingerprint": "a52815e3ba9d62595623821dccb5798650c28f1c1f60600e5d25bd011807d7b0"
+    "lastModified": "2026-12-28T00:00:00.000Z",
+    "fingerprint": "09c8fd411603d493294bcf3079cdff01e645aa135076148b0faa3e69ba699267"
   },
   "/guides/save-file/": {
     "lastModified": "2026-12-21T00:00:00.000Z",
@@ -96,20 +100,20 @@
     "fingerprint": "4600cd49170675d626e8de8d38d5194c92507ac1924523a413b820041b60a5ef"
   },
   "/price/": {
-    "lastModified": "2026-12-21T00:00:00.000Z",
-    "fingerprint": "34af03e3b7f998531bcd4e9097763f828a01d2a261befa012ec26937440e8dff"
+    "lastModified": "2026-12-28T00:00:00.000Z",
+    "fingerprint": "d312a9e74e4f7f9efb327b1d988e662bcc3f9014e5a4ff45b7659357e1fd5f3b"
   },
   "/skins/": {
-    "lastModified": "2026-12-21T00:00:00.000Z",
-    "fingerprint": "cbb8b6b8db81768738d8e0bef90630211db638fa2916aa3cdfa25b1ad623cc86"
+    "lastModified": "2026-12-28T00:00:00.000Z",
+    "fingerprint": "a95bc7cc545fd11817c1649b5756f7481826d0d2c2cee6a73f547f9d4bb31a92"
   },
   "/skins/all-might/": {
     "lastModified": "2026-12-21T00:00:00.000Z",
     "fingerprint": "d629a94d88e260ae60c502a8a06f8aa5a01a12a379cc962e70ad7c92ae4f2228"
   },
   "/skins/anime/": {
-    "lastModified": "2026-12-16T00:00:00.000Z",
-    "fingerprint": "3fa7da2b80c089a09a35f6b379d302306834ad84fbdbdf713a7ba0c97cfe52eb"
+    "lastModified": "2026-12-28T00:00:00.000Z",
+    "fingerprint": "c5c224f42f1c96235de6b276bcf878d0b9f4ed72387b84f7fcc8be54169b9a57"
   },
   "/skins/asta/": {
     "lastModified": "2026-12-21T00:00:00.000Z",
@@ -180,8 +184,8 @@
     "fingerprint": "535ec369c4d52b6e36f085b733bdfeee573c4fc710d6e49dedaaff1b1f2f29bb"
   },
   "/skins/haikyuu/": {
-    "lastModified": "2026-12-16T00:00:00.000Z",
-    "fingerprint": "4906b754db2433877746fdf7023b2645e5807e746c7b01d663443a55f249112c"
+    "lastModified": "2026-12-28T00:00:00.000Z",
+    "fingerprint": "3616f2d115859135ec527c4ed723373775c65ca7ae5f748b52634a06f4ed6028"
   },
   "/skins/hatsune-miku/": {
     "lastModified": "2026-12-21T00:00:00.000Z",
@@ -190,6 +194,10 @@
   "/skins/hinata/": {
     "lastModified": "2026-12-21T00:00:00.000Z",
     "fingerprint": "fd1b5943d4206d516726562f15a7bdf80f9c966e39e160afad704ce9a60bace8"
+  },
+  "/skins/hitoka-yachi/": {
+    "lastModified": "2026-12-28T00:00:00.000Z",
+    "fingerprint": "2b1aed2447ec57afa45733b6c6f6122a7ae495c0c091375a3e4a7d0b941f462f"
   },
   "/skins/hitori-gotoh/": {
     "lastModified": "2026-12-21T00:00:00.000Z",
@@ -230,6 +238,14 @@
   "/skins/kenma/": {
     "lastModified": "2026-12-21T00:00:00.000Z",
     "fingerprint": "d4382ee8cf30fcce50fc119ddeefdd18587a231ce6c203dbc55afb3f11b46fb6"
+  },
+  "/skins/killua-zoldyck/": {
+    "lastModified": "2026-12-28T00:00:00.000Z",
+    "fingerprint": "b9eee1961b9ccecc366d3f5c1b362d67f5a052dd4d3ba25b7d7543abd7f9162c"
+  },
+  "/skins/kiyoko-shimizu/": {
+    "lastModified": "2026-12-28T00:00:00.000Z",
+    "fingerprint": "a6306782384ed3647f6e0f3d425b10d6b2ffebf04077b37dd4d392ee6a2cf349"
   },
   "/skins/knuckles/": {
     "lastModified": "2026-12-21T00:00:00.000Z",
@@ -343,6 +359,10 @@
     "lastModified": "2026-12-21T00:00:00.000Z",
     "fingerprint": "fcc88530efe9bf9f615c308da2a5528ae9ecdbac27fc7b3ed097ff89d26d636c"
   },
+  "/skins/tsukishima/": {
+    "lastModified": "2026-12-28T00:00:00.000Z",
+    "fingerprint": "6484fc6295178423c1bbd1c77f52191882af9ef9476c1e9ddfeee05313028c0b"
+  },
   "/skins/tungtung/": {
     "lastModified": "2026-12-21T00:00:00.000Z",
     "fingerprint": "e6079b484470d4fe869b8141ebb890b98f0133ee3d0a785f1f4d969a270bed46"
@@ -350,6 +370,10 @@
   "/skins/ushijima/": {
     "lastModified": "2026-12-21T00:00:00.000Z",
     "fingerprint": "0d2b7d8ce3cadf5ca3fa841c7455d8d095faf5373a5566651c6336b9c0275a07"
+  },
+  "/skins/yamaguchi/": {
+    "lastModified": "2026-12-28T00:00:00.000Z",
+    "fingerprint": "6a6d041423cb834d2977fe38206d12017437050d81119a028c3c7512738a30f1"
   },
   "/sources/": {
     "lastModified": "2026-11-25T09:43:24.334Z",
@@ -360,11 +384,11 @@
     "fingerprint": "1b2b0998cecea9b86795e32099916f106a62c7235227206560c34017756874a8"
   },
   "/tools/locker/": {
-    "lastModified": "2026-12-21T00:00:00.000Z",
-    "fingerprint": "40dc4db2e868f3372d461e20e41b4a50586f4530577a0ac7496af847d0fef15a"
+    "lastModified": "2026-12-28T00:00:00.000Z",
+    "fingerprint": "8cc1b5ef9597383d542979cd7c94a92b134eb21600d59374a7377c41aef68a80"
   },
   "/updates/": {
-    "lastModified": "2026-12-21T00:00:00.000Z",
-    "fingerprint": "f32e57dcb7a0e1e357d2bf17df0aa84fa64aef09d9da962b86c0d7cb39acc3e0"
+    "lastModified": "2026-12-28T00:00:00.000Z",
+    "fingerprint": "79b767828ed6b0ec5470f32b5673ef8a9afb3fb01e71e6c4597ea4d85711b488"
   }
 }

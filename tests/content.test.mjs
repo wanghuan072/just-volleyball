@@ -100,12 +100,14 @@ test("search results are noindex, real categories indexable, and pagination has 
 });
 test("publication distinguishes package checks from independent game tests", async () => {
   const content = load("lib/content.ts");
-  assert.equal(content.skins.length, 60);
-  assert.equal(publishedCatalog({}).total, 60);
+  assert.equal(content.skins.length, 65);
+  assert.equal(publishedCatalog({}).total, 65);
   const { pages: pageCount } = publishedCatalog({});
   const pages = Array.from({ length: pageCount }, (_, index) => publishedCatalog({ page: String(index + 1) }).items);
-  assert.deepEqual(pages.map(items => items.length), [20, 20, 20]);
-  assert.equal(new Set(pages.flat().map(skin => skin.id)).size, 60);
+  assert.deepEqual(pages.map(items => items.length), [20, 20, 20, 5]);
+  assert.equal(new Set(pages.flat().map(skin => skin.id)).size, 65);
+  assert.deepEqual(pages[3].map(s => s.evidence.accessoryCost), [4000, 1000, 5000, 2000, 2000]);
+  assert.deepEqual(pages[3].map(s => s.slug), ["tsukishima", "yamaguchi", "kiyoko-shimizu", "hitoka-yachi", "killua-zoldyck"]);
   assert.equal(publishedCatalog({ category: "pokemon" }).total > 0, true);
   for (const skin of content.skins) {
     assert.ok(skin.evidence.crcValid && skin.evidence.resourceMatch);

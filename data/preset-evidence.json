@@ -2503,5 +2503,201 @@
       }
     ],
     "accessoryCost": 6000
+  },
+  "tsukishima": {
+    "codecRevision": 4,
+    "crcValid": true,
+    "resourceMatch": true,
+    "gameVersion": "1.0.3",
+    "gameTested": false,
+    "evidenceType": "JV2 checksum and decoded IDs checked against local game resource catalog. Image is the source-listed preview.",
+    "decoded": {
+      "hairId": "dai",
+      "hairColor": "d9c077",
+      "hairColors": [
+        "d9c077"
+      ],
+      "jerseyNumber": 11,
+      "kitColors": [
+        "27282d",
+        "27282d",
+        "ff9400",
+        "252525"
+      ]
+    },
+    "requiredAccessories": [
+      {
+        "id": "headscrew",
+        "displayName": "head screw",
+        "price": 1000
+      },
+      {
+        "id": "headphones",
+        "displayName": "headphones",
+        "price": 1000
+      },
+      {
+        "id": "square_glasses",
+        "displayName": "square glasses",
+        "price": 1000
+      },
+      {
+        "id": "nose_bandage",
+        "displayName": "nose bandage",
+        "price": 1000
+      }
+    ],
+    "accessoryCost": 4000
+  },
+  "yamaguchi": {
+    "codecRevision": 4,
+    "crcValid": true,
+    "resourceMatch": true,
+    "gameVersion": "1.0.3",
+    "gameTested": false,
+    "evidenceType": "JV2 checksum and decoded IDs checked against local game resource catalog. Image is the source-listed preview.",
+    "decoded": {
+      "hairId": "brother",
+      "hairColor": "3e473d",
+      "hairColors": [
+        "3e473d"
+      ],
+      "jerseyNumber": 12,
+      "kitColors": [
+        "27282d",
+        "27282d",
+        "ff9400",
+        "ffffff"
+      ]
+    },
+    "requiredAccessories": [
+      {
+        "id": "nose_bandage",
+        "displayName": "nose bandage",
+        "price": 1000
+      }
+    ],
+    "accessoryCost": 1000
+  },
+  "kiyoko-shimizu": {
+    "codecRevision": 4,
+    "crcValid": true,
+    "resourceMatch": true,
+    "gameVersion": "1.0.3",
+    "gameTested": false,
+    "evidenceType": "JV2 checksum and decoded IDs checked against local game resource catalog. Image is the source-listed preview.",
+    "decoded": {
+      "hairId": "ruri",
+      "hairColor": "1e222d",
+      "hairColors": [
+        "1e222d",
+        "eaf2f2"
+      ],
+      "jerseyNumber": 13,
+      "kitColors": [
+        "27282d",
+        "27282d",
+        "fff5e3",
+        "fffefe"
+      ]
+    },
+    "requiredAccessories": [
+      {
+        "id": "headscrew",
+        "displayName": "head screw",
+        "price": 1000
+      },
+      {
+        "id": "headphones",
+        "displayName": "headphones",
+        "price": 1000
+      },
+      {
+        "id": "square_glasses",
+        "displayName": "square glasses",
+        "price": 1000
+      },
+      {
+        "id": "angryeffect",
+        "displayName": "anger mark",
+        "price": 1000
+      },
+      {
+        "id": "nose_bandage",
+        "displayName": "nose bandage",
+        "price": 1000
+      }
+    ],
+    "accessoryCost": 5000
+  },
+  "hitoka-yachi": {
+    "codecRevision": 4,
+    "crcValid": true,
+    "resourceMatch": true,
+    "gameVersion": "1.0.3",
+    "gameTested": false,
+    "evidenceType": "JV2 checksum and decoded IDs checked against local game resource catalog. Image is the source-listed preview.",
+    "decoded": {
+      "hairId": "hairf15",
+      "hairColor": "f3d687",
+      "hairColors": [
+        "f3d687"
+      ],
+      "jerseyNumber": 14,
+      "kitColors": [
+        "27282d",
+        "27282d",
+        "fbe3d2",
+        "252525"
+      ]
+    },
+    "requiredAccessories": [
+      {
+        "id": "antennae",
+        "displayName": "antennae",
+        "price": 1000
+      },
+      {
+        "id": "nose_bandage",
+        "displayName": "nose bandage",
+        "price": 1000
+      }
+    ],
+    "accessoryCost": 2000
+  },
+  "killua-zoldyck": {
+    "codecRevision": 4,
+    "crcValid": true,
+    "resourceMatch": true,
+    "gameVersion": "1.0.3",
+    "gameTested": false,
+    "evidenceType": "JV2 checksum and decoded IDs checked against local game resource catalog. Image is the source-listed preview.",
+    "decoded": {
+      "hairId": "shrimpy",
+      "hairColor": "ffffff",
+      "hairColors": [
+        "ffffff"
+      ],
+      "jerseyNumber": 1,
+      "kitColors": [
+        "fafafa",
+        "786596",
+        "000758",
+        "ffffff"
+      ]
+    },
+    "requiredAccessories": [
+      {
+        "id": "bow",
+        "displayName": "bow",
+        "price": 1000
+      },
+      {
+        "id": "scarf",
+        "displayName": "scarf",
+        "price": 1000
+      }
+    ],
+    "accessoryCost": 2000
   }
 }
