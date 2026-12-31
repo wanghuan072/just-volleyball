@@ -78,9 +78,6 @@ document.head.appendChild(mtbScript);`}
         <div className={styles.siteBackground} aria-hidden="true" />
         <div className="container">
           <AppHeader />
-          <aside className={styles.promotion} aria-label="Sponsored">
-            <div data-gf-promo="pvearn" data-uxiqckyt-slot="pvearn" />
-          </aside>
         </div>
         <main id="main" className={`container ${styles.main}`}>
           {children}

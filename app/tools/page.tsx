@@ -1,3 +1,4 @@
+import { PromoBanner } from "@/components/promo-banner";
 import Image from "next/image";
 import { Breadcrumbs, PageIntro, Panel } from "@/components/shared";
 import { ToolCards } from "@/components/tool-cards";
@@ -35,6 +36,7 @@ export default function Page() {
           </div>
         </div>
       </Panel>
+      <PromoBanner placement="tools" />
       <ToolCards />
       <Panel className={siteStyles.article}>
         <h2>Choose a starting point for your player</h2>

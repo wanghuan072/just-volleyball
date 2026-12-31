@@ -24,7 +24,10 @@ const modelHashes = Promise.all(modelPaths.map(async path =>
   createHash("sha256").update(await readFile(path)).digest("hex")
 ));
 async function record(url, file, content) {
-  const page = await readFile(file, "utf8");
+  // A campaign placement does not change the article or its lastmod.
+  const page = (await readFile(file, "utf8"))
+    .replace(/^import \{ PromoBanner \} from "@\/components\/promo-banner";\r?\n/m, "")
+    .replace(/^ +<PromoBanner placement="[^"]+" \/>\r?\n/gm, "");
   // Visible content can change in a shared component or image without changing
   // the route file. Keep these dependencies local to the affected page family.
   const dependencies = ["app/layout.tsx", "components/chrome.tsx", "components/shared.tsx"];
@@ -58,7 +61,6 @@ async function record(url, file, content) {
     // Promotional inventory is not a change to the page's editorial content.
     const layout = path === "app/layout.tsx"
       ? source
-          .replace(/          <aside className=\{styles\.promotion\}[^>]*>[\s\S]*?<\/aside>\r?\n/, "")
           .replace(/        <Script\s+id="pvuv"[^>]*\/>\r?\n/, "")
       : source;
     return path === "app/layout.tsx" ? layout.replace(/      <head>\r?\n        <script\r?\n          id="google-adsense"[\s\S]*?      <\/head>\r?\n/, "").replace(/^import Script from "next\/script";\r?\n/m, "").replace(/        <Script id="(?:google-tag-manager|make-this-better)"[\s\S]*?        <\/Script>\r?\n/g, "").replace(/^  verification: \{ other: \{ "msvalidate\.01": "[A-F0-9]+" \} \},\r?\n/m, "") : source;

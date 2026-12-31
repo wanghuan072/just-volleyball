@@ -1,3 +1,4 @@
+import { PromoBanner } from "@/components/promo-banner";
 import Image from "next/image";
 import { Breadcrumbs, Panel, SectionHeading } from "@/components/shared";
 import media from "@/data/official-media.json";
@@ -69,6 +70,7 @@ export default function Page() {
         />
       </div>
 
+      <PromoBanner placement="characters" />
       <nav className={styles.partsNav} aria-label="Character guide sections">
         {sections.map(([id, label]) => <a key={id} href={`#${id}`}>{label}</a>)}
       </nav>

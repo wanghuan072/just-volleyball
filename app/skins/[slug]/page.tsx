@@ -1,3 +1,4 @@
+import { PromoBanner } from "@/components/promo-banner";
 import pageDates from "@/seo/page-dates.json";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
@@ -95,6 +96,7 @@ async function SkinContent({
             ? "Hinata, Kageyama and Atsumu need no Shop accessories. Nishinoya’s sprout is 1,000 chips. Copy a code, then import it from Locker, Presets."
             : "Anime looks include Asta at 7,000 chips and Minato, Johnny Joestar and Mahoraga at 6,000 chips. Each card lists the accessories and the character code."}
         />
+        <PromoBanner placement="skin_category" />
         <Panel>
           <Suspense fallback={<CatalogView category={slug} />}>
             <Catalog searchParams={searchParams} category={slug} />
@@ -174,6 +176,7 @@ async function SkinContent({
           </section>
         </div>
       </Panel>
+      <PromoBanner placement="skin_detail" />
       {look && <SkinAppearance key={skin.slug} look={look} />}
       <div className={styles.skinDetailSupport}>
         <Panel>

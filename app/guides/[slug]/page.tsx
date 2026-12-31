@@ -1,3 +1,4 @@
+import { PromoBanner } from "@/components/promo-banner";
 import { Suspense } from "react";
 import pageDates from "@/seo/page-dates.json";
 import Image from "next/image";
@@ -48,6 +49,7 @@ async function Article({params}:{params:Promise<{slug:string}>}) {
       <div><p className={styles.category}>{guide.category}</p><h1>{guide.title}</h1><p>{guide.description}</p><span className={styles.date}>Updated {modified ? dateLabel(modified) : "November 24, 2026"}</span></div>
       <Image src={guide.image} alt={guide.imageAlt} {...guideImageSize(guide.image)} sizes="(max-width:900px) 90vw, 560px" loading="eager"/>
     </header>
+    <PromoBanner placement="guide_detail" />
     <div className={styles.articleLayout}>
       <aside className={styles.contents}><h2>In this guide</h2><nav aria-label="Table of contents">{guide.sections.map((section,index)=><a href={section.chipBudget ? "#calculator" : `#section-${index}`} key={section.heading}>{section.heading}</a>)}<a href="#questions">Frequently asked questions</a></nav><a className={styles.back} href="/guides/">← All guides</a></aside>
       <article className={styles.article}>

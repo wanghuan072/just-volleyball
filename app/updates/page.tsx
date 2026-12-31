@@ -1,3 +1,4 @@
+import { PromoBanner } from "@/components/promo-banner";
 import { Suspense, type ReactNode } from "react";
 import { updates } from "@/lib/content";
 import { getNews } from "@/lib/news";
@@ -107,6 +108,7 @@ export default function Page() {
   return <>
     <Breadcrumbs items={[{ name: "Updates", href: "/updates/" }]} />
     <PageIntro title="Just Volleyball Updates — Patch Notes & News" description="Catch up on patch notes, player tips, release information and what’s coming next." />
+    <PromoBanner placement="updates" />
     <div className={styles.shell}>
     <aside className={styles.sidebar}>
       {latestPatch && <a className={styles.latest} href={`#${latestPatch.slug}`}>

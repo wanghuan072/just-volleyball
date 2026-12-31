@@ -1,3 +1,4 @@
+import { PromoBanner } from "@/components/promo-banner";
 import Image from "next/image";
 import { Suspense } from "react";
 import { skins, guides, updates } from "@/lib/content";
@@ -45,6 +46,7 @@ export default function Home() {
         </div>
       </section>
 
+      <PromoBanner placement="home" />
       <section className={styles.quickFacts} aria-label="Game quick facts">
         <a className={styles.fact} href="/guides/demo/"><Icon name="download" /><div><strong>Demo</strong><span>Access, outfits &amp; history</span></div></a>
         <a className={styles.fact} href="/guides/release-date/"><Icon name="calendar" /><div><strong>Released</strong><span>{gameInfo.releaseLabel}</span></div></a>

@@ -1,3 +1,4 @@
+import { PromoBanner } from "@/components/promo-banner";
 import { Breadcrumbs, Panel, SectionHeading } from "@/components/shared";
 import { ShopCatalog, type ShopItem, type ShopLook } from "@/components/shop-catalog";
 import locker from "@/data/locker-catalog.json";
@@ -50,6 +51,7 @@ export default function Page() {
       ]} />
       <ShopCatalog items={items} looks={looks} baseConfig={locker.defaults} priceVersion={shop.gameVersion} />
 
+      <PromoBanner placement="shop" />
       <section className={styles.characterSection}>
         <Panel className={styles.characterFeature}>
           <SectionHeading icon="tag" title="Where to Buy, Unlock, and Equip Items" />

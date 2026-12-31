@@ -1,3 +1,4 @@
+import { PromoBanner } from "@/components/promo-banner";
 import catalog from "@/data/locker-catalog.json";
 import cosmetics from "@/data/cosmetic-updates.json";
 import { LockerStudio, type LockerCatalog } from "@/components/locker-studio";
@@ -7,6 +8,7 @@ import styles from "@/styles/site.module.css";
 
 export const metadata = pageMetadata("/tools/locker/");
 export default function Page(){return <><Breadcrumbs items={[{name:"Tools",href:"/tools/"},{name:"Locker",href:"/tools/locker/"}]}/><LockerStudio catalog={catalog as unknown as LockerCatalog}/>
+  <PromoBanner placement="locker" />
   <Panel className={styles.article}>
     <h2>Check your look from more than one angle</h2>
     <p>Drag across the player preview to rotate and tilt it. After adding an accessory, check the sides as well as the front, especially if you change its position or scale. Switch between captain uniform and gym outfit to check the clothing you intend to use. Voice settings are saved with the look, but this preview does not play voice audio.</p>

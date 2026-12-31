@@ -1,3 +1,4 @@
+import { PromoBanner } from "@/components/promo-banner";
 import { guideImageSize } from "@/data/guides";
 import Image from "next/image";
 import { guides } from "@/lib/content";
@@ -15,6 +16,7 @@ export default function Page() {
       <PageIntro title="Just Volleyball Guides — Get Started & Play Together" description="From your first download to your first rally. Find the release details, learn your controls and get a game going with friends." />
       <a className={styles.primary} href="/guides/beginner/">Start with the beginner guide →</a>
     </div>
+    <PromoBanner placement="guides" />
     <div className={styles.list}>
       {guides.map(guide => <a key={guide.slug} href={`/guides/${guide.slug}/`} className={styles.listCard}>
         <div className={styles.listCover}><Image src={guide.image} alt={guide.imageAlt} {...guideImageSize(guide.image)} sizes="(max-width:700px) 90vw, 400px"/></div>

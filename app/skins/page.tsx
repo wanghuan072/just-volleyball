@@ -1,3 +1,4 @@
+import { PromoBanner } from "@/components/promo-banner";
 import { Suspense } from "react";
 import { Catalog, CatalogView } from "@/components/catalog";
 import { Breadcrumbs, PageIntro, Panel } from "@/components/shared";
@@ -22,6 +23,7 @@ export default function Page({ searchParams }: { searchParams: Promise<Query> })
         title="Just Volleyball Skins & Character Codes"
         description="Find a community look, see the required accessories, and copy its appearance code for the in-game Locker."
       />
+      <PromoBanner placement="skins" />
       <Panel>
         <h2 id="character-codes">Just Volleyball Character Codes</h2>
         <Suspense fallback={<CatalogView />}>
