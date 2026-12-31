@@ -48,6 +48,14 @@ export default function RootLayout({
         />
       </head>
       <body>
+        <Script
+          id="pvuv"
+          strategy="afterInteractive"
+          src="https://www.pvuv.ai/f.js"
+          data-site="KVd9dU4q"
+          data-api="https://in.pvuv.ai"
+          data-ns="uxiqckyt"
+        />
         <Script id="google-tag-manager" strategy="afterInteractive">
           {`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
@@ -70,6 +78,9 @@ document.head.appendChild(mtbScript);`}
         <div className={styles.siteBackground} aria-hidden="true" />
         <div className="container">
           <AppHeader />
+          <aside className={styles.promotion} aria-label="Sponsored">
+            <div data-gf-promo="pvearn" data-uxiqckyt-slot="pvearn" />
+          </aside>
         </div>
         <main id="main" className={`container ${styles.main}`}>
           {children}

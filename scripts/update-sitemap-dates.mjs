@@ -55,7 +55,13 @@ async function record(url, file, content) {
         return source.replace(adjustment[0], "").replace("paintFace(face)", "paintFace(config)").replace("numberInk ?? ", "");
       }
     }
-    return path === "app/layout.tsx" ? source.replace(/      <head>\r?\n        <script\r?\n          id="google-adsense"[\s\S]*?      <\/head>\r?\n/, "").replace(/^import Script from "next\/script";\r?\n/m, "").replace(/        <Script id="(?:google-tag-manager|make-this-better)"[\s\S]*?        <\/Script>\r?\n/g, "").replace(/^  verification: \{ other: \{ "msvalidate\.01": "[A-F0-9]+" \} \},\r?\n/m, "") : source;
+    // Promotional inventory is not a change to the page's editorial content.
+    const layout = path === "app/layout.tsx"
+      ? source
+          .replace(/          <aside className=\{styles\.promotion\}[^>]*>[\s\S]*?<\/aside>\r?\n/, "")
+          .replace(/        <Script\s+id="pvuv"[^>]*\/>\r?\n/, "")
+      : source;
+    return path === "app/layout.tsx" ? layout.replace(/      <head>\r?\n        <script\r?\n          id="google-adsense"[\s\S]*?      <\/head>\r?\n/, "").replace(/^import Script from "next\/script";\r?\n/m, "").replace(/        <Script id="(?:google-tag-manager|make-this-better)"[\s\S]*?        <\/Script>\r?\n/g, "").replace(/^  verification: \{ other: \{ "msvalidate\.01": "[A-F0-9]+" \} \},\r?\n/m, "") : source;
   }));
   if (usesPreview) sources.push(...await modelHashes);
   const input = JSON.stringify([page, content, sources]);
