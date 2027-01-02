@@ -1,3 +1,4 @@
+import { PVEarnSlot } from "@/components/pvearn-slot";
 import { PromoBanner } from "@/components/promo-banner";
 import { guideImageSize } from "@/data/guides";
 import Image from "next/image";
@@ -23,6 +24,7 @@ export default function Page() {
         <div className={styles.cardBody}><h2>{guide.title}</h2><p>{guide.description}</p><span>Read guide →</span></div>
       </a>)}
     </div>
+    <PVEarnSlot />
     <Panel className={siteStyles.article}>
       <h2>Find the help you need for your next session</h2>
       <p>If you are learning to play, keep the <a href="/guides/controls/">controls guide</a> handy and use the <a href="/guides/beginner/">beginner practice routine</a> to work on one contact at a time. A reliable receive and a hittable set give you more to build on than trying every advanced shot in your first match.</p>

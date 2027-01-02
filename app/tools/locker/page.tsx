@@ -1,3 +1,4 @@
+import { PVEarnSlot } from "@/components/pvearn-slot";
 import { PromoBanner } from "@/components/promo-banner";
 import catalog from "@/data/locker-catalog.json";
 import cosmetics from "@/data/cosmetic-updates.json";
@@ -16,6 +17,7 @@ export default function Page(){return <><Breadcrumbs items={[{name:"Tools",href:
     <p>Moving to another PC? Keep a separate copy of each look. The <a href="/guides/save-file/">Windows save file guide</a> covers your in-game profiles and presets.</p>
     <p>Use <strong>save look on this device</strong> or the Presets section to keep a combination in this browser. You can store up to 50 presets. They are not an online account backup: another browser or device will not have them, and clearing website data can remove them.</p>
     <p>Copy the appearance code for sharing. Download look JSON if you want an editable backup to load into this website later. Download PNG and the Studio player-card export include appearance data in the PNG; keep that original file if you want to import the picture again.</p>
+    <PVEarnSlot />
     <h2>Import a look without losing the original</h2>
     <p>Save your current preset first. In Presets, paste a complete JV1 or JV2 code and choose <strong>Import and preview</strong>, or select an original PNG player card. Choose a PNG up to 8 MB. The Locker reads the embedded code first and scans for a player QR code if the file has no embedded code. A portrait alone won’t work.</p>
     <p>If a file will not open, try the original text code rather than a cropped or converted image. The <a href="/guides/appearance-code-troubleshooting/">troubleshooting guide</a> explains how to check a code and card separately.</p>

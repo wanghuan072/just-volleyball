@@ -1,3 +1,4 @@
+import { PVEarnSlot } from "@/components/pvearn-slot";
 import { PromoBanner } from "@/components/promo-banner";
 import Image from "next/image";
 import { Suspense } from "react";
@@ -76,6 +77,7 @@ export default function Home() {
         </Panel>
       </div>
 
+      <PVEarnSlot />
       <div className={`${styles.homeRow} ${styles.homeRowAlt}`}>
         <Panel>
           <SectionHeading icon="book" title="Guides" href="/guides/" label="All guides" />
@@ -92,6 +94,7 @@ export default function Home() {
         <div className={styles.updateGrid}>{updates.slice(0,3).map(update=><UpdateCard key={update.slug} update={update} compact />)}</div>
       </Panel>
 
+      <PVEarnSlot />
       <Panel className={styles.homeAbout}>
         <SectionHeading icon="ball" title="About Just Volleyball" href="/legal/about-us/" label="About this site" />
         <div className={styles.homeAboutBody}>

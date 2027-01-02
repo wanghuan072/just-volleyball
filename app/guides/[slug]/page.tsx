@@ -1,3 +1,4 @@
+import { PVEarnSlot } from "@/components/pvearn-slot";
 import { PromoBanner } from "@/components/promo-banner";
 import { Suspense } from "react";
 import pageDates from "@/seo/page-dates.json";
@@ -75,6 +76,7 @@ async function Article({params}:{params:Promise<{slug:string}>}) {
             <figcaption>{section.image.caption}</figcaption>
           </figure>}
         </section>)}
+        <PVEarnSlot />
         <section id="questions"><Faq items={guide.faq}/></section>
         {guide.related.length > 0 && <div className={styles.actions}><a href="/updates/">Read game updates →</a>{guide.slug==="demo"?<a href="/tools/locker/">Explore outfits →</a>:<a href="/characters/">Explore your player →</a>}</div>}
       </article>

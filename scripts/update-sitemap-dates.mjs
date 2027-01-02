@@ -26,6 +26,8 @@ const modelHashes = Promise.all(modelPaths.map(async path =>
 async function record(url, file, content) {
   // A campaign placement does not change the article or its lastmod.
   const page = (await readFile(file, "utf8"))
+    .replace(/^import \{ PVEarnSlot \} from "@\/components\/pvearn-slot";\r?\n/m, "")
+    .replace(/(?:^ +)?<PVEarnSlot \/>(?:\r?\n)?/gm, "")
     .replace(/^import \{ PromoBanner \} from "@\/components\/promo-banner";\r?\n/m, "")
     .replace(/^ +<PromoBanner placement="[^"]+" \/>\r?\n/gm, "");
   // Visible content can change in a shared component or image without changing

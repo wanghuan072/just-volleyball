@@ -1,3 +1,4 @@
+import { PVEarnSlot } from "@/components/pvearn-slot";
 import { PromoBanner } from "@/components/promo-banner";
 import Image from "next/image";
 import { Breadcrumbs, Panel, SectionHeading } from "@/components/shared";
@@ -135,6 +136,7 @@ export default function Page() {
         </Panel>
       </section>
 
+      <PVEarnSlot />
       <section id="progression" className={styles.characterSection}>
         <Panel className={styles.characterFeature}>
           <SectionHeading icon="tag" title="Levels, XP, Chips & Titles" />

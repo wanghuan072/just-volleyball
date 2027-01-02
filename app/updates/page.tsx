@@ -1,3 +1,4 @@
+import { PVEarnSlot } from "@/components/pvearn-slot";
 import { PromoBanner } from "@/components/promo-banner";
 import { Suspense, type ReactNode } from "react";
 import { updates } from "@/lib/content";
@@ -142,6 +143,7 @@ export default function Page() {
           </div>
         </li>)} />
       </section>)}
+      <PVEarnSlot />
       <WebsiteChangelog />
       <Suspense fallback={null}><Announcements /></Suspense>
     </div>

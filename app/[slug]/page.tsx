@@ -1,3 +1,4 @@
+import { PVEarnSlot } from "@/components/pvearn-slot";
 import { Suspense } from "react";
 import { notFound, redirect } from "next/navigation";
 import { infoPages } from "@/data/info";
@@ -59,6 +60,7 @@ async function InfoContent({params}:{params:Promise<{slug:string}>}) {
         <p><a href="/guides/online/">Compare online, LAN and shared play →</a></p>
         <h2>Steam Deck</h2><p>The developer reported improved Steam Deck support with <a href="/updates/#patch-1-0-5">the holiday update</a>. On December 15, 2026, the Steam listing still showed Deck compatibility as Unknown. Check the current rating on the Steam store if Deck is your main device.</p>
       </>}
+      <PVEarnSlot />
       <Faq items={slug==="price" ? [["Is the price the same everywhere?","Steam prices and promotions can vary by region. Confirm the final amount at checkout."],["Where can I see release information?","The Updates page includes Release & Price and patch history."]] : [["Can this website change my game account?","No. Contact the game or platform support route for purchases, licenses and account problems."]]}/>
     </Panel>
   </>;

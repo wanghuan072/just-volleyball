@@ -1,3 +1,4 @@
+import { PVEarnSlot } from "@/components/pvearn-slot";
 import { PromoBanner } from "@/components/promo-banner";
 import Image from "next/image";
 import { Breadcrumbs, PageIntro, Panel } from "@/components/shared";
@@ -38,6 +39,7 @@ export default function Page() {
       </Panel>
       <PromoBanner placement="tools" />
       <ToolCards />
+      <PVEarnSlot />
       <Panel className={siteStyles.article}>
         <h2>Choose a starting point for your player</h2>
         <p>Use the Locker when you want to change individual parts of a look. If you would rather start with an existing outfit, browse <a href="/skins/">Skins &amp; Codes</a> and open a look in the Locker. You can then adjust the colours, hairstyle or accessories instead of rebuilding it from scratch.</p>

@@ -1,3 +1,4 @@
+import { PVEarnSlot } from "@/components/pvearn-slot";
 import { PromoBanner } from "@/components/promo-banner";
 import { Breadcrumbs, Panel, SectionHeading } from "@/components/shared";
 import { ShopCatalog, type ShopItem, type ShopLook } from "@/components/shop-catalog";
@@ -73,6 +74,7 @@ export default function Page() {
           <p>See <a href="/characters/#progression">how to earn chips</a> through matches, level-ups, and awards.</p>
         </Panel>
       </section>
+      <PVEarnSlot />
       <Panel className={styles.article}>
         <h2 id="catalog-coverage">Which items does the web Shop show?</h2>
         <p>Patch notes were checked through v{cosmetics.reviewedThrough}. Try-on and recorded prices use the v{shop.gameVersion} catalog. <a href="/updates/#patch-1-0-5">Patch 1.0.5</a> added hats, accessories, titles and effects, but its announcement gives no item-by-item prices or list of names.</p>

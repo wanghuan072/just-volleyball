@@ -1,3 +1,4 @@
+import { PVEarnSlot } from "@/components/pvearn-slot";
 import { PromoBanner } from "@/components/promo-banner";
 import pageDates from "@/seo/page-dates.json";
 import { notFound } from "next/navigation";
@@ -102,6 +103,7 @@ async function SkinContent({
             <Catalog searchParams={searchParams} category={slug} />
           </Suspense>
         </Panel>
+        <PVEarnSlot />
       </>
     );
   }
@@ -196,6 +198,7 @@ async function SkinContent({
         <Faq items={faq} />
         <p className={styles.sourceNote}>{skin.rightsNote} Source listing checked {dateLabel(skin.sourceCheckedAt)}.</p>
       </Panel>
+      <PVEarnSlot />
       <section className={styles.related}>
         <h2>More looks for your Locker</h2>
         <div className={styles.catalogGrid}>

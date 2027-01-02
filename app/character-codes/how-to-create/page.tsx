@@ -1,3 +1,4 @@
+import { PVEarnSlot } from "@/components/pvearn-slot";
 import { Breadcrumbs, PageIntro, Panel } from "@/components/shared";
 import { pageMetadata } from "@/lib/site";
 import styles from "@/styles/site.module.css";
@@ -47,6 +48,7 @@ export default function Page() {
           <a href="/legal/contact-us/">contact us about a correction</a>.
         </p>
       </Panel>
+      <PVEarnSlot />
       <Panel className={styles.article}>
         <h2>Create a code with the website Locker</h2>
         <p>To build a look here, open the <a href="/tools/locker/">Player Locker</a>, choose your face, hair and outfit, then check the preview. Use <strong>Copy appearance code</strong> to copy the complete string. If clipboard access is blocked, select the text in the Game appearance code field and copy it manually.</p>

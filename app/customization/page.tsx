@@ -1,3 +1,4 @@
+import { PVEarnSlot } from "@/components/pvearn-slot";
 import Image from "next/image";
 import assets from "@/data/extracted-assets.json";
 import { Breadcrumbs, PageIntro, Panel } from "@/components/shared";
@@ -24,6 +25,7 @@ export default function Page() {
         
       </Panel>
     </section>)}
+    <PVEarnSlot />
     <section id="hair" className={styles.partsSection}><Panel><h2>Hairstyles</h2><p>Explore {assets.hair.count} hairstyle options. Compare them with your face shape and accessories, then open the Locker to see how the combination looks on your player.</p><details><summary>Browse hairstyle names</summary><div className={styles.resourceIds}>{assets.hair.items.map(item=><code key={item.id}>{item.id}</code>)}</div></details></Panel></section>
     <section id="accessories" className={styles.partsSection}><Panel><h2>Accessories & ownership</h2><p>Browse headwear, face accessories and extras for your outfit. Paid accessories in game version 1.0.3 cost 1,000 chips each. Supporter items have separate ownership requirements.</p><p>Imported codes do not grant ownership. The game checks missing items and can remove unowned accessories when wearing the look. Multiple slots can reuse one owned item.</p>
       <div className={styles.tableScroll}><table><caption>Game 1.0.3 accessory catalog</caption><thead><tr><th scope="col">Item</th><th scope="col">Item code</th><th scope="col">Slot category</th><th scope="col">Requirement</th></tr></thead><tbody>{assets.accessories.items.map(item=><tr key={item.id}><td>{item.displayName}</td><td><code>{item.id}</code></td><td>{item.category}</td><td>{item.supporter?"Supporter entitlement":`${item.price.toLocaleString("en-US")} chips`}</td></tr>)}</tbody></table></div>

@@ -1,3 +1,4 @@
+import { PVEarnSlot } from "@/components/pvearn-slot";
 import { PromoBanner } from "@/components/promo-banner";
 import { Suspense } from "react";
 import { Catalog, CatalogView } from "@/components/catalog";
@@ -30,6 +31,7 @@ export default function Page({ searchParams }: { searchParams: Promise<Query> })
           <Catalog searchParams={searchParams} />
         </Suspense>
       </Panel>
+      <PVEarnSlot />
       <Panel className={styles.skinHelp}>
         <h2>Customize Your Just Volleyball Character</h2>
         <h3>How to Use Just Volleyball Skins Codes</h3>

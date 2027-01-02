@@ -1,3 +1,4 @@
+import { PVEarnSlot } from "@/components/pvearn-slot";
 import {
   Breadcrumbs,
   PageIntro,
@@ -48,6 +49,7 @@ export default function Page() {
           the original file: cropping, converting or re-saving can lose that data.
           Gallery previews on this site are not offered as importable cards.
         </p>
+        <PVEarnSlot />
         <h2>Missing accessories are not unlocked by a code</h2>
         <p>The game checks the imported look against your owned items. Unowned
           accessories can be removed when the look is worn. Preset detail pages

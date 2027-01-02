@@ -1,3 +1,4 @@
+import { PVEarnSlot } from "@/components/pvearn-slot";
 import Image from "next/image";
 import art from "@/data/game-character-art.json";
 import { Breadcrumbs, PageIntro, Panel } from "@/components/shared";
@@ -31,6 +32,7 @@ export default function Page() {
         </div>
 
       </Panel>
+      <PVEarnSlot />
     </>
   );
 }
